@@ -59,6 +59,8 @@ const LOCAL_RUNTIME_KEYS = [
   "APNS_TEAM_ID",
   "APNS_TOPIC",
   "FCM_SERVICE_ACCOUNT",
+  // A local development bearer token for `POST /v1/mail/transactional`. Other secrets stay unset.
+  "MAIL_RELAY_TOKEN",
 ] as const;
 
 const BOOLEAN_RUNTIME_KEYS = new Set<(typeof LOCAL_RUNTIME_KEYS)[number]>([

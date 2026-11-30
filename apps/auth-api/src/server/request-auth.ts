@@ -472,6 +472,12 @@ export function discordAppErrorResponse(error: unknown): Response {
   return authErrorResponse(error);
 }
 
+/** The token and bindings of `POST /v1/mail/transactional`. The token is a secret, never logged. */
+export function requestMailRelay(): { token: string | undefined; bindings: WorkerBindings } {
+  const bindings = requireWorkerBindings(env);
+  return { token: bindings.MAIL_RELAY_TOKEN, bindings };
+}
+
 export function bearerToken(request: Request): string | null {
   const authorization = request.headers.get("Authorization");
   if (!authorization?.startsWith("Bearer ")) return null;

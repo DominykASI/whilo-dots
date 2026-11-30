@@ -25,6 +25,73 @@ export const COMPARE_COLLECTION: ContentCollection<"compare"> = {
   imageEyebrow: "WHILO · COMPARE",
   articles: publishedFirst([
     {
+      // A prose page, not a data comparison: its body lives in src/content/seo and
+      // routes/compare/$slug.tsx draws it with the article page when COMPARISONS
+      // has no entry for the slug.
+      slug: "whilo-vs-lindy",
+      title: "Whilo vs Lindy: A Generalist Assistant or a Marketing Employee",
+      description:
+        "Lindy charges $29.99 per seat for a generalist AI assistant. Whilo Pets is a marketing employee that creates, publishes and replies — from $10/mo, no per-seat pricing.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-artisan",
+      title: "Whilo vs Artisan: $39/mo Marketing Team vs $1,500+/mo AI SDR",
+      description:
+        "Artisan's Ava is an AI BDR starting around $1,500/mo on annual contracts. Whilo gives founders a full marketing employee — content, social, email — from $39/mo.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-relevance-ai",
+      title: "Whilo vs Relevance AI: Hire Agents or Build Them",
+      description:
+        "Relevance AI is a DIY agent workforce platform ($19–$234/mo, actions plus credits). Whilo Dots ships the workspace with agents, computers and marketing playbooks ready.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-gumloop",
+      title: "Whilo vs Gumloop: Agent Builder vs Agent Employees",
+      description:
+        "Gumloop builds agents in visual flows ($37–$244/mo, compute billed per minute). Whilo Dots gives you agents with their own computers, and Pets that already do marketing.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-n8n",
+      title: "Whilo vs n8n: AI Agents Without Building 500 Workflows",
+      description:
+        "n8n gives you 500+ integrations and an AI Agent node — you build everything. Whilo Dots ships the agent team and computers; Whilo Pets do marketing with zero setup.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-chatgpt-agents",
+      title: "Whilo vs ChatGPT Agents: A Chat That Waits vs an Employee That Works",
+      description:
+        "ChatGPT agents can browse and use apps when you ask. Whilo Pets wake up, check your data, publish, reply and report — every day, without a prompt.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-openclaw",
+      title: "Whilo vs OpenClaw: Self-Hosted Assistant vs Managed Agent Team",
+      description:
+        "OpenClaw is a free open-source personal assistant that runs on your machine. Whilo Dots is the managed version: hosted computers, persistent team memory, approvals — your models, your keys.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "whilo-vs-hiring-a-virtual-assistant",
+      title: "Whilo vs Hiring a VA: $39/mo AI Marketer vs $600+/mo Human Assistant",
+      description:
+        "A part-time VA costs $400–$800/mo plus management time. Whilo Pets do the recurring marketing work 24/7 for $39/mo — with approvals you control.",
+      publishedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
       slug: "lindy",
       title: "Whilo vs Lindy: A Generalist Assistant or a Marketing Employee",
       description:

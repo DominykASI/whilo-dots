@@ -33,6 +33,9 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known/apple-app-site-association'
 import { Route as DotwellKnownJwksDotjsonRouteImport } from './routes/[.]well-known/jwks[.]json'
 import { Route as AgentsTemplateIdRouteImport } from './routes/agents/$templateId'
+import { Route as AlternativesIndexRouteImport } from './routes/alternatives/index'
+import { Route as AlternativesSlugRouteImport } from './routes/alternatives/$slug'
+import { Route as AlternativesRssDotxmlRouteImport } from './routes/alternatives/rss[.]xml'
 import { Route as BillingReturnRouteImport } from './routes/billing/return'
 import { Route as BrandIndexRouteImport } from './routes/brand/index'
 import { Route as BrandFileRouteImport } from './routes/brand/$file'
@@ -64,6 +67,9 @@ import { Route as ProvidersIndexRouteImport } from './routes/providers/index'
 import { Route as ProvidersSlugRouteImport } from './routes/providers/$slug'
 import { Route as ProvidersRssDotxmlRouteImport } from './routes/providers/rss[.]xml'
 import { Route as SlackConnectRouteImport } from './routes/slack/connect'
+import { Route as UseCasesIndexRouteImport } from './routes/use-cases/index'
+import { Route as UseCasesSlugRouteImport } from './routes/use-cases/$slug'
+import { Route as UseCasesRssDotxmlRouteImport } from './routes/use-cases/rss[.]xml'
 import { Route as V1ContactRouteImport } from './routes/v1/contact'
 import { Route as V1MeRouteImport } from './routes/v1/me'
 import { Route as ApiBrowserSplatRouteImport } from './routes/api/browser/$'
@@ -331,6 +337,21 @@ const AgentsTemplateIdRoute = AgentsTemplateIdRouteImport.update({
   path: '/agents/$templateId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlternativesIndexRoute = AlternativesIndexRouteImport.update({
+  id: '/alternatives/',
+  path: '/alternatives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesSlugRoute = AlternativesSlugRouteImport.update({
+  id: '/alternatives/$slug',
+  path: '/alternatives/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesRssDotxmlRoute = AlternativesRssDotxmlRouteImport.update({
+  id: '/alternatives/rss.xml',
+  path: '/alternatives/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BillingReturnRoute = BillingReturnRouteImport.update({
   id: '/billing/return',
   path: '/billing/return',
@@ -484,6 +505,21 @@ const ProvidersRssDotxmlRoute = ProvidersRssDotxmlRouteImport.update({
 const SlackConnectRoute = SlackConnectRouteImport.update({
   id: '/slack/connect',
   path: '/slack/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesIndexRoute = UseCasesIndexRouteImport.update({
+  id: '/use-cases/',
+  path: '/use-cases/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesSlugRoute = UseCasesSlugRouteImport.update({
+  id: '/use-cases/$slug',
+  path: '/use-cases/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesRssDotxmlRoute = UseCasesRssDotxmlRouteImport.update({
+  id: '/use-cases/rss.xml',
+  path: '/use-cases/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const V1ContactRoute = V1ContactRouteImport.update({
@@ -1304,6 +1340,8 @@ export interface FileRoutesByFullPath {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/jwks.json': typeof DotwellKnownJwksDotjsonRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
+  '/alternatives/$slug': typeof AlternativesSlugRoute
+  '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1327,8 +1365,11 @@ export interface FileRoutesByFullPath {
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
   '/slack/connect': typeof SlackConnectRoute
+  '/use-cases/$slug': typeof UseCasesSlugRoute
+  '/use-cases/rss.xml': typeof UseCasesRssDotxmlRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
+  '/alternatives/': typeof AlternativesIndexRoute
   '/brand/': typeof BrandIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/download/': typeof DownloadIndexRoute
@@ -1337,6 +1378,7 @@ export interface FileRoutesByFullPath {
   '/news/': typeof NewsIndexRoute
   '/plugins/': typeof PluginsIndexRoute
   '/providers/': typeof ProvidersIndexRoute
+  '/use-cases/': typeof UseCasesIndexRoute
   '/api/browser/$': typeof ApiBrowserSplatRoute
   '/download/$platform/latest': typeof DownloadPlatformLatestRoute
   '/marketplace/agents/$agentId': typeof MarketplaceAgentsAgentIdRoute
@@ -1506,6 +1548,8 @@ export interface FileRoutesByTo {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/jwks.json': typeof DotwellKnownJwksDotjsonRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
+  '/alternatives/$slug': typeof AlternativesSlugRoute
+  '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1529,8 +1573,11 @@ export interface FileRoutesByTo {
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
   '/slack/connect': typeof SlackConnectRoute
+  '/use-cases/$slug': typeof UseCasesSlugRoute
+  '/use-cases/rss.xml': typeof UseCasesRssDotxmlRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
+  '/alternatives': typeof AlternativesIndexRoute
   '/brand': typeof BrandIndexRoute
   '/compare': typeof CompareIndexRoute
   '/download': typeof DownloadIndexRoute
@@ -1539,6 +1586,7 @@ export interface FileRoutesByTo {
   '/news': typeof NewsIndexRoute
   '/plugins': typeof PluginsIndexRoute
   '/providers': typeof ProvidersIndexRoute
+  '/use-cases': typeof UseCasesIndexRoute
   '/api/browser/$': typeof ApiBrowserSplatRoute
   '/download/$platform/latest': typeof DownloadPlatformLatestRoute
   '/marketplace/agents/$agentId': typeof MarketplaceAgentsAgentIdRoute
@@ -1709,6 +1757,8 @@ export interface FileRoutesById {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/jwks.json': typeof DotwellKnownJwksDotjsonRoute
   '/agents/$templateId': typeof AgentsTemplateIdRoute
+  '/alternatives/$slug': typeof AlternativesSlugRoute
+  '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1732,8 +1782,11 @@ export interface FileRoutesById {
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
   '/slack/connect': typeof SlackConnectRoute
+  '/use-cases/$slug': typeof UseCasesSlugRoute
+  '/use-cases/rss.xml': typeof UseCasesRssDotxmlRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
+  '/alternatives/': typeof AlternativesIndexRoute
   '/brand/': typeof BrandIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/download/': typeof DownloadIndexRoute
@@ -1742,6 +1795,7 @@ export interface FileRoutesById {
   '/news/': typeof NewsIndexRoute
   '/plugins/': typeof PluginsIndexRoute
   '/providers/': typeof ProvidersIndexRoute
+  '/use-cases/': typeof UseCasesIndexRoute
   '/api/browser/$': typeof ApiBrowserSplatRoute
   '/download/$platform_/latest': typeof DownloadPlatformLatestRoute
   '/marketplace/agents/$agentId': typeof MarketplaceAgentsAgentIdRoute
@@ -1913,6 +1967,8 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/jwks.json'
     | '/agents/$templateId'
+    | '/alternatives/$slug'
+    | '/alternatives/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -1936,8 +1992,11 @@ export interface FileRouteTypes {
     | '/providers/$slug'
     | '/providers/rss.xml'
     | '/slack/connect'
+    | '/use-cases/$slug'
+    | '/use-cases/rss.xml'
     | '/v1/contact'
     | '/v1/me'
+    | '/alternatives/'
     | '/brand/'
     | '/compare/'
     | '/download/'
@@ -1946,6 +2005,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/plugins/'
     | '/providers/'
+    | '/use-cases/'
     | '/api/browser/$'
     | '/download/$platform/latest'
     | '/marketplace/agents/$agentId'
@@ -2115,6 +2175,8 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/jwks.json'
     | '/agents/$templateId'
+    | '/alternatives/$slug'
+    | '/alternatives/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -2138,8 +2200,11 @@ export interface FileRouteTypes {
     | '/providers/$slug'
     | '/providers/rss.xml'
     | '/slack/connect'
+    | '/use-cases/$slug'
+    | '/use-cases/rss.xml'
     | '/v1/contact'
     | '/v1/me'
+    | '/alternatives'
     | '/brand'
     | '/compare'
     | '/download'
@@ -2148,6 +2213,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/plugins'
     | '/providers'
+    | '/use-cases'
     | '/api/browser/$'
     | '/download/$platform/latest'
     | '/marketplace/agents/$agentId'
@@ -2317,6 +2383,8 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/jwks.json'
     | '/agents/$templateId'
+    | '/alternatives/$slug'
+    | '/alternatives/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -2340,8 +2408,11 @@ export interface FileRouteTypes {
     | '/providers/$slug'
     | '/providers/rss.xml'
     | '/slack/connect'
+    | '/use-cases/$slug'
+    | '/use-cases/rss.xml'
     | '/v1/contact'
     | '/v1/me'
+    | '/alternatives/'
     | '/brand/'
     | '/compare/'
     | '/download/'
@@ -2350,6 +2421,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/plugins/'
     | '/providers/'
+    | '/use-cases/'
     | '/api/browser/$'
     | '/download/$platform_/latest'
     | '/marketplace/agents/$agentId'
@@ -2520,6 +2592,8 @@ export interface RootRouteChildren {
   DotwellKnownAppleAppSiteAssociationRoute: typeof DotwellKnownAppleAppSiteAssociationRoute
   DotwellKnownJwksDotjsonRoute: typeof DotwellKnownJwksDotjsonRoute
   AgentsTemplateIdRoute: typeof AgentsTemplateIdRoute
+  AlternativesSlugRoute: typeof AlternativesSlugRoute
+  AlternativesRssDotxmlRoute: typeof AlternativesRssDotxmlRoute
   BillingReturnRoute: typeof BillingReturnRoute
   BrandFileRoute: typeof BrandFileRoute
   CompareSlugRoute: typeof CompareSlugRoute
@@ -2543,8 +2617,11 @@ export interface RootRouteChildren {
   ProvidersSlugRoute: typeof ProvidersSlugRoute
   ProvidersRssDotxmlRoute: typeof ProvidersRssDotxmlRoute
   SlackConnectRoute: typeof SlackConnectRoute
+  UseCasesSlugRoute: typeof UseCasesSlugRoute
+  UseCasesRssDotxmlRoute: typeof UseCasesRssDotxmlRoute
   V1ContactRoute: typeof V1ContactRoute
   V1MeRoute: typeof V1MeRouteWithChildren
+  AlternativesIndexRoute: typeof AlternativesIndexRoute
   BrandIndexRoute: typeof BrandIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   DownloadIndexRoute: typeof DownloadIndexRoute
@@ -2553,6 +2630,7 @@ export interface RootRouteChildren {
   NewsIndexRoute: typeof NewsIndexRoute
   PluginsIndexRoute: typeof PluginsIndexRoute
   ProvidersIndexRoute: typeof ProvidersIndexRoute
+  UseCasesIndexRoute: typeof UseCasesIndexRoute
   ApiBrowserSplatRoute: typeof ApiBrowserSplatRoute
   DownloadPlatformLatestRoute: typeof DownloadPlatformLatestRoute
   MarketplaceAgentsAgentIdRoute: typeof MarketplaceAgentsAgentIdRoute
@@ -2842,6 +2920,27 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AgentsTemplateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alternatives/': {
+      id: '/alternatives/'
+      path: '/alternatives'
+      fullPath: '/alternatives/'
+      preLoaderRoute: typeof AlternativesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/$slug': {
+      id: '/alternatives/$slug'
+      path: '/alternatives/$slug'
+      fullPath: '/alternatives/$slug'
+      preLoaderRoute: typeof AlternativesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/rss.xml': {
+      id: '/alternatives/rss.xml'
+      path: '/alternatives/rss.xml'
+      fullPath: '/alternatives/rss.xml'
+      preLoaderRoute: typeof AlternativesRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/billing/return': {
       id: '/billing/return'
       path: '/billing/return'
@@ -3057,6 +3156,27 @@ declare module '@tanstack/solid-router' {
       path: '/slack/connect'
       fullPath: '/slack/connect'
       preLoaderRoute: typeof SlackConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/': {
+      id: '/use-cases/'
+      path: '/use-cases'
+      fullPath: '/use-cases/'
+      preLoaderRoute: typeof UseCasesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/$slug': {
+      id: '/use-cases/$slug'
+      path: '/use-cases/$slug'
+      fullPath: '/use-cases/$slug'
+      preLoaderRoute: typeof UseCasesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/rss.xml': {
+      id: '/use-cases/rss.xml'
+      path: '/use-cases/rss.xml'
+      fullPath: '/use-cases/rss.xml'
+      preLoaderRoute: typeof UseCasesRssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/contact': {
@@ -4250,6 +4370,8 @@ const rootRouteChildren: RootRouteChildren = {
     DotwellKnownAppleAppSiteAssociationRoute,
   DotwellKnownJwksDotjsonRoute: DotwellKnownJwksDotjsonRoute,
   AgentsTemplateIdRoute: AgentsTemplateIdRoute,
+  AlternativesSlugRoute: AlternativesSlugRoute,
+  AlternativesRssDotxmlRoute: AlternativesRssDotxmlRoute,
   BillingReturnRoute: BillingReturnRoute,
   BrandFileRoute: BrandFileRoute,
   CompareSlugRoute: CompareSlugRoute,
@@ -4273,8 +4395,11 @@ const rootRouteChildren: RootRouteChildren = {
   ProvidersSlugRoute: ProvidersSlugRoute,
   ProvidersRssDotxmlRoute: ProvidersRssDotxmlRoute,
   SlackConnectRoute: SlackConnectRoute,
+  UseCasesSlugRoute: UseCasesSlugRoute,
+  UseCasesRssDotxmlRoute: UseCasesRssDotxmlRoute,
   V1ContactRoute: V1ContactRoute,
   V1MeRoute: V1MeRouteWithChildren,
+  AlternativesIndexRoute: AlternativesIndexRoute,
   BrandIndexRoute: BrandIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   DownloadIndexRoute: DownloadIndexRoute,
@@ -4283,6 +4408,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsIndexRoute: NewsIndexRoute,
   PluginsIndexRoute: PluginsIndexRoute,
   ProvidersIndexRoute: ProvidersIndexRoute,
+  UseCasesIndexRoute: UseCasesIndexRoute,
   ApiBrowserSplatRoute: ApiBrowserSplatRoute,
   DownloadPlatformLatestRoute: DownloadPlatformLatestRoute,
   MarketplaceAgentsAgentIdRoute: MarketplaceAgentsAgentIdRoute,

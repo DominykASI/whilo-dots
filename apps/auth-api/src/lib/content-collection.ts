@@ -10,9 +10,13 @@
 
 import { OPENBOT_SITE_URL, type PageSocialImage } from "./site-metadata";
 
-export type CollectionId = "news" | "guides" | "compare" | "providers";
-/** The collections whose articles are prose, drawn by the article page. */
-export type ProseCollectionId = Exclude<CollectionId, "compare" | "providers">;
+export type CollectionId = "news" | "guides" | "compare" | "providers" | "alternatives" | "use-cases";
+/**
+ * The collections whose articles are prose, drawn by the article page. A comparison
+ * or a provider page is drawn from data instead — except the "whilo-vs-*" slugs of
+ * /compare, which are prose bodies kept beside the data pages they sit next to.
+ */
+export type ProseCollectionId = Exclude<CollectionId, "providers">;
 
 export interface CollectionArticle {
   /** URL segment. Lowercase, hyphenated, never changed after publication. */

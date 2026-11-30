@@ -383,11 +383,15 @@ export function createSetupProviders(
       const options = withFree ? allOptions : allOptions.filter((provider) => provider.id !== FREE_PROVIDER);
       if (selected && options.some((provider) => provider.id === selected && providerReady(provider))) return;
       // A signed-in provider comes first, then one whose CLI is on the computer. Free models are the
-      // way in when the user has neither.
+      // way in when the user has neither, so the step opens on them even before the download: the
+      // main button then starts it, and no account is ever asked for.
       const ready =
         options.find((provider) => provider.state === "available") ??
         options.find((provider) => provider.state === "sign-in-required" && !provider.freeModels) ??
-        options.find((provider) => providerReady(provider));
+        options.find((provider) => providerReady(provider)) ??
+        options.find(
+          (provider) => provider.id === FREE_PROVIDER && provider.state !== "error" && provider.state !== "outdated",
+        );
       setSelectedProvider(ready?.id ?? null);
     },
   );

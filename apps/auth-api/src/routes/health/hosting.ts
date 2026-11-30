@@ -43,13 +43,22 @@ export const Route = createFileRoute("/health/hosting")({
               : undefined;
             if (cached) return cached;
 
-            const apiKey = requireWorkerBindings(env).BOAT_API_KEY?.trim();
-            const healthy = apiKey
-              ? yield* new BoatClient({ apiKey }).getSandbox(PROBE_SANDBOX_ID).pipe(
-                  Effect.as(true),
-                  Effect.catchTag("BoatApiError", (error) => Effect.succeed(error.status === 404)),
-                )
-              : false;
+            const bindings = requireWorkerBindings(env);
+            // HostedServerService enables creates only with all of these; a missing one means a
+            // paid create cannot reach a sandbox, so the probe must not call the service ready.
+            const configured =
+              bindings.HOSTED_SERVERS_ENABLED === "true" &&
+              Boolean(bindings.HOSTED_SERVER_TEMPLATE?.trim()) &&
+              Boolean(bindings.STRIPE_SECRET_KEY?.trim()) &&
+              Boolean(bindings.REMOTE_TICKET_PRIVATE_JWK?.trim());
+            const apiKey = bindings.BOAT_API_KEY?.trim();
+            const healthy =
+              configured && apiKey
+                ? yield* new BoatClient({ apiKey }).getSandbox(PROBE_SANDBOX_ID).pipe(
+                    Effect.as(true),
+                    Effect.catchTag("BoatApiError", (error) => Effect.succeed(error.status === 404)),
+                  )
+                : false;
             const response = hostingResponse(healthy);
             if (cache) yield* Effect.tryPromise(() => cache.put(cacheKey, response.clone())).pipe(Effect.ignore);
             return response;

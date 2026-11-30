@@ -510,6 +510,7 @@ import {
   loadElectronUpdater,
   supportsInstalledUpdates,
   type UpdateAdapter,
+  type UpdateInstallPreparation,
   UpdateOperationFailure,
   UpdateService,
 } from "./update-service";
@@ -716,7 +717,7 @@ export interface ApplicationServiceContext {
   forwardVoiceServerSettings: (settings: VoiceServerSettings | null) => void;
   forwardWorkflowNotice: (notice: WorkflowNotice) => void;
   forwardAccountCreditsChanged: () => void;
-  prepareForUpdateInstall: () => Promise<void>;
+  prepareForUpdateInstall: (install: UpdateInstallPreparation) => Promise<void>;
   quitting: () => boolean;
 }
 

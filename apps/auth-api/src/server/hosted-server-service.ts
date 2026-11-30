@@ -147,6 +147,14 @@ const CLAIM_OPEN_SQL = `(hosted_servers.auth_session_id IS NULL OR NOT EXISTS(
   SELECT 1 FROM auth_sessions WHERE auth_sessions.id = hosted_servers.auth_session_id AND auth_sessions.revoked_at IS NULL))`;
 /** The same list as `isOpenBillingStatus`: a subscription that Stripe can still charge. */
 const OPEN_STATUSES_SQL = "('active', 'trialing', 'past_due', 'unpaid', 'paused')";
+/**
+ * A new account gets one hosted server without a plan for this long. The trial needs no Stripe
+ * payment: `is_trial` rows count as entitled until `trial_ends_at`, then the plan rules apply.
+ */
+const TRIAL_DURATION_MS = 30 * 60_000;
+/** An account older than this gets a trial only when it never had a server or a subscription. */
+const TRIAL_ACCOUNT_AGE_MS = 24 * 60 * 60_000;
+const TRIAL_SERVER_NAME = "Cloud server";
 
 export type HostedServerBindings = Pick<
   WorkerBindings,
@@ -224,6 +232,8 @@ interface HostedServerRow {
   last_wake_reason: Exclude<WakeReason, "retention"> | null;
   /** When the Worker asked boat for the current start. NULL when no start waits. */
   start_requested_at: number | null;
+  is_trial: number;
+  trial_ends_at: number | null;
   created_at: number;
   updated_at: number;
   deletion_scheduled_at: number | null;
@@ -232,8 +242,8 @@ interface HostedServerRow {
 
 const ROW_COLUMNS = `server_id, owner_user_id, name, provider_sandbox_id, provider_template, size, pending_size, plan, billing_interval, currency,
   checkout_session_id, idempotency_key, desired_state, observed_state, observed_error, provider_event_at, auth_session_id,
-  last_active_at, lease_until, next_run_at, last_wake_reason, start_requested_at, created_at, updated_at, deletion_scheduled_at,
-  deletion_subscription_id`;
+  last_active_at, lease_until, next_run_at, last_wake_reason, start_requested_at, is_trial, trial_ends_at, created_at, updated_at,
+  deletion_scheduled_at, deletion_subscription_id`;
 
 /** The billing calls that hosted servers use. */
 export type HostedServerBilling = Pick<
@@ -349,13 +359,17 @@ export class HostedServerService {
     });
   }
 
-  isAvailableFor(user: Pick<AuthUser, "id" | "email">): boolean {
-    const allowed =
+  #allowedFor(user: Pick<AuthUser, "id" | "email">): boolean {
+    return (
       this.#developerAccess ||
       this.#allowed.has("*") ||
       this.#allowed.has(user.id) ||
-      this.#allowed.has(user.email.toLowerCase());
-    return this.#enabled && this.#billing !== null && allowed;
+      this.#allowed.has(user.email.toLowerCase())
+    );
+  }
+
+  isAvailableFor(user: Pick<AuthUser, "id" | "email">): boolean {
+    return this.#enabled && this.#billing !== null && this.#allowedFor(user);
   }
 
   /** The plans and prices that the create dialog shows. */
@@ -377,6 +391,7 @@ export class HostedServerService {
       user: AuthUser,
     ): Effect.fn.Return<HostedServerList, HostedFailure, HostedServerDependencies> {
       const dependencies = yield* HostedServerDependencies;
+      yield* this.#ensureTrial(user);
       const rows = yield* hostedCall(() =>
         dependencies.database
           .prepare(
@@ -395,6 +410,72 @@ export class HostedServerService {
     },
     (operation) => operation.pipe(Effect.provide(this.#layer)),
   ).bind(this);
+
+  /**
+   * Gives a new account one hosted server without a plan, so it can try Whilo before it pays. The
+   * trial needs no Stripe key and does not check the billing allow list's paid path: it runs while
+   * the account is new, or while the account never had a server or a subscription. An account gets
+   * at most one trial row, also a deleted one, so deleting it does not start another.
+   */
+  readonly #ensureTrial = Effect.fn("HostedServerService.ensureTrial")(function* (
+    this: HostedServerService,
+    user: AuthUser,
+  ): Effect.fn.Return<void, HostedFailure, HostedServerDependencies> {
+    const dependencies = yield* HostedServerDependencies;
+    if (!this.#enabled || !this.#allowedFor(user)) return;
+    const state = yield* hostedCall(() =>
+      dependencies.database
+        .prepare(
+          `SELECT
+             (SELECT COUNT(*) FROM hosted_servers WHERE owner_user_id = ?) AS servers,
+             (SELECT COUNT(*) FROM hosted_servers WHERE owner_user_id = ? AND is_trial = 1) AS trials,
+             (SELECT created_at FROM users WHERE id = ?) AS user_created_at,
+             (SELECT COUNT(*) FROM billing_subscriptions WHERE user_id = ?) AS subscriptions`,
+        )
+        .bind(user.id, user.id, user.id, user.id)
+        .first<{
+          servers: number;
+          trials: number;
+          user_created_at: number | null;
+          subscriptions: number;
+        }>(),
+    );
+    if (!state || state.trials > 0 || state.servers > 0) return;
+    const now = dependencies.now();
+    const newAccount = state.user_created_at !== null && now - state.user_created_at < TRIAL_ACCOUNT_AGE_MS;
+    if (!newAccount && state.subscriptions > 0) return;
+    const serverId = crypto.randomUUID();
+    const inserted = yield* hostedCall(() =>
+      dependencies.database
+        .prepare(
+          `INSERT INTO hosted_servers(
+             server_id, owner_user_id, name, size, plan, billing_interval, currency,
+             desired_state, observed_state, idempotency_key, legacy_member_limits,
+             is_trial, trial_ends_at, created_at, updated_at
+           ) VALUES (?, ?, ?, 'small', 'starter', 'month', 'usd', 'running', 'awaiting_payment', ?, 0, 1, ?, ?, ?)
+           ON CONFLICT(owner_user_id, idempotency_key) DO NOTHING`,
+        )
+        .bind(serverId, user.id, TRIAL_SERVER_NAME, "trial", now + TRIAL_DURATION_MS, now, now)
+        .run(),
+    );
+    if (inserted.meta.changes !== 1) return;
+    dependencies.analytics.track(user.id, {
+      name: "hosted_server_action",
+      action: "trial_started",
+      plan: "starter",
+      size: "small",
+    });
+    // The provision runs after the list reply; the cron's trial sweep is the backstop. A failure is
+    // left to the sweep, so the list never waits on it.
+    const row = yield* this.#requireRow(serverId);
+    dependencies.schedule(
+      this.#applyPlan(row).pipe(
+        Effect.provide(this.#layer),
+        Effect.catch(() => Effect.void),
+        Effect.asVoid,
+      ),
+    );
+  });
 
   /**
    * Adds a server that waits for payment, and returns its Stripe Checkout page. The sandbox is made only
@@ -830,6 +911,8 @@ export class HostedServerService {
         state: row.observed_state,
         error: row.observed_error,
         sleeping: row.desired_state === "idle",
+        isTrial: row.is_trial === 1,
+        trialEndsAt: row.is_trial === 1 ? row.trial_ends_at : null,
       };
     },
     (operation) => operation.pipe(Effect.provide(this.#layer)),
@@ -1269,6 +1352,31 @@ export class HostedServerService {
           }),
         );
       }
+      // A trial server provisions without a plan and stops when its free time ends. It runs outside
+      // the billing block: a trial needs no Stripe key, and its expiry must not wait for one.
+      const trials = yield* hostedCall(() =>
+        dependencies.database
+          .prepare(
+            `SELECT ${ROW_COLUMNS} FROM hosted_servers
+           WHERE is_trial = 1 AND desired_state NOT IN ('stopped', 'deleted')
+             AND (observed_state = 'awaiting_payment' OR observed_state = 'error'
+               OR (trial_ends_at IS NOT NULL AND trial_ends_at <= ?))
+           LIMIT ?`,
+          )
+          .bind(now, TICK_BATCH_SIZE)
+          .all<HostedServerRow>(),
+      );
+      yield* run(trials.results, (row) =>
+        Effect.gen({ self: this }, function* () {
+          if (row.observed_state === "error" && !row.provider_sandbox_id && row.desired_state === "running") {
+            if (yield* this.#retrySetup(row)) result.provisioned += 1;
+            return;
+          }
+          const change = yield* this.#applyPlan(row);
+          if (change === "provisioned") result.provisioned += 1;
+          if (change === "stopped") result.stopped += 1;
+        }),
+      );
       yield* hostedCall(() =>
         dependencies.database
           .prepare(
@@ -1612,6 +1720,23 @@ export class HostedServerService {
     );
   });
 
+  /**
+   * True while the server has a plan it can use: an open subscription, or an unexpired trial. The
+   * trial counts only until `trial_ends_at`; after that the subscription decides alone.
+   */
+  readonly #planEntitled = Effect.fn("HostedServerService.planEntitled")(function* (
+    this: HostedServerService,
+    row: HostedServerRow,
+  ): Effect.fn.Return<boolean, HostedFailure, HostedServerDependencies> {
+    const dependencies = yield* HostedServerDependencies;
+    const now = dependencies.now();
+    if (row.is_trial === 1 && row.trial_ends_at !== null && row.trial_ends_at > now) return true;
+    const entitlement = yield* getServerEntitlement(dependencies.database, row.server_id, now).pipe(
+      Effect.mapError(hostedFailure),
+    );
+    return entitlement !== null;
+  });
+
   /** Makes the server match its plan. `getServerEntitlement` is the only place that decides the plan. */
   readonly #applyPlan = Effect.fn("HostedServerService.applyPlan")(function* (
     this: HostedServerService,
@@ -1619,10 +1744,9 @@ export class HostedServerService {
   ): Effect.fn.Return<"provisioned" | "renewed" | "stopped" | null, HostedFailure, HostedServerDependencies> {
     const dependencies = yield* HostedServerDependencies;
     if (row.desired_state === "deleted") return null;
-    const entitlement = yield* getServerEntitlement(dependencies.database, row.server_id, dependencies.now()).pipe(
-      Effect.mapError(hostedFailure),
-    );
-    if (entitlement) {
+    const now = dependencies.now();
+    const entitled = yield* this.#planEntitled(row);
+    if (entitled) {
       if (row.observed_state === "awaiting_payment") {
         yield* this.#provision(row);
         return "provisioned";
@@ -1633,9 +1757,12 @@ export class HostedServerService {
       }
       return null;
     }
+    // An expired trial ends like an unpaid plan, also while it still waits for its first sandbox: the
+    // stopped row is what the client reads as `plan_ended` and what Checkout can sell a plan for.
+    const trialEnded = row.is_trial === 1 && row.trial_ends_at !== null && row.trial_ends_at <= now;
     if (
       (row.desired_state === "running" || row.desired_state === "idle") &&
-      row.observed_state !== "awaiting_payment"
+      (row.observed_state !== "awaiting_payment" || trialEnded)
     ) {
       yield* this.#endPlan(row);
       return "stopped";
@@ -1866,12 +1993,7 @@ export class HostedServerService {
   ): Effect.fn.Return<boolean, HostedFailure, HostedServerDependencies> {
     const dependencies = yield* HostedServerDependencies;
     if (row.desired_state !== "running" || row.observed_state !== "error" || row.provider_sandbox_id) return false;
-    if (
-      !(yield* getServerEntitlement(dependencies.database, row.server_id, dependencies.now()).pipe(
-        Effect.mapError(hostedFailure),
-      ))
-    )
-      return false;
+    if (!(yield* this.#planEntitled(row))) return false;
     const reset = yield* hostedCall(() =>
       dependencies.database
         .prepare(
@@ -2321,7 +2443,7 @@ export class HostedServerService {
         );
         return yield* this.#resume({ ...row, pending_size: null });
       }
-          // 409: the provider already resumes or runs it; the webhook or the cron reports the result. boat
+      // 409: the provider already resumes or runs it; the webhook or the cron reports the result. boat
       // kept its old stop time, so the next activity sets a new one. A rate limit no longer applies, so the
       // cron reads the provider when the webhook does not come.
       if (error instanceof BoatApiError && error.status === 409) {
@@ -2365,11 +2487,7 @@ export class HostedServerService {
       // Config/credential errors (401/403) or transport errors must surface as clean availability
       // failures to the user, never as raw provider errors or 500s.
       if (error instanceof BoatApiError && (error.status === 401 || error.status === 403)) {
-        return yield* new HostedServerServiceError(
-          403,
-          "hosting_unavailable",
-          "Hosted servers are not available.",
-        );
+        return yield* new HostedServerServiceError(403, "hosting_unavailable", "Hosted servers are not available.");
       }
       return yield* new HostedServerServiceError(
         502,
@@ -2472,11 +2590,7 @@ export class HostedServerService {
       if (Result.isFailure(operationResult3)) {
         const error = operationResult3.failure;
         if (error instanceof BoatApiError && (error.status === 401 || error.status === 403)) {
-          return yield* new HostedServerServiceError(
-            403,
-            "hosting_unavailable",
-            "Hosted servers are not available.",
-          );
+          return yield* new HostedServerServiceError(403, "hosting_unavailable", "Hosted servers are not available.");
         }
         return yield* new HostedServerServiceError(
           502,
@@ -2531,11 +2645,7 @@ export class HostedServerService {
           // A refusal does not prove that the earlier create made no sandbox: the template can be gone
           // since. The deletion stays pending, and the cron asks again.
           if (error instanceof BoatApiError && (error.status === 401 || error.status === 403)) {
-            return yield* new HostedServerServiceError(
-              403,
-              "hosting_unavailable",
-              "Hosted servers are not available.",
-            );
+            return yield* new HostedServerServiceError(403, "hosting_unavailable", "Hosted servers are not available.");
           }
           return yield* new HostedServerServiceError(
             502,
@@ -2675,6 +2785,8 @@ function summary(row: HostedServerRow): HostedServerSummary {
     currency: row.currency,
     state: row.observed_state,
     error: row.observed_error,
+    isTrial: row.is_trial === 1,
+    trialEndsAt: row.trial_ends_at,
     createdAt: new Date(row.created_at).toISOString(),
     updatedAt: new Date(row.updated_at).toISOString(),
   };

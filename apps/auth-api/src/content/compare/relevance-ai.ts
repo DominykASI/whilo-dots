@@ -17,7 +17,7 @@ export const RELEVANCE_AI_COMPARISON: Comparison = {
     "You do not want to design actions, wire vendors and debug orchestration as a build project.",
   ],
   rivalPlans:
-    "Relevance AI bills in actions plus vendor credits: the Pro plan is $19 a month for 2,500 actions and $20 in vendor credits, the Team plan $234 a month for 7,000 actions and $70 in credits, and Enterprise is custom. Top-ups cost $80 per 1,000 actions.",
+    "Relevance AI bills in actions plus vendor credits: the Pro plan is $19 a month billed annually ($29 monthly) for 2,500 actions and $20 in vendor credits, the Team plan $234 a month annually ($349 monthly) for 7,000 actions and $70 in credits, and Enterprise is custom. Top-ups cost $80 per 1,000 actions. The free plan is retired for new signups.",
   chooseRival: [
     "You have engineers who want full composability: design your own actions, wire your own vendors, and debug orchestration yourself.",
     "You want the most transparent pricing in the category: actions are separated from vendor credits, and you can bring your own keys.",
@@ -30,7 +30,7 @@ export const RELEVANCE_AI_COMPARISON: Comparison = {
       topic: "Price and account",
       openbot: OPENBOT_TEXT.price,
       rival:
-        "Pro is $19 a month for 2,500 actions and $20 in vendor credits; Team is $234 a month for 7,000 actions and $70 in credits, with rollover. Top-ups cost $80 per 1,000 actions.",
+        "Pro is $19 a month billed annually ($29 monthly) for 2,500 actions and $20 in vendor credits; Team is $234 a month annually ($349 monthly) for 7,000 actions and $70 in credits, with rollover. Top-ups cost $80 per 1,000 actions. The free plan is retired for new signups.",
     },
     {
       icon: "cpu",
@@ -131,7 +131,7 @@ export const RELEVANCE_AI_COMPARISON: Comparison = {
       title: "Models and what you pay",
       openbot: OPENBOT_TEXT.plansSection,
       rival:
-        "Relevance AI separates its own actions from vendor credits: model costs pass through without markup, and you can bring your own keys. Pro is $19 a month for 2,500 actions and $20 in vendor credits; Team is $234 a month for 7,000 actions and $70 in credits; top-ups are $80 per 1,000 actions. Compute and orchestration fees apply on top of the model costs, so the real bill per agent depends on how much work it does.",
+        "Relevance AI separates its own actions from vendor credits: model costs pass through without markup, and you can bring your own keys. Pro is $19 a month billed annually ($29 monthly) for 2,500 actions and $20 in vendor credits; Team is $234 a month annually ($349 monthly) for 7,000 actions and $70 in credits; top-ups are $80 per 1,000 actions. Compute and orchestration fees apply on top of the model costs, so the real bill per agent depends on how much work it does.",
       better: "rival",
     },
     {
@@ -165,7 +165,7 @@ export const RELEVANCE_AI_COMPARISON: Comparison = {
     {
       question: "Is Relevance AI cheaper than Whilo?",
       answer:
-        "It depends on the work. Relevance AI starts at $19 a month plus vendor credits and compute fees, and scales by actions. Whilo is free for noncommercial use, and paid plans and credit packs start at $10 — its agents use the AI plans you already pay for.",
+        "It depends on the work. Relevance AI's Pro plan starts at $19 a month billed annually ($29 monthly) plus vendor credits and compute fees, and scales by actions; the free plan is retired. Whilo is free for noncommercial use, and paid plans and credit packs start at $10 — its agents use the AI plans you already pay for.",
     },
     {
       question: "Can I bring my own model keys to Whilo?",

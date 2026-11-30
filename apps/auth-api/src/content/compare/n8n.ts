@@ -8,7 +8,7 @@ import { type Comparison, OPENBOT_TEXT } from "./comparison";
 export const N8N_COMPARISON: Comparison = {
   rival: { name: "n8n", mark: "n8n" },
   answer:
-    "Choose Whilo if you want AI employees that do marketing work — or a workspace where a team of agents already runs with computers, memory and approvals. Choose n8n if you want to build and own deterministic automations yourself, self-hosted or in its cloud, with more than 500 integrations.",
+    "Choose Whilo if you want AI employees that do marketing work — or a workspace where a team of agents already runs with computers, memory and approvals. Choose n8n if you want to build and own deterministic automations yourself, self-hosted or in its cloud, with more than 2,000 listed integrations.",
   chooseOpenBot: [
     "You want marketing employees that create, publish, reply and run tests out of the box, not workflows you design.",
     "You want agents that persist — with memory, routines and approvals — instead of stateless runs you assemble per execution.",
@@ -17,9 +17,9 @@ export const N8N_COMPARISON: Comparison = {
     "You do not want to maintain a build backlog of workflows.",
   ],
   rivalPlans:
-    "n8n bills per workflow execution: the self-hosted Community edition is free under its Sustainable Use License, Cloud Starter is €20 a month for 2,500 executions, Pro €50 a month for 10,000, and Business and Enterprise are custom.",
+    "n8n bills per workflow execution: the self-hosted Community edition is free under its Sustainable Use License, Cloud Starter is €20 a month billed annually (€24 monthly) for 2,500 executions, Pro €50 a month annually (€60 monthly) for 10,000, Business €667 a month annually and self-hosted only, and Enterprise is custom.",
   chooseRival: [
-    "You enjoy building automation and want full control: n8n gives you 500-plus integrations and a visual canvas you own.",
+    "You enjoy building automation and want full control: n8n gives you more than 2,000 listed integrations and a visual canvas you own.",
     "You need deterministic plumbing — moving data between systems on a schedule — that you want to run yourself, free, forever.",
     "You want to self-host the automation platform on your own infrastructure.",
     "Your team already knows n8n and has workflows that work.",
@@ -30,7 +30,7 @@ export const N8N_COMPARISON: Comparison = {
       topic: "Price and account",
       openbot: OPENBOT_TEXT.price,
       rival:
-        "Self-hosted Community is free. Cloud Starter is €20 a month for 2,500 executions, Pro €50 a month for 10,000, Business €667 a month self-hosted, Enterprise custom. Every workflow run — and every chatbot message — counts as an execution.",
+        "Self-hosted Community is free. Cloud plans are billed annually: Starter €20 a month for 2,500 executions, Pro €50 a month for 10,000, Business €667 a month and self-hosted only, Enterprise custom. Every workflow run — and every chatbot message — counts as an execution.",
     },
     {
       icon: "cpu",
@@ -86,7 +86,8 @@ export const N8N_COMPARISON: Comparison = {
       icon: "puzzle",
       topic: "Integrations",
       openbot: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
-      rival: "More than 500 native nodes, plus community nodes and MCP support — the broadest plumbing catalog.",
+      rival:
+        "More than 2,000 listed integrations, 400+ core nodes, plus community nodes and MCP support — the broadest plumbing catalog.",
       better: "rival",
     },
     {
@@ -119,7 +120,7 @@ export const N8N_COMPARISON: Comparison = {
     },
   ],
   intro:
-    "n8n is the automation platform technical teams love: more than 500 integrations, a huge community, a free self-hosted edition, and an AI Agent node that can call models inside a workflow. It gives you the blocks, and you build everything. Whilo ships the team instead: Whilo Pets are ready-made marketing employees that create, publish, reply and run tests with zero setup, and Whilo Dots is a workspace where agents run persistently on their own computers with memory, routines and approval gates. The two can also coexist — keep n8n for deterministic plumbing, and let Whilo do the judgment work.",
+    "n8n is the automation platform technical teams love: more than 2,000 listed integrations, a huge community, a free self-hosted edition, and an AI Agent node that can call models inside a workflow. It gives you the blocks, and you build everything. Whilo ships the team instead: Whilo Pets are ready-made marketing employees that create, publish, reply and run tests with zero setup, and Whilo Dots is a workspace where agents run persistently on their own computers with memory, routines and approval gates. The two can also coexist — keep n8n for deterministic plumbing, and let Whilo do the judgment work.",
   sections: [
     {
       title: "A canvas you build, or employees that work",
@@ -132,7 +133,7 @@ export const N8N_COMPARISON: Comparison = {
       title: "Models and what you pay",
       openbot: OPENBOT_TEXT.plansSection,
       rival:
-        "n8n bills per execution: a Cloud Starter plan is €20 a month for 2,500 executions, Pro €50 for 10,000, and Business €667 self-hosted; the self-hosted Community edition is free. Model costs go to whichever provider you configure. Because each chatbot message or agent step counts as executions, conversational agents burn quota quickly — a real workflow plus an AI agent costs more than its sticker price suggests.",
+        "n8n bills per execution on annual billing: a Cloud Starter plan is €20 a month for 2,500 executions, Pro €50 for 10,000, and Business €667 self-hosted only; monthly billing costs more, and the self-hosted Community edition is free. Model costs go to whichever provider you configure. Because each chatbot message or agent step counts as executions, conversational agents burn quota quickly — a real workflow plus an AI agent costs more than its sticker price suggests.",
       better: "rival",
     },
     {

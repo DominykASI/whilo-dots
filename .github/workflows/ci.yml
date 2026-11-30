@@ -1044,7 +1044,9 @@ jobs:
 
   deploy-production:
     name: Deploy Cloudflare production
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # This fork deploys the Worker manually with wrangler; the job stays off until
+    # WHILO_CI_DEPLOY=true is set after the production secret set exists.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.WHILO_CI_DEPLOY == 'true'
     # `surfaces` gates the deploy even though the Worker it ships lives in
     # `apps/auth-api`, which `api` already covers: mobile, the site router, the
     # team client and the remote stack all consume the account API, so a red

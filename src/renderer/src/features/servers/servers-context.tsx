@@ -38,12 +38,13 @@ const Servers = createSimpleContext({
     const [serverList, setServerList] = createSignal<ServerSummary[]>([]);
     /** The end of each hosted trial server, from the last hosted server list read. */
     const [hostedTrialEnds, setHostedTrialEnds] = createSignal<ReadonlyMap<string, number>>(new Map());
-    const servers = createMemo(() => {
+    const servers = createMemo<ServerSummary[]>(() => {
       const ends = hostedTrialEnds();
       if (ends.size === 0) return serverList();
-      return serverList().map((server) =>
-        ends.has(server.id) ? { ...server, hostedTrialEndsAt: ends.get(server.id) } : server,
-      );
+      return serverList().map((server) => {
+        const endsAt = ends.get(server.id);
+        return endsAt === undefined ? server : { ...server, hostedTrialEndsAt: endsAt };
+      });
     });
     const setServers = setServerList;
     const [hostStatus, setHostStatus] = createSignal<HostStatus>(FALLBACK_HOST_STATUS);

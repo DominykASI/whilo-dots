@@ -8,13 +8,13 @@ import { z } from "zod";
  */
 export interface WebFirstRunState {
   /** Epoch ms when the welcome was answered, by a pick or by skipping. */
-  welcomeDoneAt?: number;
+  welcomeDoneAt?: number | undefined;
   /** Epoch ms when the first agent was created through the first-agent form. */
-  agentCreatedAt?: number;
+  agentCreatedAt?: number | undefined;
   /** The checklist card was dismissed. */
-  checklistDismissed?: boolean;
+  checklistDismissed?: boolean | undefined;
   /** Checklist steps the user marked done by hand. */
-  manual?: string[];
+  manual?: string[] | undefined;
 }
 
 const STORAGE_KEY = "whilo.web.first-run";

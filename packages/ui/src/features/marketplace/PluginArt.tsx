@@ -133,11 +133,13 @@ function BrowserMark(props: { class?: string | undefined }) {
 }
 
 function LatexMark(props: { class?: string | undefined }) {
-  return <Sigma class={props.class} aria-hidden="true" />;
+  return <Sigma {...(props.class === undefined ? {} : { class: props.class })} aria-hidden="true" />;
 }
 
 function VisualizeMark(props: { class?: string | undefined }) {
-  return <ChartNoAxesColumnIncreasing class={props.class} aria-hidden="true" />;
+  return (
+    <ChartNoAxesColumnIncreasing {...(props.class === undefined ? {} : { class: props.class })} aria-hidden="true" />
+  );
 }
 
 /** Globe with a scale badge for the World Legal Desk card: the desk itself. */

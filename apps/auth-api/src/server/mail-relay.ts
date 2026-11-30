@@ -7,8 +7,8 @@ import { type PreparedEmailMessage, sendPrivateEmail } from "./smtp-email-delive
 // `POST /v1/mail/transactional`: one bearer-token caller sends plain-text mail through the same
 // SMTP path as the account emails, so a service such as Whilo Pets does not need its own mail
 // password. The sending mailbox always decides `From`; a `from` field in the body is ignored.
-export const TRANSACTIONAL_MAIL_SUBJECT_LIMIT = 200;
-export const TRANSACTIONAL_MAIL_TEXT_LIMIT = 20 * 1024;
+const TRANSACTIONAL_MAIL_SUBJECT_LIMIT = 200;
+const TRANSACTIONAL_MAIL_TEXT_LIMIT = 20 * 1024;
 // The body limit leaves room for the JSON framing around a largest text.
 export const TRANSACTIONAL_MAIL_BODY_LIMIT = TRANSACTIONAL_MAIL_TEXT_LIMIT + 4 * 1024;
 

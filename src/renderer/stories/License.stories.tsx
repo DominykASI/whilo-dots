@@ -48,14 +48,7 @@ function LicenseStory(props: { calls: LicenseDesktopApi; details?: BillingDetail
       <BillingPanel
         store={billing}
         available
-        license={
-          <LicenseSection
-            store={store}
-            billingDetails={props.details ? api : undefined}
-            onManagePayment={() => undefined}
-            onContactUs={() => undefined}
-          />
-        }
+        license={<LicenseSection store={store} onManagePayment={() => undefined} onContactUs={() => undefined} />}
       />
     </main>
   );

@@ -263,8 +263,8 @@ export const messages = {
   "mobile.workflow.github.event.pr.checksFailed": "Checks fehlgeschlagen",
   "mobile.workflow.github.event.pr.merged": "Pull Request gemergt",
   "mobile.workflow.github.event.comment": "Neuer Kommentar",
-  "mobile.workflow.github.event.mention": "@openbotgit erwähnt",
-  "mobile.workflow.github.event.assigned": "@openbotgit zugewiesen",
+  "mobile.workflow.github.event.mention": "@whilogit erwähnt",
+  "mobile.workflow.github.event.assigned": "@whilogit zugewiesen",
   "mobile.workflow.github.trigger.event": "Ereignis",
   "mobile.workflow.github.trigger.labelAdded": "Label hinzugefügt",
   "mobile.workflow.github.trigger.hasLabel": "Hat Label",
@@ -338,8 +338,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Als nicht geplant",
   "mobile.workflow.discord.hostOnly":
     "Nur der Computer, auf dem Whilo läuft, hat die Discord-Server. Ändere diesen Schritt in Whilo auf diesem Computer.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Ändere diesen Auslöser in Whilo auf dem Computer, auf dem er läuft.",
+  "mobile.workflow.discord.triggerComputerOnly": "Ändere diesen Auslöser in Whilo auf dem Computer, auf dem er läuft.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Server",
   "mobile.workflow.discord.event": "Ereignis",

@@ -2,8 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/workflow";
 
 export const messages = {
-  "mobile.workflow.unsupported":
-    "Mettez Whilo à jour sur ce serveur pour utiliser les workflows sur votre téléphone.",
+  "mobile.workflow.unsupported": "Mettez Whilo à jour sur ce serveur pour utiliser les workflows sur votre téléphone.",
   "mobile.workflow.offline": "Le serveur est hors ligne. Les workflows s’affichent quand il se connecte.",
   "mobile.workflow.list.loading": "Chargement…",
   "mobile.workflow.list.loadFailed": "Impossible de charger les workflows.",
@@ -262,8 +261,8 @@ export const messages = {
   "mobile.workflow.github.event.pr.checksFailed": "Checks en échec",
   "mobile.workflow.github.event.pr.merged": "Pull request fusionnée",
   "mobile.workflow.github.event.comment": "Nouveau commentaire",
-  "mobile.workflow.github.event.mention": "@openbotgit mentionné",
-  "mobile.workflow.github.event.assigned": "Assigné à @openbotgit",
+  "mobile.workflow.github.event.mention": "@whilogit mentionné",
+  "mobile.workflow.github.event.assigned": "Assigné à @whilogit",
   "mobile.workflow.github.trigger.event": "Événement",
   "mobile.workflow.github.trigger.labelAdded": "Étiquette ajoutée",
   "mobile.workflow.github.trigger.hasLabel": "Avec étiquette",

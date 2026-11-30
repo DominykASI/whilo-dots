@@ -144,8 +144,7 @@ export const messages = {
   "mobile.workflow.step.questionHint": "Запуск ждёт, пока вы не одобрите или не отклоните. Вы получите уведомление.",
   "mobile.workflow.step.text": "Текст",
   "mobile.workflow.step.sendTo": "Куда отправить",
-  "mobile.workflow.step.channelHint":
-    "Место в мессенджере выбирает владелец или администратор в Whilo на компьютере.",
+  "mobile.workflow.step.channelHint": "Место в мессенджере выбирает владелец или администратор в Whilo на компьютере.",
   "mobile.workflow.problem.noTitle": "Введите название.",
   "mobile.workflow.problem.noAgent": "Выберите агента",
   "mobile.workflow.problem.agentGone": "Агент недоступен. Выберите агента",
@@ -279,8 +278,8 @@ export const messages = {
   "mobile.workflow.github.event.pr.checksFailed": "Проверки не прошли",
   "mobile.workflow.github.event.pr.merged": "Пул-реквест слит",
   "mobile.workflow.github.event.comment": "Новый комментарий",
-  "mobile.workflow.github.event.mention": "Упоминание @openbotgit",
-  "mobile.workflow.github.event.assigned": "Назначено @openbotgit",
+  "mobile.workflow.github.event.mention": "Упоминание @whilogit",
+  "mobile.workflow.github.event.assigned": "Назначено @whilogit",
   "mobile.workflow.github.trigger.event": "Событие",
   "mobile.workflow.github.trigger.labelAdded": "Добавлена метка",
   "mobile.workflow.github.trigger.hasLabel": "Есть метка",
@@ -354,8 +353,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Не планируется",
   "mobile.workflow.discord.hostOnly":
     "Серверы Discord есть только на компьютере, где работает Whilo. Измените этот шаг в Whilo на этом компьютере.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Измените этот триггер в Whilo на компьютере, который его запускает.",
+  "mobile.workflow.discord.triggerComputerOnly": "Измените этот триггер в Whilo на компьютере, который его запускает.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Сервер",
   "mobile.workflow.discord.event": "Событие",

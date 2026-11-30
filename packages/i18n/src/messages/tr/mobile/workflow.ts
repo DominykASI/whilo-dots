@@ -257,8 +257,8 @@ export const messages = {
   "mobile.workflow.github.event.pr.checksFailed": "Denetimler başarısız",
   "mobile.workflow.github.event.pr.merged": "Çekme isteği birleştirildi",
   "mobile.workflow.github.event.comment": "Yeni yorum",
-  "mobile.workflow.github.event.mention": "Bahsedildi: @openbotgit",
-  "mobile.workflow.github.event.assigned": "Atandı: @openbotgit",
+  "mobile.workflow.github.event.mention": "Bahsedildi: @whilogit",
+  "mobile.workflow.github.event.assigned": "Atandı: @whilogit",
   "mobile.workflow.github.trigger.event": "Olay",
   "mobile.workflow.github.trigger.labelAdded": "Eklenen etiket",
   "mobile.workflow.github.trigger.hasLabel": "Etiketi var",
@@ -333,8 +333,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Planlanmadı olarak",
   "mobile.workflow.discord.hostOnly":
     "Discord sunucuları yalnızca Whilo'u çalıştıran bilgisayarda bulunur. Bu adımı o bilgisayardaki Whilo'ta değiştirin.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Bu tetikleyiciyi onu çalıştıran bilgisayardaki Whilo'ta değiştirin.",
+  "mobile.workflow.discord.triggerComputerOnly": "Bu tetikleyiciyi onu çalıştıran bilgisayardaki Whilo'ta değiştirin.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Sunucu",
   "mobile.workflow.discord.event": "Olay",

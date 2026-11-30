@@ -112,19 +112,22 @@ export class BoatClient {
 
   createSandbox(input: {
     type: BoatSandboxType;
-    from: string;
+    /** The boat snapshot to start from. Null makes a base sandbox, for an account with no snapshots. */
+    from: string | null;
     env: Record<string, string>;
     ttlSeconds: number;
     idempotencyKey: string;
+    /** Runs as the sandbox user after provisioning. The template's env handoff is the default. */
+    setupScript?: string;
   }) {
     return boatRequest("POST", "/sandboxes", {
       body: {
         type: input.type,
-        from: input.from,
+        ...(input.from === null ? {} : { from: input.from }),
         env: input.env,
         noEnv: true,
         ttlSeconds: input.ttlSeconds,
-        setupScript: HOSTED_SERVER_SETUP_SCRIPT,
+        setupScript: input.setupScript ?? HOSTED_SERVER_SETUP_SCRIPT,
       },
       headers: { "Idempotency-Key": input.idempotencyKey },
     })

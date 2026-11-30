@@ -66,6 +66,7 @@ import {
   hostedArchiveKeys,
   type StoredArchive,
 } from "./hosted-archive-restore";
+import { BASE_HOSTED_TEMPLATE, hostedBaseSetupScript } from "./hosted-base-setup";
 import { createHostedPoolAlert, type HostedPoolAlert } from "./hosted-pool-alert";
 import { primaryD1, replicaD1 } from "./observed-d1";
 import type { RemoteFailure } from "./remote-control-plane";
@@ -137,6 +138,9 @@ export type HostedServerBindings = Pick<
   | "HOSTED_SERVERS_ALLOWED_USER_IDS"
   | "HOSTED_SERVERS_DEVELOPER_KEY"
   | "HOSTED_SERVER_TEMPLATE"
+  | "HOSTED_SERVER_AUTH_API_URL"
+  | "HOSTED_SERVER_APPIMAGE_URL"
+  | "HOSTED_SERVER_APPIMAGE_SHA256"
   | "BOAT_API_KEY"
   | "BOAT_WEBHOOK_SECRET"
   | "REMOTE_TICKET_PRIVATE_JWK"
@@ -288,6 +292,8 @@ export class HostedServerService {
 
   readonly #boat: BoatClient | null;
   readonly #template: string | null;
+  /** The base-sandbox setup script, or null when a configured value is not safe to send to boat. */
+  readonly #baseSetup: string | null;
   readonly #ticketKey: string | null;
   readonly #webhookSecret: string | null;
   #claimSecret: string | null = null;
@@ -305,6 +311,13 @@ export class HostedServerService {
     const apiKey = bindings.BOAT_API_KEY?.trim() || null;
     this.#boat = apiKey ? new BoatClient({ apiKey, fetch: options.fetch }) : null;
     this.#template = bindings.HOSTED_SERVER_TEMPLATE?.trim() || null;
+    // Built for every mode: a row that stored `base` as its provider template keeps it after the
+    // Worker binding changes, and its retries still send the base request.
+    this.#baseSetup = hostedBaseSetupScript({
+      appImageUrl: bindings.HOSTED_SERVER_APPIMAGE_URL,
+      appImageSha256: bindings.HOSTED_SERVER_APPIMAGE_SHA256,
+      authApiUrl: bindings.HOSTED_SERVER_AUTH_API_URL,
+    });
     this.#webhookSecret = bindings.BOAT_WEBHOOK_SECRET?.trim() || null;
     this.#ticketKey = bindings.REMOTE_TICKET_PRIVATE_JWK?.trim() || null;
     this.#enabled =
@@ -2078,7 +2091,12 @@ export class HostedServerService {
     }
     const boat = dependencies.boat;
     const template = this.#template;
-    if (!boat || !template || !secret) {
+    if (
+      !boat ||
+      !template ||
+      !secret ||
+      ((row.provider_template ?? template) === BASE_HOSTED_TEMPLATE && this.#baseSetup === null)
+    ) {
       return yield* new HostedServerServiceError(503, "hosting_not_configured", "Hosted servers are not configured.");
     }
     const claim = yield* hostedClaim(secret, row.server_id).pipe(Effect.mapError(hostedFailure));
@@ -2115,7 +2133,7 @@ export class HostedServerService {
     );
     if (claimed.meta.changes !== 1) return;
     if (boatReason) yield* this.#alertBoatStart(row, boatReason);
-    const request = createRequest({ ...row, size }, from, claim);
+    const request = createRequest({ ...row, size }, from, claim, this.#baseSetup);
     return yield* Effect.gen({ self: this }, function* () {
       const sandbox = yield* boat.createSandbox(request).pipe(
         Effect.catch((error) => {
@@ -3114,12 +3132,14 @@ export class HostedServerService {
     const providerTemplate = row.provider_template;
     const boat = dependencies.boat;
     const secret = yield* this.#claimKey();
-    if (!boat || !secret || !providerTemplate) return null;
+    if (!boat || !secret || !providerTemplate || (providerTemplate === BASE_HOSTED_TEMPLATE && !this.#baseSetup))
+      return null;
     return yield* Effect.gen({ self: this }, function* () {
       const request = createRequest(
         row,
         providerTemplate,
         yield* hostedClaim(secret, row.server_id).pipe(Effect.mapError(hostedFailure)),
+        this.#baseSetup,
       );
       return (yield* boat.createSandbox(request)).id;
     }).pipe(
@@ -3280,13 +3300,15 @@ function summary(row: HostedServerRow): HostedServerSummary {
   };
 }
 
-function createRequest(row: HostedServerRow, from: string, claim: string) {
+function createRequest(row: HostedServerRow, from: string, claim: string, baseSetupScript: string | null) {
+  const base = from === BASE_HOSTED_TEMPLATE;
   return {
     type: row.size,
-    from,
+    from: base ? null : from,
     env: { OPENBOT_HOSTED_CLAIM: claim, OPENBOT_HOSTED_HOST_ID: row.server_id },
     ttlSeconds: LEASE_TTL_SECONDS,
     idempotencyKey: row.server_id,
+    ...(base && baseSetupScript !== null ? { setupScript: baseSetupScript } : {}),
   };
 }
 

@@ -551,6 +551,21 @@ test snapshot by hand, check both Workers and pending server creation records
 (`provider_template`); a pending retry still needs its original snapshot. Servers already made
 from a removed snapshot keep running.
 
+### Base sandboxes (no saved snapshot)
+
+A boat account whose plan cannot save named snapshots — the free trial allows none — sets
+`HOSTED_SERVER_TEMPLATE` to `base` instead of a snapshot name. The Worker then sends no `from` to
+`POST /sandboxes`, so boat makes a base Ubuntu 24.04 sandbox, and sends a setup script
+(`apps/auth-api/src/server/hosted-base-setup.ts`, under the 64 KB boat limit) that downloads the
+files of `scripts/hosting/` from this repository, runs `provision.sh` with the pinned AppImage
+(`HOSTED_SERVER_APPIMAGE_URL` / `HOSTED_SERVER_APPIMAGE_SHA256` override the defaults), writes the
+claim env file, and starts `whilo.service`. `HOSTED_SERVER_AUTH_API_URL` names the account server
+the sandbox signs in to (default `https://api.whilo.onerall.com`). Provisioning takes minutes —
+apt packages and the AppImage download — so a base server reaches `running` later than one made
+from a snapshot. `whilo-update.timer` then keeps it on the newest release as usual. To return to
+snapshots, set `HOSTED_SERVER_TEMPLATE` back to the snapshot name; rows that stored `base` keep
+sending the base request on their retries.
+
 ### Updates
 
 Server Settings > Updates has the same controls as on a computer that updates itself: download,

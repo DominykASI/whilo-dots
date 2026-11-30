@@ -111,7 +111,13 @@ export interface WorkerBindings {
   HOSTED_SERVERS_ENABLED?: string;
   HOSTED_SERVERS_ALLOWED_USER_IDS?: string;
   HOSTED_SERVERS_DEVELOPER_KEY?: string;
+  HOSTED_SERVERS_MAX_PER_ACCOUNT?: string;
   HOSTED_SERVER_TEMPLATE?: string;
+  /** The account server a base sandbox signs in to. Absent uses https://api.whilo.onerall.com. */
+  HOSTED_SERVER_AUTH_API_URL?: string;
+  /** The AppImage a base sandbox installs first. Absent uses the pinned release in hosted-base-setup. */
+  HOSTED_SERVER_APPIMAGE_URL?: string;
+  HOSTED_SERVER_APPIMAGE_SHA256?: string;
   BOAT_API_KEY?: string;
   BOAT_WEBHOOK_SECRET?: string;
   HOSTED_POOL_ALERT_WEBHOOK_URL?: string;

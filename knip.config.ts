@@ -18,6 +18,11 @@ const config: KnipConfig = {
     "packages/contracts/src/team-protocol/provider-aware-codec.ts": ["exports", "types"],
     // A generator writes this file.
     "apps/auth-api/src/lib/plugin-catalog.generated.ts": ["exports", "types"],
+    // The openbot→whilo rename keeps the pre-rename `OPENBOT_*` constant names next to the `WHILO_*`
+    // ones, and pages on both sides of the rename still import either spelling. Each pair is one
+    // value under two names on purpose; only the duplicate-export report applies.
+    "apps/auth-api/src/lib/landing-links.ts": ["duplicates"],
+    "apps/auth-api/src/lib/site-metadata.ts": ["duplicates"],
   },
   // Host tools that scripts and tests call. They are not npm packages.
   ignoreBinaries: [

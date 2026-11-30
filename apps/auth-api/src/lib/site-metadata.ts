@@ -8,7 +8,7 @@ import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS, OPENBOT_LINKS
 
 export const OPENBOT_SITE_URL = "https://whilo.onerall.com/";
 export const OPENBOT_SITE_TITLE = "Whilo: Run a team of AI agents on your computer";
-export const OPENBOT_SITE_DESCRIPTION =
+const OPENBOT_SITE_DESCRIPTION =
   "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
 export const OPENBOT_SOCIAL_IMAGE_URL = `${OPENBOT_SITE_URL}whilo-social.png`;
 /** The account `OPENBOT_LINKS.x` opens, which a shared card names. */
@@ -99,14 +99,14 @@ export function siteUrlForPage(pageUrl: URL): string {
 }
 
 /** What the app's structured data names and that this file can not import: see the note at the top. */
-export interface OpenBotApplicationFacts {
+interface OpenBotApplicationFacts {
   /** The version of the newest release. */
   version: string;
   /** An absolute URL of a picture of the app. */
   screenshot: string;
 }
 
-export function openBotSoftwareApplication(facts: OpenBotApplicationFacts) {
+function openBotSoftwareApplication(facts: OpenBotApplicationFacts) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",

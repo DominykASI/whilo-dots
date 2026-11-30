@@ -1,6 +1,3 @@
-import { isDynamicRecord, isFunction } from "@whilo/contracts/runtime-values";
-import { requireWorkerBindings } from "./types";
-
 /**
  * The storage a deployment has. A Worker without R2 keeps every route working except the ones that read
  * or write these buckets, and those answer `503` with the binding's name instead of failing at boot.
@@ -21,7 +18,7 @@ export function storageBucket(bucket: R2Bucket | undefined, binding: string): R2
 }
 
 /** R2 is off on this deployment, so a route that needs a bucket answers `503` rather than `500`. */
-export class StorageUnavailableError extends Error {
+class StorageUnavailableError extends Error {
   constructor(readonly binding: string) {
     super(`The ${binding} bucket is not configured: R2 is off on this deployment.`);
     this.name = "StorageUnavailableError";
@@ -36,14 +33,4 @@ export class StorageUnavailableError extends Error {
 export interface MarketplaceBindings {
   DB: D1Database;
   SKILLS: R2Bucket;
-}
-
-/** True when the value is a bucket binding, used by the boot guard. */
-export function isBucket(value: unknown): boolean {
-  return isDynamicRecord(value) && isFunction(value.get) && isFunction(value.put) && isFunction(value.delete);
-}
-
-/** The D1 binding, which every deployment has. */
-export function requireDatabase(value: unknown): D1Database {
-  return requireWorkerBindings(value).DB;
 }

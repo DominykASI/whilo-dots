@@ -19,7 +19,7 @@ export type DownloadArchitecture = "arm64" | "x64";
  * the `OpenBot-…` one rather than 404. The fallback goes out of use on its own, the first time a
  * release is published under the new name.
  */
-export const INSTALLER_PRODUCT_NAMES = ["Whilo", "OpenBot"] as const;
+const INSTALLER_PRODUCT_NAMES = ["Whilo", "OpenBot"] as const;
 
 type InstallerProductName = (typeof INSTALLER_PRODUCT_NAMES)[number];
 
@@ -81,7 +81,7 @@ function redirect(location: string): Response {
  * as `OpenBot-0.74.0-arm64.dmg` reads as `Whilo-0.74.0-arm64.dmg`. `productName` says which prefix
  * the release really published, for the log line that a stale release needs.
  */
-export interface ResolvedInstaller {
+interface ResolvedInstaller {
   asset: string;
   fileName: string;
   productName: InstallerProductName;

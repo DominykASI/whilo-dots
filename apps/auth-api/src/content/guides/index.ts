@@ -8,16 +8,16 @@ import { AIAgentsVsAgenticAI } from "./ai-agents-vs-agentic-ai";
 import { AIWorkspaceVsChat } from "./ai-workspace-vs-chat";
 import { ImportGrokBotAgents } from "./import-grok-bot-agents";
 import { ImportHermesAgents } from "./import-hermes-agents";
-import { InstallOpenBotVPS } from "./install-whilo-vps";
+import { InstallWhiloVPS } from "./install-whilo-vps";
 import { WhatAreAIAgents } from "./what-are-ai-agents";
 import { OpenBot101 } from "./whilo-101";
-import { OpenBotHostedServers } from "./whilo-hosted-servers";
-import { OpenBotMarketplace } from "./whilo-marketplace";
+import { WhiloHostedServers } from "./whilo-hosted-servers";
+import { WhiloMarketplace } from "./whilo-marketplace";
 import { WtfIsOpenBot } from "./wtf-is-whilo";
 
 export const GUIDE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "ai-workspace-vs-chat": AIWorkspaceVsChat,
-  "install-whilo-vps": InstallOpenBotVPS,
+  "install-whilo-vps": InstallWhiloVPS,
   "import-hermes-agents": ImportHermesAgents,
   "import-grok-bot-agents": ImportGrokBotAgents,
   "ai-agents-examples": AIAgentsExamples,
@@ -25,7 +25,7 @@ export const GUIDE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "agentic-ai-definition": AgenticAIDefinition,
   "what-are-ai-agents": WhatAreAIAgents,
   "whilo-101": OpenBot101,
-  "whilo-hosted-servers": OpenBotHostedServers,
-  "whilo-marketplace": OpenBotMarketplace,
+  "whilo-hosted-servers": WhiloHostedServers,
+  "whilo-marketplace": WhiloMarketplace,
   "wtf-is-whilo": WtfIsOpenBot,
 };

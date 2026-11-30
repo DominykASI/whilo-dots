@@ -407,6 +407,3 @@ export function InstallWhiloVPS() {
     </>
   );
 }
-
-/** Older pages import this guide under the OpenBot name. */
-export const InstallOpenBotVPS = InstallWhiloVPS;

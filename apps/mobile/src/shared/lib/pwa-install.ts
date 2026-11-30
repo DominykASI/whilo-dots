@@ -1,13 +1,13 @@
 import { Platform } from "react-native";
 
 /** True only in a web browser (Expo web). Native builds never show install UI. */
-export const isWeb = Platform.OS === "web";
+const isWeb = Platform.OS === "web";
 
 /**
  * The shape of Chromium's `beforeinstallprompt` event. Kept structural so the
  * web bundle needs no extra types and native bundles never see it.
  */
-export interface BeforeInstallPromptEvent extends Event {
+interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }

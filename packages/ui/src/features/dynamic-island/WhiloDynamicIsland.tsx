@@ -73,7 +73,7 @@ import {
   waitForAnimations,
 } from "./whilo-dynamic-island-motion";
 
-export interface OpenBotDynamicIslandProps {
+export interface WhiloDynamicIslandProps {
   presentation: DynamicIslandPresentation;
   state: DynamicIslandViewState;
   displayMode?: "notch" | "island";
@@ -371,7 +371,7 @@ function scaleCompactWidth(width: number, floor: number, percent: number, minimu
  * The idle compact width for a width setting, or undefined for the default width. The Settings
  * preview reads it to scale the widest setting into its frame.
  */
-export function openBotIdleCompactWidth(
+export function whiloIdleCompactWidth(
   displayMode: "notch" | "island" | undefined,
   notchSize: DynamicIslandNotchSize | undefined,
   percent: number,
@@ -439,7 +439,7 @@ function measureCompactText(text: string, weight: number): number {
   }, 0);
 }
 
-export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Element {
+export function WhiloDynamicIsland(props: WhiloDynamicIslandProps): JSX.Element {
   const { t } = useText();
   const initialPresentation = untrack(() => props.presentation);
   const [visiblePresentation, setVisiblePresentation] = createSignal(initialPresentation);
@@ -489,7 +489,7 @@ export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Elem
   const compactWidth = () => {
     const geometry = compactGeometry();
     if (geometry) return props.displayMode === "island" ? geometry.island.width : geometry.notch.width;
-    return openBotIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
+    return whiloIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
   };
   const compactHeight = () => {
     const percent = heightPercent();
@@ -1860,9 +1860,3 @@ function permissionSummary(
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(", ") : t("island.permission.limited");
 }
-
-/** The island under the Whilo name, for the pages written after the rename. */
-export const WhiloDynamicIsland = OpenBotDynamicIsland;
-
-/** The idle width under the Whilo name. */
-export const whiloIdleCompactWidth = openBotIdleCompactWidth;

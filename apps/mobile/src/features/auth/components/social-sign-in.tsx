@@ -159,5 +159,3 @@ export function SocialSignInRow({ social, reduced }: { social: SocialSignInState
     </View>
   );
 }
-
-export const SOCIAL_SIGN_IN_SIZE = DISC_SIZE + DISC_GAP;

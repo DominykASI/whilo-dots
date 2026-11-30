@@ -12,7 +12,7 @@ export interface PluginGroup {
 }
 
 /** The Plugins tab's sections, top to bottom. */
-export const PLUGIN_GROUPS: readonly PluginGroup[] = [
+const PLUGIN_GROUPS: readonly PluginGroup[] = [
   { id: "computer-use", labelKey: "marketplace.plugins.group.computerUse" },
   { id: "world-legal-desk", labelKey: "marketplace.plugins.group.worldLegalDesk" },
   { id: "tools", labelKey: "marketplace.plugins.group.tools" },

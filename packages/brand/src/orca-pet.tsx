@@ -11,7 +11,7 @@ export interface OrcaPetProps {
 }
 
 /** The pet is drawn in a square of this side, as `AppLogo` is, so both fit one grid. */
-export const ORCA_PET_SIZE = 240;
+const ORCA_PET_SIZE = 240;
 
 /** The body, the belly and the saddle patch share one outline of the back and the head. */
 const BODY_PATH =

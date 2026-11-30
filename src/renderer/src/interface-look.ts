@@ -102,12 +102,12 @@ function clearLook(): void {
 /**
  * Keeps this window on the saved look. Every window runs it, the Dynamic Island too, because main
  * broadcasts each change to every window. The light palette changes with the theme, so a change of
- * the color scheme repaints the accent: `syncAppearance` calls `refreshInterfaceLook`.
+ * the color scheme repaints the accent: `syncInterfaceLook` observes the scheme attribute.
  */
 let repaint: (() => void) | undefined;
 
 /** Repaints the accent after the color scheme changed. A no-op before `syncInterfaceLook` runs. */
-export function refreshInterfaceLook(): void {
+function refreshInterfaceLook(): void {
   repaint?.();
 }
 
@@ -123,6 +123,10 @@ export function syncInterfaceLook(): { dispose: () => void } {
     applyLook(preference);
   };
   repaint = () => applyLook(latest);
+  // `syncColorScheme` writes `data-whilo-color-scheme` for system and forced schemes alike, so the
+  // attribute is the one signal that covers every way the accent's light and dark values swap.
+  const schemeObserver = new MutationObserver(refreshInterfaceLook);
+  schemeObserver.observe(document.documentElement, { attributeFilter: ["data-whilo-color-scheme"] });
   void appPort()
     .getAppInterfaceLookPreference()
     .then(apply)
@@ -132,6 +136,7 @@ export function syncInterfaceLook(): { dispose: () => void } {
     dispose: () => {
       active = false;
       unsubscribe();
+      schemeObserver.disconnect();
       repaint = undefined;
       clearLook();
     },

@@ -31,7 +31,7 @@ export function PluginsMark(props: { class?: string | undefined }) {
 }
 
 /** Computer Use: an app window with a cursor, drawn by the developer (svg-44). */
-export function ComputerUseMark(props: { class?: string | undefined }) {
+function ComputerUseMark(props: { class?: string | undefined }) {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" class={props.class} aria-hidden="true">
       <path
@@ -59,7 +59,7 @@ export function ComputerUseMark(props: { class?: string | undefined }) {
 }
 
 /** Chrome: the three-colour ring and the blue dot. */
-export function ChromeMark(props: { class?: string | undefined }) {
+function ChromeMark(props: { class?: string | undefined }) {
   return (
     <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
       <circle
@@ -101,7 +101,7 @@ export function ChromeMark(props: { class?: string | undefined }) {
 }
 
 /** Brazil: green field, yellow lozenge, blue disc. */
-export function FlagBrMark(props: { class?: string | undefined }) {
+function FlagBrMark(props: { class?: string | undefined }) {
   return (
     <svg viewBox="0 0 20 14" class={props.class} aria-hidden="true">
       <rect width="20" height="14" rx="2" fill="#009B3A" />
@@ -112,7 +112,7 @@ export function FlagBrMark(props: { class?: string | undefined }) {
 }
 
 /** Spain: red, yellow, red. */
-export function FlagEsMark(props: { class?: string | undefined }) {
+function FlagEsMark(props: { class?: string | undefined }) {
   return (
     <svg viewBox="0 0 20 14" class={props.class} aria-hidden="true">
       <rect width="20" height="14" rx="2" fill="#AA151B" />
@@ -121,7 +121,7 @@ export function FlagEsMark(props: { class?: string | undefined }) {
   );
 }
 
-export function BrowserMark(props: { class?: string | undefined }) {
+function BrowserMark(props: { class?: string | undefined }) {
   return (
     <svg viewBox="0 0 20 20" fill="none" class={props.class} aria-hidden="true">
       <rect x="1.8" y="3.2" width="16.4" height="13.6" rx="2.4" stroke="currentColor" stroke-width="1.6" />
@@ -132,20 +132,16 @@ export function BrowserMark(props: { class?: string | undefined }) {
   );
 }
 
-export function LatexMark(props: { class?: string | undefined }) {
+function LatexMark(props: { class?: string | undefined }) {
   return <Sigma class={props.class} aria-hidden="true" />;
 }
 
-export function VisualizeMark(props: { class?: string | undefined }) {
+function VisualizeMark(props: { class?: string | undefined }) {
   return <ChartNoAxesColumnIncreasing class={props.class} aria-hidden="true" />;
 }
 
-export function WorldLegalMark(props: { class?: string | undefined }) {
-  return <Globe class={props.class} aria-hidden="true" />;
-}
-
 /** Globe with a scale badge for the World Legal Desk card: the desk itself. */
-export function WorldLegalDeskMark(props: { class?: string | undefined }) {
+function WorldLegalDeskMark(props: { class?: string | undefined }) {
   return (
     <span class={["world-legal-desk-mark", props.class].filter(Boolean).join(" ")} aria-hidden="true">
       <Globe class="size-full" />

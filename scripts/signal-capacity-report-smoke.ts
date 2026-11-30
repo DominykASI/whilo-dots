@@ -160,12 +160,12 @@ const signalMetricsUrl = `http://127.0.0.1:${healthPort}/metrics`;
 
 const sockets: WebSocket[] = [];
 try {
-  await waitForMetrics(signalMetricsUrl, signal, (page) => page.includes("openbot_remote_signal_sockets 0"));
+  await waitForMetrics(signalMetricsUrl, signal, (page) => page.includes("whilo_remote_signal_sockets 0"));
   for (let index = 0; index < OPEN_SOCKETS; index += 1) {
     sockets.push(new WebSocket(`ws://127.0.0.1:${signalPort}/v1/signal`));
   }
   await waitForMetrics(signalMetricsUrl, signal, (page) =>
-    page.includes(`openbot_remote_signal_sockets ${OPEN_SOCKETS}`),
+    page.includes(`whilo_remote_signal_sockets ${OPEN_SOCKETS}`),
   );
 
   const reporterEnvironment = {

@@ -124,7 +124,7 @@ handle time and, for a request with a valid signature, the delivery age. The app
 send it as `system_webhook_delivery`, at most 60 each minute (`HostAnalytics.handleWebhookDelivery`).
 The report has no route ID, delivery ID, secret, event type or body. A request that Signal refuses
 before the host does not reach it: Signal counts its answers by status and its waits for the host in
-`/metrics` (`openbot_remote_webhook_*`), and the capacity reporter sends the change of each 5 minutes
+`/metrics` (`whilo_remote_webhook_*`), and the capacity reporter sends the change of each 5 minutes
 in `signal_capacity`. `bun run test:webhook-analytics` checks the host side. See
 [ANALYTICS.md](../../ANALYTICS.md).
 

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, statSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,7 +6,7 @@ import { readDevelopmentState } from "./development-secrets";
 
 function projectWithLegacyState(state: unknown): { root: string; legacyDir: string } {
   const root = mkdtempSync(join(tmpdir(), "whilo-dev-state-"));
-  const legacyDir = join(root, ".whilo");
+  const legacyDir = join(root, ".openbot");
   mkdirSync(legacyDir, { mode: 0o700 });
   writeFileSync(join(legacyDir, "dev-state.json"), JSON.stringify(state), { mode: 0o600 });
   return { root, legacyDir };
@@ -18,6 +18,7 @@ const SAVED = {
     REMOTE_TICKET_PRIVATE_JWK: '{"kty":"EC","d":"kept"}',
     REMOTE_TICKET_PUBLIC_JWKS: '{"keys":[{"kty":"EC"}]}',
     EMAIL_SMTP_HOST: "smtp.kept.test",
+    COMPANY_SIGN_IN_SECRET: "kept",
   },
   overrides: { EXTRA: "set-by-the-developer" },
 };

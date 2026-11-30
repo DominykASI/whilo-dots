@@ -29,7 +29,7 @@ main().then(
 );
 
 async function main() {
-  const controlPath = process.argv[2];
+  const controlPath = process.argv.at(-1);
   if (!controlPath) throw new Error("Pass the path of the control file as the first argument.");
   const control = JSON.parse(await readFile(controlPath, "utf8"));
 

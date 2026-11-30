@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "{name} のプランが終了しました",
+  "server.connection.trialEnded": "{name} の無料トライアルが終了しました",
   "server.connection.wakeFailed": "{name} を起動できませんでした",
   "server.connection.startTimeout": "{name} が時間内に起動しませんでした",
   "server.connection.sleeping": "{name} はスリープ中です",
@@ -21,6 +22,7 @@ export const messages = {
   "server.connection.nextRetry": "{seconds} 秒後に再試行します。",
   "server.connection.wakeHint": "このワークスペースを使用するか、「再試行」を選択してサーバーを起動してください。",
   "server.connection.planHint": "アカウント設定を開いて、サーバーのプランを確認してください。",
+  "server.connection.trialHint": "アカウント設定を開いてプランを選んでください。",
   "server.connection.loadingHint": "このサーバーの読み込み中に、別のサーバーを選択できます。",
   "server.connection.cachedHint":
     "読み込み済みのコンテンツと下書きは保持されます。再接続後にサーバーの操作が再開されます。",
@@ -215,6 +217,7 @@ export const messages = {
   "server.rail.add": "サーバーを追加",
   "server.rail.buttonLabel": "{name} サーバー",
   "server.rail.thisComputer": "このコンピューター上",
+  "server.rail.trialEndsIn": "トライアル終了まであと {minutes} 分",
   "server.rail.notificationsMuted": "通知はミュート中",
   "server.rail.actions": "サーバーの操作",
   "server.rail.unmute": "サーバーのミュートを解除",

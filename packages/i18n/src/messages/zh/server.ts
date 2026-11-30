@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "{name} 的套餐已结束",
+  "server.connection.trialEnded": "{name} 的免费试用已结束",
   "server.connection.wakeFailed": "无法启动 {name}",
   "server.connection.startTimeout": "{name} 未能在预期时间内启动",
   "server.connection.sleeping": "{name} 已休眠",
@@ -19,6 +20,7 @@ export const messages = {
   "server.connection.nextRetry": "{seconds} 秒后重试。",
   "server.connection.wakeHint": "使用该工作区，或选择“重试”来启动服务器。",
   "server.connection.planHint": "打开账号设置查看服务器套餐。",
+  "server.connection.trialHint": "打开账号设置选择套餐。",
   "server.connection.loadingHint": "加载期间你可以切换到其他服务器。",
   "server.connection.cachedHint": "已加载的内容和草稿会保留，服务器操作将在重新连接后继续。",
   "server.connection.computerOffline":
@@ -216,6 +218,7 @@ export const messages = {
   "server.rail.add": "添加服务器",
   "server.rail.buttonLabel": "{name} 服务器",
   "server.rail.thisComputer": "在这台电脑上",
+  "server.rail.trialEndsIn": "试用还剩 {minutes} 分钟",
   "server.rail.notificationsMuted": "通知已静音",
   "server.rail.actions": "服务器操作",
   "server.rail.unmute": "取消静音",

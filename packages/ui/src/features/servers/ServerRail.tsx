@@ -592,6 +592,13 @@ function ServerRailButton(
     const sleep = serverHostedSleep(props.server);
     return sleep ? t(HOSTED_SLEEP_LABELS[sleep]) : null;
   };
+  // A trial's remaining time shows only in the tooltip, so the trial stays out of the way until it ends.
+  const trialLabel = () => {
+    const endsAt = props.server.hostedTrialEndsAt;
+    if (typeof endsAt !== "number") return null;
+    const minutes = Math.ceil((endsAt - Date.now()) / 60_000);
+    return minutes > 0 ? t("server.rail.trialEndsIn", { minutes }) : null;
+  };
   return (
     <Tooltip.Root
       open={overlay.tooltipOpen && !overlay.menuOpen}
@@ -694,6 +701,7 @@ function ServerRailButton(
           {props.server.name}
           {props.server.thisComputer ? ` · ${t("server.rail.thisComputer")}` : ""}
           {sleepLabel() ? ` · ${sleepLabel()}` : ""}
+          {trialLabel() ? ` · ${trialLabel()}` : ""}
           {props.server.notificationsMuted ? ` · ${muteDescription()}` : ""}
           {planLabels().length > 0 ? ` · ${planLabels().join(", ")}` : ""}
         </Tooltip.Content>

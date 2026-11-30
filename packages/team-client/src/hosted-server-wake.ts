@@ -38,7 +38,12 @@ const STATUS_RECHECK_MS = 60_000;
 const NOT_HOSTED_STATUS_RECHECK_MS = 6 * 60 * 60_000;
 const NOT_FOUND_CODE = "hosted_server_not_found";
 
-export type HostedServerAvailability = "not_hosted" | "sleeping" | "ended" | "waking" | "offline";
+/**
+ * Why a hosted server is not reachable. `sleeping`: the Worker stopped it because nobody used it, so the
+ * client waits for the user's next input. `waking`: the client asked for a start and reconnects.
+ * `offline`: the account server did not answer, so neither applies.
+ */
+export type HostedServerAvailability = "not_hosted" | "sleeping" | "ended" | "trial_ended" | "waking" | "offline";
 
 export interface HostedServerUnavailableOptions {
   wake?: boolean;
@@ -123,7 +128,8 @@ export function createHostedServerStatusCheck<E, R>(
   wake: HostedServerWake<R>,
   now: () => number = Date.now,
 ) {
-  const known = new Map<string, { result: "not_hosted" | "sleeping" | "ended"; at: number }>();
+  /** A result that does not change soon, and when it came. */
+  const known = new Map<string, { result: "not_hosted" | "sleeping" | "ended" | "trial_ended"; at: number }>();
   const pending = new Map<string, Deferred.Deferred<HostedServerAvailability>>();
 
   const check = Effect.fn("HostedServerWake.checkStatus")(function* (
@@ -152,7 +158,7 @@ export function createHostedServerStatusCheck<E, R>(
     );
     if (!status) return "offline";
     if (status.sleeping) return remember(hostId, "sleeping", time);
-    if (status.error === "plan_ended") return remember(hostId, "ended", time);
+    if (status.error === "plan_ended") return remember(hostId, status.isTrial ? "trial_ended" : "ended", time);
     known.delete(hostId);
     return startServer && (yield* wake(hostId)) ? "waking" : "offline";
   });
@@ -183,7 +189,11 @@ export function createHostedServerStatusCheck<E, R>(
     },
   };
 
-  function remember<T extends "not_hosted" | "sleeping" | "ended">(hostId: string, result: T, at: number): T {
+  function remember<T extends "not_hosted" | "sleeping" | "ended" | "trial_ended">(
+    hostId: string,
+    result: T,
+    at: number,
+  ): T {
     known.set(hostId, { result, at });
     return result;
   }

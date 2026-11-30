@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Plan serwera {name} wygasł",
+  "server.connection.trialEnded": "Bezpłatny okres próbny dla {name} dobiegł końca",
   "server.connection.wakeFailed": "Nie udało się uruchomić: {name}",
   "server.connection.startTimeout": "{name} nie uruchomił się na czas",
   "server.connection.sleeping": "{name} jest uśpiony",
@@ -21,6 +22,7 @@ export const messages = {
   "server.connection.nextRetry": "Następna próba za {seconds} s.",
   "server.connection.wakeHint": "Użyj tego obszaru roboczego lub wybierz „Ponów”, aby uruchomić serwer.",
   "server.connection.planHint": "Otwórz ustawienia konta, aby sprawdzić plan serwera.",
+  "server.connection.trialHint": "Otwórz ustawienia konta, aby wybrać plan.",
   "server.connection.loadingHint": "Możesz wybrać inny serwer, gdy ten się wczytuje.",
   "server.connection.cachedHint":
     "Wczytana zawartość i wersje robocze są zachowane. Działania serwera wznowią się po ponownym połączeniu.",
@@ -225,6 +227,7 @@ export const messages = {
   "server.rail.add": "Dodaj serwer",
   "server.rail.buttonLabel": "Serwer {name}",
   "server.rail.thisComputer": "na tym komputerze",
+  "server.rail.trialEndsIn": "Okres próbny kończy się za {minutes} min",
   "server.rail.notificationsMuted": "powiadomienia wyciszone",
   "server.rail.actions": "Działania serwera",
   "server.rail.unmute": "Wyłącz wyciszenie",

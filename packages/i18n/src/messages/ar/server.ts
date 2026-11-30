@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "انتهت خطة {name}",
+  "server.connection.trialEnded": "انتهت الفترة التجريبية المجانية لـ {name}",
   "server.connection.wakeFailed": "تعذّر بدء {name}",
   "server.connection.startTimeout": "لم يبدأ {name} في الوقت المحدد",
   "server.connection.sleeping": "{name} في وضع السكون",
@@ -20,6 +21,7 @@ export const messages = {
   "server.connection.nextRetry": "المحاولة التالية خلال {seconds} ثانية.",
   "server.connection.wakeHint": "استخدم مساحة العمل هذه أو اختر «إعادة المحاولة» لبدء الخادم.",
   "server.connection.planHint": "افتح إعدادات الحساب للتحقق من خطة الخادم.",
+  "server.connection.trialHint": "افتح إعدادات الحساب لاختيار خطة.",
   "server.connection.loadingHint": "يمكنك اختيار خادم آخر أثناء تحميل هذا الخادم.",
   "server.connection.cachedHint": "يُحتفظ بالمحتوى المحمّل والمسودات. ستُستأنف إجراءات الخادم بعد إعادة الاتصال.",
   "server.connection.computerOffline":
@@ -246,6 +248,7 @@ export const messages = {
   "server.rail.add": "إضافة خادم",
   "server.rail.buttonLabel": "الخادم {name}",
   "server.rail.thisComputer": "على هذا الحاسوب",
+  "server.rail.trialEndsIn": "تنتهي التجربة خلال {minutes} دقيقة",
   "server.rail.notificationsMuted": "الإشعارات مكتومة",
   "server.rail.actions": "إجراءات الخادم",
   "server.rail.unmute": "إلغاء كتم الخادم",

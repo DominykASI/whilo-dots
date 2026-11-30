@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Der Tarif für {name} ist beendet",
+  "server.connection.trialEnded": "Die kostenlose Testphase für {name} ist beendet",
   "server.connection.wakeFailed": "{name} konnte nicht gestartet werden",
   "server.connection.startTimeout": "{name} wurde nicht rechtzeitig gestartet",
   "server.connection.sleeping": "{name} ruht",
@@ -20,6 +21,7 @@ export const messages = {
   "server.connection.nextRetry": "Nächster Versuch in {seconds} Sekunden.",
   "server.connection.wakeHint": "Verwende diesen Arbeitsbereich oder wähle „Wiederholen“, um den Server zu starten.",
   "server.connection.planHint": "Öffne die Kontoeinstellungen, um den Servertarif zu prüfen.",
+  "server.connection.trialHint": "Öffne die Kontoeinstellungen, um einen Tarif zu wählen.",
   "server.connection.loadingHint": "Du kannst einen anderen Server auswählen, während dieser geladen wird.",
   "server.connection.cachedHint":
     "Geladene Inhalte und Entwürfe bleiben erhalten. Serveraktionen werden nach dem erneuten Verbinden fortgesetzt.",
@@ -223,6 +225,7 @@ export const messages = {
   "server.rail.add": "Server hinzufügen",
   "server.rail.buttonLabel": "Server {name}",
   "server.rail.thisComputer": "auf diesem Computer",
+  "server.rail.trialEndsIn": "Testphase endet in {minutes} Min.",
   "server.rail.notificationsMuted": "Benachrichtigungen stummgeschaltet",
   "server.rail.actions": "Serveraktionen",
   "server.rail.unmute": "Stummschaltung aufheben",

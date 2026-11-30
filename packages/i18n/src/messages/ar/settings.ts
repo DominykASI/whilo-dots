@@ -626,6 +626,7 @@ export const messages = {
   "settings.hostedServers.loading": "جارٍ تحميل الخوادم المستضافة…",
   "settings.hostedServers.state.awaitingPayment": "في انتظار الدفع",
   "settings.hostedServers.state.planEnded": "انتهت الخطة",
+  "settings.hostedServers.state.trialEnded": "انتهت التجربة",
   "settings.hostedServers.state.creating": "جارٍ الإنشاء",
   "settings.hostedServers.state.starting": "جارٍ البدء",
   "settings.hostedServers.state.restoring": "جارٍ استعادة البيانات",
@@ -640,10 +641,16 @@ export const messages = {
   "settings.hostedServers.planEndedDescription": "انتهت الخطة، لذا توقف الخادم. تبقى بياناته. جدّد الخطة لبدئه.",
   "settings.hostedServers.planEndedKeptUntil":
     "انتهت الخطة، لذا توقف الخادم. تبقى بياناته حتى {date}. جدّد الخطة قبل ذلك لبدئه.",
+  "settings.hostedServers.trialDescription":
+    "فترة تجريبية مجانية — لا حاجة إلى خطة بعد. تنتهي تلقائيًا؛ اختر خطة للاحتفاظ بهذا الخادم.",
+  "settings.hostedServers.trialEndedDescription":
+    "انتهت الفترة التجريبية المجانية، لذا توقف الخادم. تبقى بياناته. اختر خطة لبدئه.",
   "settings.hostedServers.pay": "فتح صفحة الدفع",
   "settings.hostedServers.payLabel": "فتح صفحة الدفع لـ {name}",
   "settings.hostedServers.renew": "تجديد الخطة",
   "settings.hostedServers.renewLabel": "تجديد الخطة لـ {name}",
+  "settings.hostedServers.choosePlan": "اختر خطة",
+  "settings.hostedServers.choosePlanLabel": "اختر خطة لـ {name}",
   "settings.hostedServers.openingCheckout": "جارٍ الفتح…",
   "settings.hostedServers.checkoutFailed": "تعذّر فتح صفحة الدفع.",
   "settings.hostedServers.wake": "بدء",

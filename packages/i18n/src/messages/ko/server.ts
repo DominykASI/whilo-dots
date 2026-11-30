@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "{name}의 요금제가 종료되었어요",
+  "server.connection.trialEnded": "{name}의 무료 체험이 종료되었습니다",
   "server.connection.wakeFailed": "{name}을(를) 시작하지 못했어요",
   "server.connection.startTimeout": "{name}이(가) 제때 시작되지 않았어요",
   "server.connection.sleeping": "{name}이(가) 잠들어 있어요",
@@ -20,6 +21,7 @@ export const messages = {
   "server.connection.nextRetry": "{seconds}초 후에 다시 시도해요.",
   "server.connection.wakeHint": "이 워크스페이스를 사용하거나 다시 시도를 선택하면 서버가 시작돼요.",
   "server.connection.planHint": "계정 설정을 열어 서버 요금제를 확인하세요.",
+  "server.connection.trialHint": "계정 설정을 열어 요금제를 선택하세요.",
   "server.connection.loadingHint": "서버를 불러오는 동안 다른 서버를 선택할 수 있어요.",
   "server.connection.cachedHint": "불러온 내용과 초안은 유지돼요. 다시 연결되면 서버 작업이 재개돼요.",
   "server.connection.computerOffline":
@@ -226,6 +228,7 @@ export const messages = {
   "server.rail.add": "서버 추가",
   "server.rail.buttonLabel": "{name} 서버",
   "server.rail.thisComputer": "이 컴퓨터",
+  "server.rail.trialEndsIn": "체험 종료까지 {minutes}분",
   "server.rail.notificationsMuted": "알림 음소거됨",
   "server.rail.actions": "서버 작업",
   "server.rail.unmute": "서버 음소거 해제",

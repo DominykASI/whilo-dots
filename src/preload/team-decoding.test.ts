@@ -255,6 +255,8 @@ describe("team decoders", () => {
     ["server without a connection issue", decodeServer, { ...remoteServer, compatibility: null, issue: null }],
     ["server with a failed hosted start", decodeServer, { ...remoteServer, hostedIssue: "wake_failed" }],
     ["server with an ended plan", decodeServer, { ...remoteServer, hostedIssue: "plan_ended" }],
+    ["server with an ended trial", decodeServer, { ...remoteServer, hostedIssue: "trial_ended" }],
+    ["server with a trial end", decodeServer, { ...remoteServer, hostedTrialEndsAt: 1_700_000_000_000 }],
     ["server with an expired start", decodeServer, { ...remoteServer, hostedIssue: "start_timeout" }],
     [
       "server with a hosted start",

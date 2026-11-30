@@ -605,6 +605,7 @@ export const messages = {
   "settings.hostedServers.loading": "Barındırılan sunucular yükleniyor…",
   "settings.hostedServers.state.awaitingPayment": "Ödeme bekleniyor",
   "settings.hostedServers.state.planEnded": "Plan sona erdi",
+  "settings.hostedServers.state.trialEnded": "Deneme süresi doldu",
   "settings.hostedServers.state.creating": "Oluşturuluyor",
   "settings.hostedServers.state.starting": "Başlatılıyor",
   "settings.hostedServers.state.restoring": "Geri yükleniyor",
@@ -620,10 +621,16 @@ export const messages = {
     "Plan sona erdi, bu nedenle sunucu durduruldu. Verileri kalır. Başlatmak için planı yenileyin.",
   "settings.hostedServers.planEndedKeptUntil":
     "Plan sona erdi, bu nedenle sunucu durduruldu. Verileri {date} tarihine kadar kalır. Başlatmak için planı bu tarihten önce yenileyin.",
+  "settings.hostedServers.trialDescription":
+    "Ücretsiz deneme — şimdilik plan gerekmez. Kendi kendine biter; bu sunucuyu tutmak için bir plan seçin.",
+  "settings.hostedServers.trialEndedDescription":
+    "Ücretsiz deneme süresi doldu, bu yüzden sunucu durdu. Verileri korunur. Başlatmak için bir plan seçin.",
   "settings.hostedServers.pay": "Ödeme sayfasını aç",
   "settings.hostedServers.payLabel": "{name} için ödeme sayfasını aç",
   "settings.hostedServers.renew": "Planı yenile",
   "settings.hostedServers.renewLabel": "{name} için planı yenile",
+  "settings.hostedServers.choosePlan": "Plan seç",
+  "settings.hostedServers.choosePlanLabel": "{name} için plan seç",
   "settings.hostedServers.openingCheckout": "Açılıyor…",
   "settings.hostedServers.checkoutFailed": "Ödeme sayfası açılamadı.",
   "settings.hostedServers.wake": "Başlat",

@@ -599,6 +599,7 @@ export const messages = {
   "settings.hostedServers.loading": "호스팅 서버를 불러오는 중…",
   "settings.hostedServers.state.awaitingPayment": "결제 대기 중",
   "settings.hostedServers.state.planEnded": "요금제 종료",
+  "settings.hostedServers.state.trialEnded": "체험 종료",
   "settings.hostedServers.state.creating": "생성 중",
   "settings.hostedServers.state.starting": "시작 중",
   "settings.hostedServers.state.restoring": "데이터 복원 중",
@@ -614,10 +615,16 @@ export const messages = {
     "요금제가 종료되어 서버가 중지되었어요. 데이터는 그대로 남아 있어요. 서버를 시작하려면 요금제를 갱신해 주세요.",
   "settings.hostedServers.planEndedKeptUntil":
     "요금제가 종료되어 서버가 중지되었어요. 데이터는 {date}까지 남아 있어요. 서버를 시작하려면 그 전에 요금제를 갱신해 주세요.",
+  "settings.hostedServers.trialDescription":
+    "무료 체험 — 지금은 요금제가 필요 없어요. 자동으로 종료되며, 이 서버를 계속 쓰려면 요금제를 선택하세요.",
+  "settings.hostedServers.trialEndedDescription":
+    "무료 체험이 종료되어 서버가 중지되었어요. 데이터는 유지됩니다. 요금제를 선택하면 다시 시작할 수 있어요.",
   "settings.hostedServers.pay": "결제 페이지 열기",
   "settings.hostedServers.payLabel": "{name}의 결제 페이지 열기",
   "settings.hostedServers.renew": "요금제 갱신",
   "settings.hostedServers.renewLabel": "{name}의 요금제 갱신",
+  "settings.hostedServers.choosePlan": "요금제 선택",
+  "settings.hostedServers.choosePlanLabel": "{name}의 요금제 선택",
   "settings.hostedServers.openingCheckout": "여는 중…",
   "settings.hostedServers.checkoutFailed": "결제 페이지를 열 수 없어요.",
   "settings.hostedServers.wake": "시작",

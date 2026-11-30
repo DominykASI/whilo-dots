@@ -94,7 +94,7 @@ export function createWebHostLifecycle(options: {
           options.suspend();
           waitForInput(id);
         } else if (status.error === "plan_ended") {
-          options.setIssue("plan_ended");
+          options.setIssue(status.isTrial ? "trial_ended" : "plan_ended");
           options.suspend();
         } else options.setIssue("wake_failed");
         return;
@@ -133,9 +133,9 @@ export function createWebHostLifecycle(options: {
     if (!current(id, version) || document.hidden) return false;
     const availability = await runTeamEffect(hosted.unavailable(id, { wake: !expired }));
     if (!current(id, version) || options.status() === "online") return false;
-    if (availability === "ended") {
+    if (availability === "ended" || availability === "trial_ended") {
       options.setHostedSleep(null);
-      options.setIssue("plan_ended");
+      options.setIssue(availability === "trial_ended" ? "trial_ended" : "plan_ended");
       options.suspend();
       return false;
     }
@@ -173,8 +173,8 @@ export function createWebHostLifecycle(options: {
           options.setIssue("wake_failed");
           const availability = await runTeamEffect(hosted.unavailable(id, { wake: false }));
           if (!current(id, version)) return;
-          if (availability === "ended") {
-            options.setIssue("plan_ended");
+          if (availability === "ended" || availability === "trial_ended") {
+            options.setIssue(availability === "trial_ended" ? "trial_ended" : "plan_ended");
             options.suspend();
             return;
           }

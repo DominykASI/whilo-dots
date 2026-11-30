@@ -2,6 +2,7 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("server", {
   "server.connection.planEnded": "The plan for {name} has ended",
+  "server.connection.trialEnded": "The free trial for {name} has ended",
   "server.connection.wakeFailed": "Could not start {name}",
   "server.connection.startTimeout": "{name} did not start in time",
   "server.connection.sleeping": "{name} is asleep",
@@ -19,6 +20,7 @@ export const messages = defineMessages("server", {
   "server.connection.nextRetry": "Next attempt in {seconds} seconds.",
   "server.connection.wakeHint": "Use this workspace or select Retry to start the server.",
   "server.connection.planHint": "Open account settings to check the server plan.",
+  "server.connection.trialHint": "Open account settings to choose a plan.",
   "server.connection.loadingHint": "You can select another server while this one loads.",
   "server.connection.cachedHint": "Loaded content and drafts are kept. Server actions will resume after reconnection.",
   "server.connection.computerOffline":
@@ -232,6 +234,7 @@ export const messages = defineMessages("server", {
   "server.rail.add": "Add a server",
   "server.rail.buttonLabel": "{name} server",
   "server.rail.thisComputer": "on this computer",
+  "server.rail.trialEndsIn": "Trial ends in {minutes} min",
   "server.rail.notificationsMuted": "notifications muted",
   "server.rail.actions": "Server actions",
   "server.rail.unmute": "Unmute server",

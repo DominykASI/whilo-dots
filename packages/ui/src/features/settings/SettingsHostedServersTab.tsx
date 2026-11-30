@@ -72,14 +72,18 @@ export function SettingsHostedServersTab(props: SettingsHostedServersTabProps) {
   const state = () => props.store.state;
   const servers = () => state().servers.filter((server) => !props.excludedServerIds?.includes(server.serverId));
   const planEnded = (server: HostedServerSummary) => server.error === "plan_ended";
+  const trialEnded = (server: HostedServerSummary) => server.isTrial === true && planEnded(server);
+  const trialActive = (server: HostedServerSummary) => server.isTrial === true && !planEnded(server);
   const description = (server: HostedServerSummary) => {
     if (server.state === "awaiting_payment") return t("settings.hostedServers.paymentDescription");
+    if (trialEnded(server)) return t("settings.hostedServers.trialEndedDescription");
     if (planEnded(server))
       return server.dataKeptUntil
         ? t("settings.hostedServers.planEndedKeptUntil", {
             date: format.date(server.dataKeptUntil, { dateStyle: "long" }),
           })
         : t("settings.hostedServers.planEndedDescription");
+    if (trialActive(server)) return t("settings.hostedServers.trialDescription");
     if (server.state === "error") return t("settings.hostedServers.errorDescription");
     const size = HOSTED_SERVER_SIZES[server.size];
     return t("settings.hostedServers.planSpec", {
@@ -134,15 +138,16 @@ export function SettingsHostedServersTab(props: SettingsHostedServersTabProps) {
                 <ItemContent>
                   <ItemTitle>
                     {server.name}
-                    <Show
-                      when={planEnded(server)}
-                      fallback={
-                        <Badge variant={STATE_VARIANTS[server.state]}>
-                          {t(server.restoring ? "settings.hostedServers.state.restoring" : STATE_LABELS[server.state])}
-                        </Badge>
-                      }
-                    >
+                    <Show when={trialEnded(server)}>
+                      <Badge variant="warning-light">{t("settings.hostedServers.state.trialEnded")}</Badge>
+                    </Show>
+                    <Show when={!trialEnded(server) && planEnded(server)}>
                       <Badge variant="warning-light">{t("settings.hostedServers.state.planEnded")}</Badge>
+                    </Show>
+                    <Show when={!trialEnded(server) && !planEnded(server)}>
+                      <Badge variant={STATE_VARIANTS[server.state]}>
+                        {t(server.restoring ? "settings.hostedServers.state.restoring" : STATE_LABELS[server.state])}
+                      </Badge>
                     </Show>
                   </ItemTitle>
                   <ItemDescription>{description(server)}</ItemDescription>
@@ -153,7 +158,11 @@ export function SettingsHostedServersTab(props: SettingsHostedServersTabProps) {
                       variant="outline"
                       size="sm"
                       aria-label={t(
-                        planEnded(server) ? "settings.hostedServers.renewLabel" : "settings.hostedServers.payLabel",
+                        trialEnded(server)
+                          ? "settings.hostedServers.choosePlanLabel"
+                          : planEnded(server)
+                            ? "settings.hostedServers.renewLabel"
+                            : "settings.hostedServers.payLabel",
                         { name: server.name },
                       )}
                       disabled={state().checkoutServerId !== null}
@@ -161,7 +170,13 @@ export function SettingsHostedServersTab(props: SettingsHostedServersTabProps) {
                     >
                       {state().checkoutServerId === server.serverId
                         ? t("settings.hostedServers.openingCheckout")
-                        : t(planEnded(server) ? "settings.hostedServers.renew" : "settings.hostedServers.pay")}
+                        : t(
+                            trialEnded(server)
+                              ? "settings.hostedServers.choosePlan"
+                              : planEnded(server)
+                                ? "settings.hostedServers.renew"
+                                : "settings.hostedServers.pay",
+                          )}
                     </Button>
                   </Show>
                   <Show when={(server.state === "stopped" || server.state === "error") && !planEnded(server)}>

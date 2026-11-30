@@ -163,8 +163,10 @@ export function RestartServerDialog(props: {
   }
 
   const failedDescription = () =>
-    restartServer()?.hostedIssue === "plan_ended"
-      ? t("server.connection.planEnded", { name: name() })
+    restartServer()?.hostedIssue === "plan_ended" || restartServer()?.hostedIssue === "trial_ended"
+      ? restartServer()?.hostedIssue === "trial_ended"
+        ? t("server.connection.trialEnded", { name: name() })
+        : t("server.connection.planEnded", { name: name() })
       : t("server.settings.restartFailedDescription");
 
   const title = () => {

@@ -115,6 +115,8 @@ export function ServerConnectionNotice(props: ServerConnectionNoticeProps) {
     switch (props.issue) {
       case "plan_ended":
         return t("server.connection.planEnded", { name: props.name });
+      case "trial_ended":
+        return t("server.connection.trialEnded", { name: props.name });
       case "wake_failed":
         return t("server.connection.wakeFailed", { name: props.name });
       case "start_timeout":
@@ -167,13 +169,19 @@ export function ServerConnectionNotice(props: ServerConnectionNoticeProps) {
         ? t("server.connection.wakeHint")
         : props.issue === "plan_ended"
           ? t("server.connection.planHint")
-          : props.initial
-            ? props.fullWindow
-              ? undefined
-              : t("server.connection.loadingHint")
-            : t("server.connection.cachedHint"));
+          : props.issue === "trial_ended"
+            ? t("server.connection.trialHint")
+            : props.initial
+              ? props.fullWindow
+                ? undefined
+                : t("server.connection.loadingHint")
+              : t("server.connection.cachedHint"));
   const manageButton = (size: "default" | "sm") => (
-    <Show when={props.onManage && (props.issue === "plan_ended" || props.phase === "blocked")}>
+    <Show
+      when={
+        props.onManage && (props.issue === "plan_ended" || props.issue === "trial_ended" || props.phase === "blocked")
+      }
+    >
       <Button variant="outline" size={size} onClick={() => props.onManage?.()}>
         {t("server.connection.manage")}
       </Button>

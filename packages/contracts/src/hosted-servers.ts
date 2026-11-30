@@ -218,6 +218,7 @@ function parseTrialEndsAt(value: unknown): number | null {
   return isTimestamp(value) ? value : null;
 }
 
+/** Returns null for a value that is not a hosted server status. */
 export function parseHostedServerStatus(value: unknown): HostedServerStatus | null {
   if (
     !isDynamicRecord(value) ||

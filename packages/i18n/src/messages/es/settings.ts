@@ -617,6 +617,7 @@ export const messages = {
   "settings.hostedServers.loading": "Cargando servidores alojados…",
   "settings.hostedServers.state.awaitingPayment": "Esperando el pago",
   "settings.hostedServers.state.planEnded": "Plan finalizado",
+  "settings.hostedServers.state.trialEnded": "Prueba finalizada",
   "settings.hostedServers.state.creating": "Creando",
   "settings.hostedServers.state.starting": "Iniciando",
   "settings.hostedServers.state.restoring": "Restaurando datos",
@@ -632,10 +633,16 @@ export const messages = {
     "El plan finalizó y el servidor se detuvo. Sus datos se conservan. Renueva el plan para iniciarlo.",
   "settings.hostedServers.planEndedKeptUntil":
     "El plan finalizó y el servidor se detuvo. Sus datos se conservan hasta el {date}. Renueva el plan antes para iniciarlo.",
+  "settings.hostedServers.trialDescription":
+    "Prueba gratuita — por ahora no hace falta un plan. Termina sola; elige un plan para conservar este servidor.",
+  "settings.hostedServers.trialEndedDescription":
+    "La prueba gratuita terminó, así que el servidor se detuvo. Sus datos se conservan. Elige un plan para iniciarlo.",
   "settings.hostedServers.pay": "Abrir página de pago",
   "settings.hostedServers.payLabel": "Abrir página de pago de {name}",
   "settings.hostedServers.renew": "Renovar plan",
   "settings.hostedServers.renewLabel": "Renovar plan de {name}",
+  "settings.hostedServers.choosePlan": "Elegir plan",
+  "settings.hostedServers.choosePlanLabel": "Elegir plan para {name}",
   "settings.hostedServers.openingCheckout": "Abriendo…",
   "settings.hostedServers.checkoutFailed": "No se pudo abrir la página de pago.",
   "settings.hostedServers.wake": "Iniciar",

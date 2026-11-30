@@ -628,6 +628,7 @@ export const messages = {
   "settings.hostedServers.loading": "Wczytywanie hostowanych serwerów…",
   "settings.hostedServers.state.awaitingPayment": "Oczekiwanie na płatność",
   "settings.hostedServers.state.planEnded": "Plan zakończony",
+  "settings.hostedServers.state.trialEnded": "Okres próbny zakończony",
   "settings.hostedServers.state.creating": "Tworzenie",
   "settings.hostedServers.state.starting": "Uruchamianie",
   "settings.hostedServers.state.restoring": "Przywracanie danych",
@@ -643,10 +644,16 @@ export const messages = {
     "Plan się zakończył, więc serwer się zatrzymał. Jego dane zostają. Odnów plan, aby go uruchomić.",
   "settings.hostedServers.planEndedKeptUntil":
     "Plan się zakończył, więc serwer się zatrzymał. Jego dane zostają do {date}. Odnów plan przed tym dniem, aby go uruchomić.",
+  "settings.hostedServers.trialDescription":
+    "Bezpłatny okres próbny — na razie plan nie jest potrzebny. Kończy się sam; wybierz plan, aby zachować ten serwer.",
+  "settings.hostedServers.trialEndedDescription":
+    "Bezpłatny okres próbny dobiegł końca, więc serwer się zatrzymał. Dane pozostają. Wybierz plan, aby go uruchomić.",
   "settings.hostedServers.pay": "Otwórz stronę płatności",
   "settings.hostedServers.payLabel": "Otwórz stronę płatności dla {name}",
   "settings.hostedServers.renew": "Odnów plan",
   "settings.hostedServers.renewLabel": "Odnów plan dla {name}",
+  "settings.hostedServers.choosePlan": "Wybierz plan",
+  "settings.hostedServers.choosePlanLabel": "Wybierz plan dla {name}",
   "settings.hostedServers.openingCheckout": "Otwieranie…",
   "settings.hostedServers.checkoutFailed": "Nie udało się otworzyć strony płatności.",
   "settings.hostedServers.wake": "Uruchom",

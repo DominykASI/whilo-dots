@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Тариф для {name} закончился",
+  "server.connection.trialEnded": "Бесплатный пробный период для {name} закончился",
   "server.connection.wakeFailed": "Не удалось запустить {name}",
   "server.connection.startTimeout": "{name} не запустился вовремя",
   "server.connection.sleeping": "{name} в спящем режиме",
@@ -22,6 +23,7 @@ export const messages = {
   "server.connection.wakeHint":
     "Воспользуйтесь этим рабочим пространством или нажмите «Повторить», чтобы запустить сервер.",
   "server.connection.planHint": "Откройте настройки аккаунта, чтобы проверить тариф сервера.",
+  "server.connection.trialHint": "Откройте настройки аккаунта, чтобы выбрать тариф.",
   "server.connection.loadingHint": "Пока этот сервер загружается, можно выбрать другой.",
   "server.connection.cachedHint":
     "Загруженное содержимое и черновики сохранены. Действия сервера возобновятся после повторного подключения.",
@@ -225,6 +227,7 @@ export const messages = {
   "server.rail.add": "Добавить сервер",
   "server.rail.buttonLabel": "Сервер {name}",
   "server.rail.thisComputer": "на этом компьютере",
+  "server.rail.trialEndsIn": "Пробный период закончится через {minutes} мин",
   "server.rail.notificationsMuted": "уведомления отключены",
   "server.rail.actions": "Действия с сервером",
   "server.rail.unmute": "Включить уведомления",

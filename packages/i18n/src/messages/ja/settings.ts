@@ -608,6 +608,7 @@ export const messages = {
   "settings.hostedServers.loading": "ホスト型サーバーを読み込んでいます…",
   "settings.hostedServers.state.awaitingPayment": "お支払いを待っています",
   "settings.hostedServers.state.planEnded": "プラン終了",
+  "settings.hostedServers.state.trialEnded": "トライアル終了",
   "settings.hostedServers.state.creating": "作成中",
   "settings.hostedServers.state.starting": "起動中",
   "settings.hostedServers.state.restoring": "データを復元中",
@@ -623,10 +624,16 @@ export const messages = {
     "プランが終了したため、サーバーは停止しました。データは残ります。起動するにはプランを更新してください。",
   "settings.hostedServers.planEndedKeptUntil":
     "プランが終了したため、サーバーは停止しました。データは{date}まで残ります。起動するには、それまでにプランを更新してください。",
+  "settings.hostedServers.trialDescription":
+    "無料トライアル — 現時点ではプランは不要です。自動的に終了します。このサーバーを使い続けるにはプランを選んでください。",
+  "settings.hostedServers.trialEndedDescription":
+    "無料トライアルが終了したため、サーバーは停止しました。データは残ります。プランを選ぶと再開できます。",
   "settings.hostedServers.pay": "支払いページを開く",
   "settings.hostedServers.payLabel": "{name} の支払いページを開く",
   "settings.hostedServers.renew": "プランを更新",
   "settings.hostedServers.renewLabel": "{name} のプランを更新",
+  "settings.hostedServers.choosePlan": "プランを選ぶ",
+  "settings.hostedServers.choosePlanLabel": "{name} のプランを選ぶ",
   "settings.hostedServers.openingCheckout": "開いています…",
   "settings.hostedServers.checkoutFailed": "支払いページを開けませんでした。",
   "settings.hostedServers.wake": "起動",

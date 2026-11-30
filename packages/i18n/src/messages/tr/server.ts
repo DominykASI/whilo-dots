@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "{name} için plan sona erdi",
+  "server.connection.trialEnded": "{name} için ücretsiz deneme süresi sona erdi",
   "server.connection.wakeFailed": "{name} başlatılamadı",
   "server.connection.startTimeout": "{name} zamanında başlamadı",
   "server.connection.sleeping": "{name} uyku modunda",
@@ -21,6 +22,7 @@ export const messages = {
   "server.connection.nextRetry": "Sonraki deneme {seconds} saniye içinde.",
   "server.connection.wakeHint": "Sunucuyu başlatmak için bu çalışma alanını kullanın veya Tekrar dene'yi seçin.",
   "server.connection.planHint": "Sunucu planını kontrol etmek için hesap ayarlarını açın.",
+  "server.connection.trialHint": "Plan seçmek için hesap ayarlarını açın.",
   "server.connection.loadingHint": "Bu sunucu yüklenirken başka bir sunucu seçebilirsiniz.",
   "server.connection.cachedHint":
     "Yüklenen içerik ve taslaklar korunur. Sunucu işlemleri yeniden bağlandıktan sonra devam eder.",
@@ -219,6 +221,7 @@ export const messages = {
   "server.rail.add": "Bir sunucu ekle",
   "server.rail.buttonLabel": "{name} sunucusu",
   "server.rail.thisComputer": "bu bilgisayarda",
+  "server.rail.trialEndsIn": "Deneme {minutes} dk içinde bitiyor",
   "server.rail.notificationsMuted": "bildirimler sessize alındı",
   "server.rail.actions": "Sunucu eylemleri",
   "server.rail.unmute": "Sunucunun sesini aç",

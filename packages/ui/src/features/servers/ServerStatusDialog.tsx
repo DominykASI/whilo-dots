@@ -76,6 +76,7 @@ export function ServerStatusDialog(props: ServerStatusDialogProps) {
   };
   const description = () => {
     if (props.issue === "plan_ended") return t("server.connection.planHint");
+    if (props.issue === "trial_ended") return t("server.connection.trialHint");
     switch (cause()) {
       case "update":
         return props.updateVersion

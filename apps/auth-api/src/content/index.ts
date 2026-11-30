@@ -10,6 +10,7 @@
 
 import type { ProseCollectionId } from "../lib/content-collection";
 import { ALTERNATIVES_BODIES } from "./alternatives";
+import { ARTICLES_BODIES } from "./articles";
 import type { ArticleBody } from "./body";
 import { GUIDE_BODIES } from "./guides";
 import { NEWS_ARTICLE_BODIES } from "./news";
@@ -19,6 +20,7 @@ import { USE_CASE_BODIES } from "./use-cases";
 export const ARTICLE_BODIES: Readonly<Record<ProseCollectionId, Readonly<Record<string, ArticleBody>>>> = {
   news: NEWS_ARTICLE_BODIES,
   guides: GUIDE_BODIES,
+  articles: ARTICLES_BODIES,
   compare: WHILO_VS_BODIES,
   alternatives: ALTERNATIVES_BODIES,
   "use-cases": USE_CASE_BODIES,

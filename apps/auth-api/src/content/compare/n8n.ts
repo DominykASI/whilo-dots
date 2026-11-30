@@ -1,5 +1,5 @@
-import { WHILO_LINKS } from "../../lib/landing-links";
-import { type Comparison, WHILO_TEXT } from "./comparison";
+import { OPENBOT_LINKS } from "../../lib/landing-links";
+import { type Comparison, OPENBOT_TEXT } from "./comparison";
 
 // Every statement about n8n here is taken from n8n.io and its pricing and docs
 // pages, each page used is in `sources`. Prices were read on 2026-11-30 and change
@@ -9,7 +9,7 @@ export const N8N_COMPARISON: Comparison = {
   rival: { name: "n8n", mark: "n8n" },
   answer:
     "Choose Whilo if you want AI employees that do marketing work — or a workspace where a team of agents already runs with computers, memory and approvals. Choose n8n if you want to build and own deterministic automations yourself, self-hosted or in its cloud, with more than 500 integrations.",
-  chooseWhilo: [
+  chooseOpenBot: [
     "You want marketing employees that create, publish, reply and run tests out of the box, not workflows you design.",
     "You want agents that persist — with memory, routines and approvals — instead of stateless runs you assemble per execution.",
     "You want agents with their own computers and the AI plans you already pay for.",
@@ -28,14 +28,14 @@ export const N8N_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      whilo: WHILO_TEXT.price,
+      openbot: OPENBOT_TEXT.price,
       rival:
         "Self-hosted Community is free. Cloud Starter is €20 a month for 2,500 executions, Pro €50 a month for 10,000, Business €667 a month self-hosted, Enterprise custom. Every workflow run — and every chatbot message — counts as an execution.",
     },
     {
       icon: "cpu",
       topic: "Models and plans",
-      whilo: WHILO_TEXT.models,
+      openbot: OPENBOT_TEXT.models,
       rival:
         "n8n's AI nodes connect to model providers you configure — your own API keys, or n8n's hosted options. You pay the provider directly or through n8n's usage billing.",
       better: "rival",
@@ -43,56 +43,56 @@ export const N8N_COMPARISON: Comparison = {
     {
       icon: "heart",
       topic: "What it does out of the box",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "Nothing ready-made: n8n is a workflow platform. You build every automation — including any agent behavior — from nodes yourself.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "laptop",
       topic: "Where agents work",
-      whilo: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
+      openbot: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
       rival: "On your own server (self-hosted) or on n8n Cloud.",
       better: "rival",
     },
     {
       icon: "cloud",
       topic: "When your computer is off",
-      whilo: WHILO_TEXT.offline,
+      openbot: OPENBOT_TEXT.offline,
       rival: "n8n Cloud keeps workflows running; self-hosted n8n runs wherever you deploy it.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      whilo: WHILO_TEXT.remote,
+      openbot: OPENBOT_TEXT.remote,
       rival: "A web editor for building; executions run headless. Your data sits wherever you host it.",
     },
     {
       icon: "users",
       topic: "Teams",
-      whilo: WHILO_TEXT.teams,
+      openbot: OPENBOT_TEXT.teams,
       rival: "Shared projects and credentials on team plans; workflows are shared assets your team maintains.",
     },
     {
       icon: "check",
       topic: "Who approves an action",
-      whilo:
+      openbot:
         "You do, by default. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. Whilo Pets wait for approval on public actions such as posts, DMs and replies.",
       rival:
         "Whatever you build: n8n executes what the workflow says, with no product-level approval concept for public actions.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "puzzle",
       topic: "Integrations",
-      whilo: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
+      openbot: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
       rival: "More than 500 native nodes, plus community nodes and MCP support — the broadest plumbing catalog.",
       better: "rival",
     },
     {
       icon: "lock",
       topic: "Your data",
-      whilo:
+      openbot:
         "Workspaces, chats and files stay in a database on your computer. The provider you choose gets the requests you send. Product analytics, with no chat content, are on by default and linked to your account when you sign in; you can turn them off.",
       rival: "On self-hosted n8n, everything stays on your infrastructure. On n8n Cloud, it sits in n8n's cloud.",
       better: "rival",
@@ -100,20 +100,20 @@ export const N8N_COMPARISON: Comparison = {
     {
       icon: "globe",
       topic: "Where you can use it",
-      whilo: WHILO_TEXT.regions,
+      openbot: OPENBOT_TEXT.regions,
       rival: "Worldwide; self-hosted n8n has no region lock at all.",
     },
     {
       icon: "devices",
       topic: "Apps",
-      whilo: WHILO_TEXT.apps,
+      openbot: OPENBOT_TEXT.apps,
       rival: "A web editor and API; no desktop or mobile apps to direct agents from.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "code",
       topic: "Source code",
-      whilo: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
+      openbot: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
       rival:
         "n8n is source-available under the Sustainable Use License — free to self-host within its terms, not fully open source.",
     },
@@ -123,42 +123,42 @@ export const N8N_COMPARISON: Comparison = {
   sections: [
     {
       title: "A canvas you build, or employees that work",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "n8n gives you nodes and a canvas: every automation, including AI agent behavior, is a workflow you design and maintain. Its AI Agent node can reason and call tools, but the agent is stateless per execution unless you wire memory nodes yourself. Nothing in n8n is a marketing employee out of the box.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Models and what you pay",
-      whilo: WHILO_TEXT.plansSection,
+      openbot: OPENBOT_TEXT.plansSection,
       rival:
         "n8n bills per execution: a Cloud Starter plan is €20 a month for 2,500 executions, Pro €50 for 10,000, and Business €667 self-hosted; the self-hosted Community edition is free. Model costs go to whichever provider you configure. Because each chatbot message or agent step counts as executions, conversational agents burn quota quickly — a real workflow plus an AI agent costs more than its sticker price suggests.",
       better: "rival",
     },
     {
       title: "Where the work happens",
-      whilo: WHILO_TEXT.workSection,
+      openbot: OPENBOT_TEXT.workSection,
       rival:
         "n8n runs wherever you deploy it: self-hosted on your own infrastructure, or on n8n Cloud. Executions are headless — there is no persistent agent 'machine' with a desktop, browser and files unless you build one.",
       better: "rival",
     },
     {
       title: "Agents versus workflows",
-      whilo: WHILO_TEXT.teamSection,
+      openbot: OPENBOT_TEXT.teamSection,
       rival:
         "In n8n, an 'agent' is a node inside a workflow: it runs when the workflow triggers and forgets unless you add memory nodes. In Whilo, agents are persistent employees — each with a job, a workspace, memory across restarts, routines on a schedule, and the ability to hand work to each other.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "They can coexist",
-      whilo:
+      openbot:
         "Whilo agents can call the tools on the computer that runs them, and connect to MCP servers — so a Whilo agent can trigger or consume n8n webhooks for the plumbing it needs. The honest split: keep n8n for deterministic plumbing you want to own, and let Whilo Pets and Dots do the judgment work — content, replies, tests — where a workflow canvas becomes a maintenance liability.",
       rival:
         "n8n's own answer to agents is the AI Agent node plus memory nodes, all inside your workflow. It is the right tool when you want to own every step; it is the wrong tool when you want a marketing employee, not a build project.",
     },
     {
       title: "Data and privacy",
-      whilo:
+      openbot:
         "Whilo keeps workspaces, conversations, attachments and browser data in a SQLite database on the computer that runs it. Whilo keeps no other copy. On a hosted Whilo server, the database is on that server in the EU. An account holds your profile, team memberships, invitations, sign-in sessions, the settings that let devices find each other, and any agent templates that you publish. Product analytics, which never include chat content, are on by default and linked to your account when you sign in; you can turn them off in Settings.",
       rival:
         "Self-hosted n8n keeps everything on your infrastructure — the strongest data story in this comparison. n8n Cloud stores execution data in n8n's cloud.",
@@ -206,8 +206,8 @@ export const N8N_COMPARISON: Comparison = {
     { label: "n8n", url: "https://n8n.io/" },
     { label: "n8n pricing", url: "https://n8n.io/pricing" },
     { label: "n8n docs", url: "https://docs.n8n.io/" },
-    { label: "Whilo privacy notes", url: WHILO_LINKS.privacy },
-    { label: "Whilo source code", url: WHILO_LINKS.repository },
+    { label: "Whilo privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Whilo source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-30",
 };

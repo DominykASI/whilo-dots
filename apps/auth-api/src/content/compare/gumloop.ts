@@ -1,5 +1,5 @@
-import { WHILO_LINKS } from "../../lib/landing-links";
-import { type Comparison, WHILO_TEXT } from "./comparison";
+import { OPENBOT_LINKS } from "../../lib/landing-links";
+import { type Comparison, OPENBOT_TEXT } from "./comparison";
 
 // Every statement about Gumloop here is taken from gumloop.com and its pricing
 // page, each page used is in `sources`. Prices were read on 2026-11-30 and change
@@ -9,7 +9,7 @@ export const GUMLOOP_COMPARISON: Comparison = {
   rival: { name: "Gumloop", mark: "gumloop" },
   answer:
     "Choose Whilo if you want AI employees that do marketing work — or a workspace where a team of agents already runs with their own computers, memory and approvals. Choose Gumloop if you want to design agents as visual flows yourself, with auditable steps and tokens and compute billed at cost.",
-  chooseWhilo: [
+  chooseOpenBot: [
     "You want marketing employees that create, publish, reply and run tests out of the box, not flows you design.",
     "You want agents that persist — with memory, routines and approval gates — instead of runs inside flows.",
     "You want agents with dedicated computers included in your plan, not sessions billed by the minute.",
@@ -28,97 +28,97 @@ export const GUMLOOP_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      whilo: WHILO_TEXT.price,
+      openbot: OPENBOT_TEXT.price,
       rival:
         "Free with 2,000 credits, Solo $37 a month for 10,000 credits, Team $244 a month for 60,000 credits with 10 seats, Enterprise custom. Credits are $0.005 each, models pass through at cost, orchestration adds 8%, and compute costs 5 credits a minute.",
     },
     {
       icon: "cpu",
       topic: "Models and plans",
-      whilo: WHILO_TEXT.models,
+      openbot: OPENBOT_TEXT.models,
       rival:
         "Gumloop bills model tokens at cost with an 8% orchestration fee on top. You cannot bring a ChatGPT, Claude or other consumer plan; you pay through Gumloop's credits.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "heart",
       topic: "What it does out of the box",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "Nothing ready-made: Gumloop is a flow builder. You assemble agents from nodes — including its own nodes that let agents write reusable skills — and share memory through Company Brain.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "laptop",
       topic: "Where agents work",
-      whilo: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
+      openbot: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
       rival: "On Gumloop's cloud runtime. Browser and computer sessions run in its hosted environment.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "cloud",
       topic: "When your computer is off",
-      whilo: WHILO_TEXT.offline,
+      openbot: OPENBOT_TEXT.offline,
       rival:
         "Gumloop runs in its cloud, so it keeps working while your computer is off — but every compute minute is billed.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      whilo: WHILO_TEXT.remote,
+      openbot: OPENBOT_TEXT.remote,
       rival: "A web app. Your data sits in Gumloop's cloud.",
     },
     {
       icon: "users",
       topic: "Teams",
-      whilo: WHILO_TEXT.teams,
+      openbot: OPENBOT_TEXT.teams,
       rival: "Shared workspaces on team plans, with Company Brain as shared memory across the team's agents.",
     },
     {
       icon: "check",
       topic: "Who approves an action",
-      whilo:
+      openbot:
         "You do, by default. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. Whilo Pets wait for approval on public actions such as posts, DMs and replies.",
       rival:
         "Whatever you build into the flow: Gumloop executes the steps the flow defines, with human-in-the-loop nodes you add yourself.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "puzzle",
       topic: "Integrations",
-      whilo: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
+      openbot: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
       rival: "Hundreds of integrations as flow nodes, plus MCP support.",
       better: "rival",
     },
     {
       icon: "lock",
       topic: "Your data",
-      whilo:
+      openbot:
         "Workspaces, chats and files stay in a database on your computer. The provider you choose gets the requests you send. Product analytics, with no chat content, are on by default and linked to your account when you sign in; you can turn them off.",
       rival:
         "Stored in Gumloop's cloud. Its public pages do not detail where the data is stored or its certifications.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "globe",
       topic: "Where you can use it",
-      whilo: WHILO_TEXT.regions,
+      openbot: OPENBOT_TEXT.regions,
       rival: "Worldwide, in English.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "devices",
       topic: "Apps",
-      whilo: WHILO_TEXT.apps,
+      openbot: OPENBOT_TEXT.apps,
       rival: "A web app for building and running flows.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "code",
       topic: "Source code",
-      whilo: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
+      openbot: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
       rival: "A closed service that runs only on Gumloop's servers.",
-      better: "whilo",
+      better: "openbot",
     },
   ],
   intro:
@@ -126,42 +126,42 @@ export const GUMLOOP_COMPARISON: Comparison = {
   sections: [
     {
       title: "A flow canvas, or employees that persist",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "In Gumloop, an agent is a flow: nodes that call models, tools and each other, with every step visible and auditable. Gumloop's agents can also write reusable skills, and Company Brain gives the team shared memory. What the agent does is exactly what the flow says — and when the flow ends, the run ends. There is no employee with a job that keeps going between runs.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Models and what you pay",
-      whilo: WHILO_TEXT.plansSection,
+      openbot: OPENBOT_TEXT.plansSection,
       rival:
         "Gumloop is honest about cost: model tokens pass through at cost, orchestration adds 8%, and credits are $0.005 each — Solo is $37 a month for 10,000 credits, Team $244 for 60,000. The catch is compute: browser and computer sessions bill 5 credits a minute, so long computer-use tasks get expensive fast, and you cannot use a consumer AI plan you already pay for.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Where the work happens",
-      whilo: WHILO_TEXT.workSection,
+      openbot: OPENBOT_TEXT.workSection,
       rival:
         "Gumloop runs in its cloud. Agents execute in Gumloop's hosted environment — there are no dedicated computers included in a plan, and compute time is metered.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "How agents work as a team",
-      whilo: WHILO_TEXT.teamSection,
+      openbot: OPENBOT_TEXT.teamSection,
       rival:
         "Gumloop's team story is shared flows and Company Brain: everyone builds on the same canvas and memory. Agents do not have individual persistent jobs — the flows are the team.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Auditability versus approval",
-      whilo:
+      openbot:
         "Whilo's audit story is the action log plus approval gates: you see what each agent did, and public actions wait for your approval by default. Gumloop's audit story is the visual flow itself — every step is inspectable, which is better for debugging a workflow and weaker for governing what an agent may do unsupervised.",
       rival:
         "Gumloop's flows are fully auditable: you can see and edit every step an agent takes. Whilo's agents act with more autonomy between approvals — you govern outcomes, not individual steps.",
     },
     {
       title: "Data and privacy",
-      whilo:
+      openbot:
         "Whilo keeps workspaces, conversations, attachments and browser data in a SQLite database on the computer that runs it. Whilo keeps no other copy. On a hosted Whilo server, the database is on that server in the EU. An account holds your profile, team memberships, invitations, sign-in sessions, the settings that let devices find each other, and any agent templates that you publish. Product analytics, which never include chat content, are on by default and linked to your account when you sign in; you can turn them off in Settings.",
       rival:
         "Gumloop stores your data in its cloud. Its public pages do not name where the data is stored, which certifications it holds, or whether it trains on your data — check its terms before you connect client work.",
@@ -208,8 +208,8 @@ export const GUMLOOP_COMPARISON: Comparison = {
     { label: "Gumloop", url: "https://www.gumloop.com/" },
     { label: "Gumloop pricing", url: "https://www.gumloop.com/pricing" },
     { label: "Gumloop docs", url: "https://docs.gumloop.com/" },
-    { label: "Whilo privacy notes", url: WHILO_LINKS.privacy },
-    { label: "Whilo source code", url: WHILO_LINKS.repository },
+    { label: "Whilo privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Whilo source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-30",
 };

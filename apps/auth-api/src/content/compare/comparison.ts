@@ -89,6 +89,9 @@ export const OPENBOT_TEXT = {
   plansList: OPENBOT_PLANS_TEXT,
   teamSection:
     "In Whilo, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job and workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+  pets: "Whilo Pets are ready-made marketing employees. Each pet keeps your brand's voice, data and past campaigns as memory. It creates content, publishes to the social networks you connect, replies to comments and runs tests. You see the estimated cost before each action, and public actions wait for your approval by default.",
+  price:
+    "Whilo is free for noncommercial use; commercial use needs a license. Paid plans and credit packs start at $10.",
   plansFaq:
     "Yes. Whilo signs in to each provider tool with your own account: your ChatGPT plan for Codex, your Claude plan for Claude Code, and a Google AI Pro or Ultra plan for Gemini. Grok CLI uses your Grok account or an xAI API key, Cursor CLI your Cursor plan, Cline your Cline account, and Muse Code your Meta account. When a plan reaches its limit, an agent can move to a backup model on another provider. Provider usage, optional Whilo services and commercial licensing have separate costs.",
   workSection: `Run Whilo on a desktop or server that stays available while its agents work. On macOS and Windows, Keep this computer awake prevents sleep while the computer is plugged in. ${OPENBOT_MONTHLY_HOSTING} A Leaseweb server stays running between tasks. A boat sandbox can stop after inactivity and start again when needed. ${OPENBOT_PROVIDER_DATA}`,

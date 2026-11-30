@@ -1,5 +1,5 @@
-import { WHILO_LINKS } from "../../lib/landing-links";
-import { type Comparison, WHILO_TEXT } from "./comparison";
+import { OPENBOT_LINKS } from "../../lib/landing-links";
+import { type Comparison, OPENBOT_TEXT } from "./comparison";
 
 // Every statement about Lindy here is taken from lindy.ai and its documentation,
 // each page used is in `sources`. Prices were read on 2026-11-30 and change often:
@@ -9,7 +9,7 @@ export const LINDY_COMPARISON: Comparison = {
   rival: { name: "Lindy", mark: "lindy" },
   answer:
     "Choose Whilo if you want AI employees that do marketing work — create, publish, reply and test — or a team of agents on your own computer with the AI plans you already pay for. Choose Lindy if you want one general AI assistant in Slack and iMessage that helps the whole team with inbox, calendar and admin work.",
-  chooseWhilo: [
+  chooseOpenBot: [
     "You want marketing done, not only an assistant that answers: content, publishing, replies and tests.",
     "You already pay for ChatGPT, Claude, Gemini, Grok, Cursor, Cline or Muse Code, and you do not want to pay per seat and per credit again.",
     "Your chats, files and company data must stay on your own computer, not on a service's servers.",
@@ -28,56 +28,56 @@ export const LINDY_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      whilo: WHILO_TEXT.price,
+      openbot: OPENBOT_TEXT.price,
       rival:
         "Free with $50 in credits for 7 days. Then $29.99 a month per active user for 3,000 credits; every active user in the workspace is billed. Top-ups cost $10 per 1,000 credits, and Enterprise is custom.",
     },
     {
       icon: "cpu",
       topic: "Models and plans",
-      whilo: WHILO_TEXT.models,
+      openbot: OPENBOT_TEXT.models,
       rival:
         "Lindy chooses and runs the models for you. You cannot use a ChatGPT or Claude plan that you already pay for, and each task spends credits whose cost varies.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "heart",
       topic: "What it does out of the box",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "A general AI assistant with more than 40 skills: inbox and calendar triage, meetings, research and admin routines. Marketing work is yours to describe as routines, not a ready employee.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "laptop",
       topic: "Where agents work",
-      whilo: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
+      openbot: "On the computer that runs Whilo, or on a hosted Whilo server in the EU.",
       rival: "On Lindy's own cloud computers, in the United States.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "cloud",
       topic: "When your computer is off",
-      whilo: WHILO_TEXT.offline,
+      openbot: OPENBOT_TEXT.offline,
       rival: "Lindy works in its cloud, so no computer of yours must stay on.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      whilo: WHILO_TEXT.remote,
+      openbot: OPENBOT_TEXT.remote,
       rival: "A web app and mobile access, strongest in Slack and iMessage. Your data sits in Lindy's cloud.",
     },
     {
       icon: "users",
       topic: "Teams",
-      whilo: WHILO_TEXT.teams,
+      openbot: OPENBOT_TEXT.teams,
       rival:
         "One shared AI teammate per workspace, billed per active user. Roles and an admin control what each person can do.",
     },
     {
       icon: "check",
       topic: "Who approves an action",
-      whilo:
+      openbot:
         "You do, by default. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. Whilo Pets wait for approval on public actions such as posts, DMs and replies.",
       rival:
         "Lindy offers approval gates and can ask before sensitive actions; its docs describe configurable approvals per skill.",
@@ -85,14 +85,14 @@ export const LINDY_COMPARISON: Comparison = {
     {
       icon: "puzzle",
       topic: "Integrations",
-      whilo: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
+      openbot: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
       rival: "More than 1,000 integrations through its marketplace, plus its own browser and computer use.",
       better: "rival",
     },
     {
       icon: "lock",
       topic: "Your data",
-      whilo:
+      openbot:
         "Workspaces, chats and files stay in a database on your computer. The provider you choose gets the requests you send. Product analytics, with no chat content, are on by default and linked to your account when you sign in; you can turn them off.",
       rival:
         "Stored in Lindy's cloud in the United States. Its Trust Center lists SOC 2 Type II, and Enterprise adds HIPAA with a signed BAA, SSO and audit logs.",
@@ -100,22 +100,22 @@ export const LINDY_COMPARISON: Comparison = {
     {
       icon: "globe",
       topic: "Where you can use it",
-      whilo: WHILO_TEXT.regions,
+      openbot: OPENBOT_TEXT.regions,
       rival: "Worldwide. Lindy's site and support are in English.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       icon: "devices",
       topic: "Apps",
-      whilo: WHILO_TEXT.apps,
+      openbot: OPENBOT_TEXT.apps,
       rival: "A web app, plus iOS and Android apps and deep Slack and iMessage integrations.",
     },
     {
       icon: "code",
       topic: "Source code",
-      whilo: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
+      openbot: "On GitHub, under the PolyForm Noncommercial License 1.0.0.",
       rival: "A closed service that runs only on Lindy's servers.",
-      better: "whilo",
+      better: "openbot",
     },
   ],
   intro:
@@ -123,35 +123,35 @@ export const LINDY_COMPARISON: Comparison = {
   sections: [
     {
       title: "A generalist assistant, or a marketing employee",
-      whilo: WHILO_TEXT.pets,
+      openbot: OPENBOT_TEXT.pets,
       rival:
         "Lindy positions itself as an AI employee for your whole team. Its 40-plus skills cover inbox triage, calendar management, meeting notes, research and general admin, and it can browse the web and use a computer. Marketing is possible, but you describe the work yourself as skills and routines; Lindy does not ship ready-made marketing employees.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Models and what you pay",
-      whilo: WHILO_TEXT.plansSection,
+      openbot: OPENBOT_TEXT.plansSection,
       rival:
         "Lindy runs the models for you and bills in credits. The free plan starts with $50 in credits for 7 days. The Team plan is $29.99 a month per active user for 3,000 credits — every active user in the workspace is billed — and top-ups cost $10 per 1,000 credits. A five-person team pays about $150 a month before any overage. Lindy's pricing page lists larger credit tiers, and Enterprise is custom.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Where the work happens",
-      whilo: WHILO_TEXT.workSection,
+      openbot: OPENBOT_TEXT.workSection,
       rival:
         "Lindy works in its own cloud: each assistant runs on cloud computers that Lindy operates, so your own machines do not need to stay on. Your data, conversations and files live in Lindy's service.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "How agents work as a team",
-      whilo: WHILO_TEXT.teamSection,
+      openbot: OPENBOT_TEXT.teamSection,
       rival:
         "Lindy is one shared AI teammate per workspace. Everyone mentions the same Lindy, and an admin controls what each member can do. There is no team of distinct agents with their own jobs and models.",
-      better: "whilo",
+      better: "openbot",
     },
     {
       title: "Data and privacy",
-      whilo:
+      openbot:
         "Whilo keeps workspaces, conversations, attachments and browser data in a SQLite database on the computer that runs it. Whilo keeps no other copy. On a hosted Whilo server, the database is on that server in the EU. An account holds your profile, team memberships, invitations, sign-in sessions, the settings that let devices find each other, and any agent templates that you publish. Product analytics, which never include chat content, are on by default and linked to your account when you sign in; you can turn them off in Settings.",
       rival:
         "Lindy stores your data in its cloud. Its Trust Center lists SOC 2 Type II certification, and the Enterprise plan adds HIPAA with a signed BAA, single sign-on and audit logs. If your company needs those controls, Lindy is the stronger choice.",
@@ -175,7 +175,7 @@ export const LINDY_COMPARISON: Comparison = {
     },
     {
       question: "Can I use my ChatGPT, Claude or Gemini subscription with Whilo?",
-      answer: WHILO_TEXT.plansFaq,
+      answer: OPENBOT_TEXT.plansFaq,
     },
     {
       question: "Does Whilo have a Slack integration?",
@@ -198,8 +198,8 @@ export const LINDY_COMPARISON: Comparison = {
     { label: "Lindy pricing", url: "https://www.lindy.ai/pricing" },
     { label: "Lindy Trust Center", url: "https://trust.lindy.ai/" },
     { label: "Lindy documentation", url: "https://docs.lindy.ai/" },
-    { label: "Whilo privacy notes", url: WHILO_LINKS.privacy },
-    { label: "Whilo source code", url: WHILO_LINKS.repository },
+    { label: "Whilo privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Whilo source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-30",
 };

@@ -13,6 +13,8 @@ const ALLOWED_DIRECTORIES = [
   "packages/ui/src/assets/",
   // Expo icons and splash screens.
   "apps/mobile/assets/",
+  // PWA icons and the offline page served from the mobile app's public dir.
+  "apps/mobile/public/",
   // Public site files, news and guide art, and guide images.
   "apps/auth-api/public/",
   "apps/auth-api/content-art/",

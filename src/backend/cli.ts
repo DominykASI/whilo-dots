@@ -334,7 +334,7 @@ export function antigravityHarnessName(target: string): "localharness_external" 
 /**
  * The Antigravity server is never looked for on `PATH`: the Antigravity IDE installs an
  * `antigravity` command that is an editor, not this server. Only the copy Whilo downloaded, or the
- * path in `OPENBOT_ANTIGRAVITY_PATH`, is used. The server takes no `--version`, so the version comes
+ * path in `WHILO_ANTIGRAVITY_PATH` (or the pre-rename `OPENBOT_ANTIGRAVITY_PATH`), is used. The server takes no `--version`, so the version comes
  * from the manifest two levels above the program, which a managed install writes. The server
  * still gets `cliLaunchPath`: the MCP servers that it starts are commands such as bare `node` (#3418).
  *
@@ -930,9 +930,13 @@ function cliCommandName(provider: AgentProviderId): string {
   return provider === "cursor" ? "cursor-agent" : provider;
 }
 
-/** An explicit path remains under the user's control, including during managed updates. */
+/**
+ * An explicit path remains under the user's control, including during managed updates. The
+ * `WHILO_` name is current; `OPENBOT_` is the name the released builds and the docs still use.
+ */
 export function configuredCliPath(provider: AgentProviderId): string | null {
-  return process.env[`OPENBOT_${provider.toUpperCase()}_PATH`]?.trim() || null;
+  const name = provider.toUpperCase();
+  return process.env[`WHILO_${name}_PATH`]?.trim() || process.env[`OPENBOT_${name}_PATH`]?.trim() || null;
 }
 
 const cliCandidates = Effect.fn("Cli.candidates")(function* (

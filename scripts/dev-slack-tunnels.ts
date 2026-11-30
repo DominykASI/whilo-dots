@@ -80,7 +80,7 @@ export async function attachSlackTunnels(specs: TunnelledSpec[], projectRoot: st
       REMOTE_SIGNAL_URL: `${signalUrl.replace("https://", "wss://")}/v1/signal`,
       // Signal binds each signing secret to its app.
       SLACK_DEV_PUBLIC_ORIGIN: apiUrl,
-      WHILO_DEV_SLACK_CALLBACK_PORT: callbackPort,
+      OPENBOT_DEV_SLACK_CALLBACK_PORT: callbackPort,
     };
     for (const spec of specs) {
       Object.assign(spec.env, tunnelled);

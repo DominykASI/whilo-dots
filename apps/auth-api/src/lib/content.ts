@@ -3,6 +3,7 @@
 // one of them being edited.
 
 import { ALTERNATIVES_COLLECTION } from "./alternatives";
+import { ARTICLES_COLLECTION } from "./articles";
 import { COMPARE_COLLECTION } from "./compare";
 import type { ContentCollection } from "./content-collection";
 import { GUIDES_COLLECTION } from "./guides";
@@ -13,6 +14,7 @@ import { USE_CASES_COLLECTION } from "./use-cases";
 export const CONTENT_COLLECTIONS: readonly ContentCollection[] = [
   NEWS_COLLECTION,
   GUIDES_COLLECTION,
+  ARTICLES_COLLECTION,
   COMPARE_COLLECTION,
   PROVIDERS_COLLECTION,
   ALTERNATIVES_COLLECTION,

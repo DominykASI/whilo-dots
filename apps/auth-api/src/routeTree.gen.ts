@@ -36,6 +36,9 @@ import { Route as AgentsTemplateIdRouteImport } from './routes/agents/$templateI
 import { Route as AlternativesIndexRouteImport } from './routes/alternatives/index'
 import { Route as AlternativesSlugRouteImport } from './routes/alternatives/$slug'
 import { Route as AlternativesRssDotxmlRouteImport } from './routes/alternatives/rss[.]xml'
+import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
+import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
+import { Route as ArticlesRssDotxmlRouteImport } from './routes/articles/rss[.]xml'
 import { Route as BillingReturnRouteImport } from './routes/billing/return'
 import { Route as BrandIndexRouteImport } from './routes/brand/index'
 import { Route as BrandFileRouteImport } from './routes/brand/$file'
@@ -350,6 +353,21 @@ const AlternativesSlugRoute = AlternativesSlugRouteImport.update({
 const AlternativesRssDotxmlRoute = AlternativesRssDotxmlRouteImport.update({
   id: '/alternatives/rss.xml',
   path: '/alternatives/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
+  id: '/articles/',
+  path: '/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesRssDotxmlRoute = ArticlesRssDotxmlRouteImport.update({
+  id: '/articles/rss.xml',
+  path: '/articles/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BillingReturnRoute = BillingReturnRouteImport.update({
@@ -1342,6 +1360,8 @@ export interface FileRoutesByFullPath {
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/rss.xml': typeof ArticlesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1370,6 +1390,7 @@ export interface FileRoutesByFullPath {
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/alternatives/': typeof AlternativesIndexRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/brand/': typeof BrandIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/download/': typeof DownloadIndexRoute
@@ -1550,6 +1571,8 @@ export interface FileRoutesByTo {
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/rss.xml': typeof ArticlesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1578,6 +1601,7 @@ export interface FileRoutesByTo {
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/alternatives': typeof AlternativesIndexRoute
+  '/articles': typeof ArticlesIndexRoute
   '/brand': typeof BrandIndexRoute
   '/compare': typeof CompareIndexRoute
   '/download': typeof DownloadIndexRoute
@@ -1759,6 +1783,8 @@ export interface FileRoutesById {
   '/agents/$templateId': typeof AgentsTemplateIdRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/rss.xml': typeof AlternativesRssDotxmlRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/rss.xml': typeof ArticlesRssDotxmlRoute
   '/billing/return': typeof BillingReturnRoute
   '/brand/$file': typeof BrandFileRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -1787,6 +1813,7 @@ export interface FileRoutesById {
   '/v1/contact': typeof V1ContactRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/alternatives/': typeof AlternativesIndexRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/brand/': typeof BrandIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/download/': typeof DownloadIndexRoute
@@ -1969,6 +1996,8 @@ export interface FileRouteTypes {
     | '/agents/$templateId'
     | '/alternatives/$slug'
     | '/alternatives/rss.xml'
+    | '/articles/$slug'
+    | '/articles/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -1997,6 +2026,7 @@ export interface FileRouteTypes {
     | '/v1/contact'
     | '/v1/me'
     | '/alternatives/'
+    | '/articles/'
     | '/brand/'
     | '/compare/'
     | '/download/'
@@ -2177,6 +2207,8 @@ export interface FileRouteTypes {
     | '/agents/$templateId'
     | '/alternatives/$slug'
     | '/alternatives/rss.xml'
+    | '/articles/$slug'
+    | '/articles/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -2205,6 +2237,7 @@ export interface FileRouteTypes {
     | '/v1/contact'
     | '/v1/me'
     | '/alternatives'
+    | '/articles'
     | '/brand'
     | '/compare'
     | '/download'
@@ -2385,6 +2418,8 @@ export interface FileRouteTypes {
     | '/agents/$templateId'
     | '/alternatives/$slug'
     | '/alternatives/rss.xml'
+    | '/articles/$slug'
+    | '/articles/rss.xml'
     | '/billing/return'
     | '/brand/$file'
     | '/compare/$slug'
@@ -2413,6 +2448,7 @@ export interface FileRouteTypes {
     | '/v1/contact'
     | '/v1/me'
     | '/alternatives/'
+    | '/articles/'
     | '/brand/'
     | '/compare/'
     | '/download/'
@@ -2594,6 +2630,8 @@ export interface RootRouteChildren {
   AgentsTemplateIdRoute: typeof AgentsTemplateIdRoute
   AlternativesSlugRoute: typeof AlternativesSlugRoute
   AlternativesRssDotxmlRoute: typeof AlternativesRssDotxmlRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ArticlesRssDotxmlRoute: typeof ArticlesRssDotxmlRoute
   BillingReturnRoute: typeof BillingReturnRoute
   BrandFileRoute: typeof BrandFileRoute
   CompareSlugRoute: typeof CompareSlugRoute
@@ -2622,6 +2660,7 @@ export interface RootRouteChildren {
   V1ContactRoute: typeof V1ContactRoute
   V1MeRoute: typeof V1MeRouteWithChildren
   AlternativesIndexRoute: typeof AlternativesIndexRoute
+  ArticlesIndexRoute: typeof ArticlesIndexRoute
   BrandIndexRoute: typeof BrandIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   DownloadIndexRoute: typeof DownloadIndexRoute
@@ -2939,6 +2978,27 @@ declare module '@tanstack/solid-router' {
       path: '/alternatives/rss.xml'
       fullPath: '/alternatives/rss.xml'
       preLoaderRoute: typeof AlternativesRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/': {
+      id: '/articles/'
+      path: '/articles'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/rss.xml': {
+      id: '/articles/rss.xml'
+      path: '/articles/rss.xml'
+      fullPath: '/articles/rss.xml'
+      preLoaderRoute: typeof ArticlesRssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/billing/return': {
@@ -4372,6 +4432,8 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsTemplateIdRoute: AgentsTemplateIdRoute,
   AlternativesSlugRoute: AlternativesSlugRoute,
   AlternativesRssDotxmlRoute: AlternativesRssDotxmlRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
+  ArticlesRssDotxmlRoute: ArticlesRssDotxmlRoute,
   BillingReturnRoute: BillingReturnRoute,
   BrandFileRoute: BrandFileRoute,
   CompareSlugRoute: CompareSlugRoute,
@@ -4400,6 +4462,7 @@ const rootRouteChildren: RootRouteChildren = {
   V1ContactRoute: V1ContactRoute,
   V1MeRoute: V1MeRouteWithChildren,
   AlternativesIndexRoute: AlternativesIndexRoute,
+  ArticlesIndexRoute: ArticlesIndexRoute,
   BrandIndexRoute: BrandIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   DownloadIndexRoute: DownloadIndexRoute,

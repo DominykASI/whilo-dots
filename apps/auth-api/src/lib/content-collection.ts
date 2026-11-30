@@ -10,7 +10,7 @@
 
 import { OPENBOT_SITE_URL, type PageSocialImage } from "./site-metadata";
 
-export type CollectionId = "news" | "guides" | "compare" | "providers" | "alternatives" | "use-cases";
+export type CollectionId = "news" | "guides" | "articles" | "compare" | "providers" | "alternatives" | "use-cases";
 /**
  * The collections whose articles are prose, drawn by the article page. A comparison
  * or a provider page is drawn from data instead — except the "whilo-vs-*" slugs of

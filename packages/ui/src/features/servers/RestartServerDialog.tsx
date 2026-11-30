@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ServerSummary } from "@whilo/contracts/ipc";
 import { ConfirmDialog, Spinner, toast } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { CircleCheck, CircleDot, RotateCcw, TriangleAlert } from "../../icons";
 import { useText } from "../../text";
@@ -191,8 +191,10 @@ export function RestartServerDialog(props: {
   }
 
   const failedDescription = () =>
-    restartServer()?.hostedIssue === "plan_ended"
-      ? t("server.connection.planEnded", { name: name() })
+    restartServer()?.hostedIssue === "plan_ended" || restartServer()?.hostedIssue === "trial_ended"
+      ? restartServer()?.hostedIssue === "trial_ended"
+        ? t("server.connection.trialEnded", { name: name() })
+        : t("server.connection.planEnded", { name: name() })
       : t("server.settings.restartFailedDescription");
 
   const title = () => {

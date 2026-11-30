@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "O plano de {name} terminou",
+  "server.connection.trialEnded": "O teste gratuito de {name} terminou",
   "server.connection.wakeFailed": "Não foi possível iniciar {name}",
   "server.connection.startTimeout": "{name} não iniciou a tempo",
   "server.connection.sleeping": "{name} está em repouso",
@@ -18,6 +19,7 @@ export const messages = {
   "server.connection.nextRetry": "Próxima tentativa em {seconds} segundos.",
   "server.connection.wakeHint": "Use este espaço de trabalho ou selecione Repetir para iniciar o servidor.",
   "server.connection.planHint": "Abra as configurações da conta para verificar o plano do servidor.",
+  "server.connection.trialHint": "Abra as configurações da conta para escolher um plano.",
   "server.connection.loadingHint": "Você pode selecionar outro servidor enquanto este carrega.",
   "server.connection.cachedHint":
     "O conteúdo carregado e os rascunhos são mantidos. As ações do servidor serão retomadas após a reconexão.",
@@ -197,6 +199,7 @@ export const messages = {
   "server.rail.add": "Adicionar servidor",
   "server.rail.buttonLabel": "Servidor {name}",
   "server.rail.thisComputer": "neste computador",
+  "server.rail.trialEndsIn": "O teste termina em {minutes} min",
   "server.rail.notificationsMuted": "notificações silenciadas",
   "server.rail.actions": "Ações do servidor",
   "server.rail.unmute": "Reativar notificações",

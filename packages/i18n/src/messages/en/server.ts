@@ -2,6 +2,7 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("server", {
   "server.connection.planEnded": "The plan for {name} has ended",
+  "server.connection.trialEnded": "The free trial for {name} has ended",
   "server.connection.wakeFailed": "Could not start {name}",
   "server.connection.startTimeout": "{name} did not start in time",
   "server.connection.sleeping": "{name} is asleep",
@@ -16,6 +17,7 @@ export const messages = defineMessages("server", {
   "server.connection.nextRetry": "Next attempt in {seconds} seconds.",
   "server.connection.wakeHint": "Use this workspace or select Retry to start the server.",
   "server.connection.planHint": "Open account settings to check the server plan.",
+  "server.connection.trialHint": "Open account settings to choose a plan.",
   "server.connection.loadingHint": "You can select another server while this one loads.",
   "server.connection.cachedHint": "Loaded content and drafts are kept. Server actions will resume after reconnection.",
   "server.connection.conversationFailed": "The conversation could not load. Try again.",
@@ -127,8 +129,7 @@ export const messages = defineMessages("server", {
   "server.local.createFailed": "Could not create the server.",
   "server.local.limitReached": "You can have at most {limit} servers on this computer. Delete one to create another.",
   "server.local.deleteConfirmTitle": "Delete {name}?",
-  "server.local.deleteConfirmDescription":
-    "Whilo stops the server and moves its agents, chats and files to the trash.",
+  "server.local.deleteConfirmDescription": "Whilo stops the server and moves its agents, chats and files to the trash.",
   "server.local.deleting": "Deleting server…",
   "server.local.deletedTitle": "Deleted {name}",
   // Shown over the plans when the account has the maximum number of hosted servers. The plans are disabled.
@@ -234,6 +235,7 @@ export const messages = defineMessages("server", {
   "server.rail.buttonLabel": "{name} server",
   // Added to the tooltip of a server that runs on this computer, after its name.
   "server.rail.thisComputer": "on this computer",
+  "server.rail.trialEndsIn": "Trial ends in {minutes} min",
   "server.rail.notificationsMuted": "notifications muted",
   "server.rail.actions": "Server actions",
   "server.rail.unmute": "Unmute server",
@@ -650,8 +652,7 @@ export const messages = defineMessages("server", {
     "On the Docker host, pull the new Whilo image and create the container again with the same data volumes. Wait for active work to finish first. Keep the existing volumes to preserve your data.",
   "server.update.path.manual":
     "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/nightly-labs/openbot/releases. Keep the existing Whilo data.",
-  "server.update.path.unavailable":
-    "This is a development build. Use an installed Whilo release to check for updates.",
+  "server.update.path.unavailable": "This is a development build. Use an installed Whilo release to check for updates.",
   "server.update.check": "Check for updates",
   "server.update.start": "Update when idle",
   "server.update.restartNow": "Restart now",
@@ -678,8 +679,7 @@ export const messages = defineMessages("server", {
   "server.update.hostAction": "Update host",
   // The update dialog: the download, the restart and the server back online.
   "server.update.dialog.offerTitle": "Update {name} to Whilo {version}",
-  "server.update.dialog.offerDescription":
-    "{name} uses Whilo {current}. It downloads the update first, then restarts.",
+  "server.update.dialog.offerDescription": "{name} uses Whilo {current}. It downloads the update first, then restarts.",
   "server.update.dialog.offerReadyDescription":
     "{name} uses Whilo {current}. The update is downloaded. {name} restarts to install it.",
   "server.update.dialog.progressTitle": "Updating {name}",

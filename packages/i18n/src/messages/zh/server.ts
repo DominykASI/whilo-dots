@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "{name} 的套餐已结束",
+  "server.connection.trialEnded": "{name} 的免费试用已结束",
   "server.connection.wakeFailed": "无法启动 {name}",
   "server.connection.startTimeout": "{name} 未能在预期时间内启动",
   "server.connection.sleeping": "{name} 已休眠",
@@ -17,6 +18,7 @@ export const messages = {
   "server.connection.nextRetry": "{seconds} 秒后重试。",
   "server.connection.wakeHint": "使用该工作区，或选择“重试”来启动服务器。",
   "server.connection.planHint": "打开账号设置查看服务器套餐。",
+  "server.connection.trialHint": "打开账号设置选择套餐。",
   "server.connection.loadingHint": "加载期间你可以切换到其他服务器。",
   "server.connection.cachedHint": "已加载的内容和草稿会保留，服务器操作将在重新连接后继续。",
   "server.connection.conversationFailed": "对话加载失败，请重试。",
@@ -48,8 +50,7 @@ export const messages = {
   "server.compatibility.cannotConnectTitle": "无法连接到 {name}",
   "server.compatibility.updateClientDescription": "该应用支持的协议版本比主机更旧，请先更新该应用再重试。",
   "server.compatibility.updateHostDescription": "主机支持的协议版本比该应用更旧，请先更新主机再重试。",
-  "server.compatibility.unsafeDataDescription":
-    "由于某个已知载荷无效，Whilo 中止了这次连接。当前工作区数据未被更改。",
+  "server.compatibility.unsafeDataDescription": "由于某个已知载荷无效，Whilo 中止了这次连接。当前工作区数据未被更改。",
   "server.compatibility.clientVersion": "客户端版本",
   "server.compatibility.hostVersion": "主机版本",
   "server.compatibility.negotiatedProtocol": "协商协议",
@@ -212,6 +213,7 @@ export const messages = {
   "server.rail.add": "添加服务器",
   "server.rail.buttonLabel": "{name} 服务器",
   "server.rail.thisComputer": "在这台电脑上",
+  "server.rail.trialEndsIn": "试用还剩 {minutes} 分钟",
   "server.rail.notificationsMuted": "通知已静音",
   "server.rail.actions": "服务器操作",
   "server.rail.unmute": "取消静音",
@@ -591,8 +593,7 @@ export const messages = {
   // The update dialog: the download, the restart and the server back online.
   "server.update.dialog.offerTitle": "将 {name} 更新到 Whilo {version}",
   "server.update.dialog.offerDescription": "{name} 当前使用 Whilo {current}。它会先下载更新，然后重启。",
-  "server.update.dialog.offerReadyDescription":
-    "{name} 当前使用 Whilo {current}。更新已下载，{name} 将重启以安装它。",
+  "server.update.dialog.offerReadyDescription": "{name} 当前使用 Whilo {current}。更新已下载，{name} 将重启以安装它。",
   "server.update.dialog.progressTitle": "正在更新 {name}",
   "server.update.dialog.progressDescription": "{time} · 你可以隐藏该窗口。",
   "server.update.dialog.doneTitle": "{name} 已运行 Whilo {version}",

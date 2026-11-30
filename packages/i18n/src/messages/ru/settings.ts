@@ -229,8 +229,7 @@ export const messages = {
   "settings.agentDock.show.title": "Показывать док агентов",
   "settings.agentDock.show.description": "Показывает ваших агентов у края экрана, чтобы быстро начать чат.",
   "settings.agentDock.placement.title": "Положение",
-  "settings.agentDock.placement.description":
-    "«Поверх других приложений» оставляет док на экране, когда Whilo в фоне.",
+  "settings.agentDock.placement.description": "«Поверх других приложений» оставляет док на экране, когда Whilo в фоне.",
   "settings.agentDock.placement.screen": "Поверх других приложений",
   "settings.agentDock.placement.window": "В окне Whilo",
   "settings.agentDock.display.title": "Дисплей",
@@ -558,6 +557,7 @@ export const messages = {
   "settings.hostedServers.loading": "Загрузка облачных серверов…",
   "settings.hostedServers.state.awaitingPayment": "Ожидает оплаты",
   "settings.hostedServers.state.planEnded": "Тариф истёк",
+  "settings.hostedServers.state.trialEnded": "Пробный период истёк",
   "settings.hostedServers.state.creating": "Создаётся",
   "settings.hostedServers.state.starting": "Запускается",
   "settings.hostedServers.state.running": "Работает",
@@ -570,10 +570,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "Настройка начнётся, когда Stripe подтвердит оплату.",
   "settings.hostedServers.planEndedDescription":
     "Тариф закончился, поэтому сервер остановлен. Данные сохранены. Продлите тариф, чтобы запустить сервер.",
+  "settings.hostedServers.trialDescription":
+    "Бесплатный пробный период — тариф пока не нужен. Он закончится сам; выберите тариф, чтобы сохранить этот сервер.",
+  "settings.hostedServers.trialEndedDescription":
+    "Бесплатный пробный период закончился, поэтому сервер остановлен. Данные сохраняются. Выберите тариф, чтобы запустить его.",
   "settings.hostedServers.pay": "Открыть страницу оплаты",
   "settings.hostedServers.payLabel": "Открыть страницу оплаты для {name}",
   "settings.hostedServers.renew": "Продлить тариф",
   "settings.hostedServers.renewLabel": "Продлить тариф для {name}",
+  "settings.hostedServers.choosePlan": "Выбрать тариф",
+  "settings.hostedServers.choosePlanLabel": "Выбрать тариф для {name}",
   "settings.hostedServers.openingCheckout": "Открываем…",
   "settings.hostedServers.checkoutFailed": "Не удалось открыть страницу оплаты.",
   "settings.hostedServers.wake": "Запустить",

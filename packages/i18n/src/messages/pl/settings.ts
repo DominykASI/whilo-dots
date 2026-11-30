@@ -232,8 +232,7 @@ export const messages = {
   "settings.agentDock.placement.screen": "Nad innymi aplikacjami",
   "settings.agentDock.placement.window": "W oknie Whilo",
   "settings.agentDock.display.title": "Ekran",
-  "settings.agentDock.display.description":
-    "Jeśli ten ekran nie jest podłączony, dok przechodzi na ekran okna Whilo.",
+  "settings.agentDock.display.description": "Jeśli ten ekran nie jest podłączony, dok przechodzi na ekran okna Whilo.",
   "settings.agentDock.display.window": "Razem z oknem Whilo",
   "settings.agentDock.display.primary": "Ekran główny",
   "settings.agentDock.display.all": "Wszystkie ekrany",
@@ -304,8 +303,7 @@ export const messages = {
   "settings.mobileConnect.add.install.title": "Nie, pobierz aplikację",
   "settings.mobileConnect.add.install.hint": "iPhone lub Android",
   "settings.mobileConnect.add.install.heading": "Pobierz aplikację",
-  "settings.mobileConnect.add.install.note":
-    "Skieruj aparat telefonu na kod, zainstaluj Whilo, a potem przejdź dalej.",
+  "settings.mobileConnect.add.install.note": "Skieruj aparat telefonu na kod, zainstaluj Whilo, a potem przejdź dalej.",
   "settings.mobileConnect.add.continue": "Przejdź do logowania",
   "settings.mobileConnect.qr.appStore": "Otwiera App Store",
   "settings.mobileConnect.qr.playStore": "Otwiera Google Play",
@@ -558,6 +556,7 @@ export const messages = {
   "settings.hostedServers.loading": "Wczytywanie hostowanych serwerów…",
   "settings.hostedServers.state.awaitingPayment": "Oczekiwanie na płatność",
   "settings.hostedServers.state.planEnded": "Plan zakończony",
+  "settings.hostedServers.state.trialEnded": "Okres próbny zakończony",
   "settings.hostedServers.state.creating": "Tworzenie",
   "settings.hostedServers.state.starting": "Uruchamianie",
   "settings.hostedServers.state.running": "Działa",
@@ -570,10 +569,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "Konfiguracja rozpocznie się, gdy Stripe potwierdzi płatność.",
   "settings.hostedServers.planEndedDescription":
     "Plan się zakończył, więc serwer się zatrzymał. Jego dane zostają. Odnów plan, aby go uruchomić.",
+  "settings.hostedServers.trialDescription":
+    "Bezpłatny okres próbny — na razie plan nie jest potrzebny. Kończy się sam; wybierz plan, aby zachować ten serwer.",
+  "settings.hostedServers.trialEndedDescription":
+    "Bezpłatny okres próbny dobiegł końca, więc serwer się zatrzymał. Dane pozostają. Wybierz plan, aby go uruchomić.",
   "settings.hostedServers.pay": "Otwórz stronę płatności",
   "settings.hostedServers.payLabel": "Otwórz stronę płatności dla {name}",
   "settings.hostedServers.renew": "Odnów plan",
   "settings.hostedServers.renewLabel": "Odnów plan dla {name}",
+  "settings.hostedServers.choosePlan": "Wybierz plan",
+  "settings.hostedServers.choosePlanLabel": "Wybierz plan dla {name}",
   "settings.hostedServers.openingCheckout": "Otwieranie…",
   "settings.hostedServers.checkoutFailed": "Nie udało się otworzyć strony płatności.",
   "settings.hostedServers.wake": "Uruchom",

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { HostedServerIssue } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { ConfirmDialog } from "../../confirm-dialog";
 import { ErrorReference } from "../../error-reference";
@@ -85,6 +85,7 @@ export function ServerStatusDialog(props: ServerStatusDialogProps) {
   };
   const description = () => {
     if (props.issue === "plan_ended") return t("server.connection.planHint");
+    if (props.issue === "trial_ended") return t("server.connection.trialHint");
     switch (cause()) {
       case "update":
         return props.updateVersion

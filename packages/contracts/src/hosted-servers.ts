@@ -106,6 +106,10 @@ export interface HostedServerSummary {
   currency: BillingCurrency;
   state: HostedServerState;
   error: HostedServerError | null;
+  /** A trial server runs without a plan until `trialEndsAt`. Absent from an older account server. */
+  isTrial?: boolean;
+  /** Epoch milliseconds when the trial ends. Null or absent when the server has no trial. */
+  trialEndsAt?: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -119,6 +123,9 @@ export interface HostedServerStatus {
   state: HostedServerState;
   error: HostedServerError | null;
   sleeping: boolean;
+  /** A trial server, so the client can name its end differently from a paid plan's. */
+  isTrial?: boolean;
+  trialEndsAt?: number | null;
 }
 
 export interface HostedServerList {
@@ -184,9 +191,15 @@ export function parseHostedServerSummary(value: unknown): HostedServerSummary | 
     currency: value.currency,
     state,
     error,
+    isTrial: value.isTrial === true,
+    trialEndsAt: parseTrialEndsAt(value.trialEndsAt),
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
   };
+}
+
+function parseTrialEndsAt(value: unknown): number | null {
+  return isNumber(value) && Number.isSafeInteger(value) && value > 0 ? value : null;
 }
 
 /** Returns null for a value that is not a hosted server status. */
@@ -204,7 +217,14 @@ export function parseHostedServerStatus(value: unknown): HostedServerStatus | nu
   const state: HostedServerState = isHostedServerState(value.state) ? value.state : "error";
   const error: HostedServerError | null =
     state !== value.state ? "provider_error" : isOneOf(HOSTED_SERVER_ERRORS, value.error) ? value.error : null;
-  return { serverId: value.serverId, state, error, sleeping: value.sleeping };
+  return {
+    serverId: value.serverId,
+    state,
+    error,
+    sleeping: value.sleeping,
+    isTrial: value.isTrial === true,
+    trialEndsAt: parseTrialEndsAt(value.trialEndsAt),
+  };
 }
 
 /**

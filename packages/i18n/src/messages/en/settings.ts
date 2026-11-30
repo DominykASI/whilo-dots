@@ -553,6 +553,7 @@ export const messages = defineMessages("settings", {
   "settings.hostedServers.loading": "Loading hosted servers…",
   "settings.hostedServers.state.awaitingPayment": "Waiting for payment",
   "settings.hostedServers.state.planEnded": "Plan ended",
+  "settings.hostedServers.state.trialEnded": "Trial ended",
   "settings.hostedServers.state.creating": "Creating",
   "settings.hostedServers.state.starting": "Starting",
   "settings.hostedServers.state.running": "Running",
@@ -565,10 +566,16 @@ export const messages = defineMessages("settings", {
   "settings.hostedServers.paymentDescription": "The setup starts when Stripe confirms the payment.",
   "settings.hostedServers.planEndedDescription":
     "The plan ended, so the server stopped. Its data stays. Renew the plan to start it.",
+  "settings.hostedServers.trialDescription":
+    "Free trial — no plan needed yet. It ends on its own; choose a plan to keep this server.",
+  "settings.hostedServers.trialEndedDescription":
+    "The free trial ended, so the server stopped. Its data stays. Choose a plan to start it.",
   "settings.hostedServers.pay": "Open payment page",
   "settings.hostedServers.payLabel": "Open payment page for {name}",
   "settings.hostedServers.renew": "Renew plan",
   "settings.hostedServers.renewLabel": "Renew plan for {name}",
+  "settings.hostedServers.choosePlan": "Choose a plan",
+  "settings.hostedServers.choosePlanLabel": "Choose a plan for {name}",
   "settings.hostedServers.openingCheckout": "Opening…",
   "settings.hostedServers.checkoutFailed": "Could not open the payment page.",
   "settings.hostedServers.wake": "Start",

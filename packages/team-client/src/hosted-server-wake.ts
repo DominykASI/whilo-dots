@@ -66,7 +66,7 @@ const NOT_FOUND_CODE = "hosted_server_not_found";
  * client waits for the user's next input. `waking`: the client asked for a start and reconnects.
  * `offline`: the account server did not answer, so neither applies.
  */
-export type HostedServerAvailability = "not_hosted" | "sleeping" | "ended" | "waking" | "offline";
+export type HostedServerAvailability = "not_hosted" | "sleeping" | "ended" | "trial_ended" | "waking" | "offline";
 
 export interface HostedServerUnavailableOptions {
   /** False when the client must not start the server now, for example a server that is not selected. */
@@ -175,7 +175,7 @@ export function createHostedServerStatusCheck<E, R>(
   now: () => number = Date.now,
 ) {
   /** A result that does not change soon, and when it came. */
-  const known = new Map<string, { result: "not_hosted" | "sleeping" | "ended"; at: number }>();
+  const known = new Map<string, { result: "not_hosted" | "sleeping" | "ended" | "trial_ended"; at: number }>();
   const pending = new Map<string, Deferred.Deferred<HostedServerAvailability>>();
 
   const check = Effect.fn("HostedServerWake.checkStatus")(function* (
@@ -204,7 +204,7 @@ export function createHostedServerStatusCheck<E, R>(
     );
     if (!status) return "offline";
     if (status.sleeping) return remember(hostId, "sleeping", time);
-    if (status.error === "plan_ended") return remember(hostId, "ended", time);
+    if (status.error === "plan_ended") return remember(hostId, status.isTrial ? "trial_ended" : "ended", time);
     known.delete(hostId);
     // A server that should run and does not answer stopped for another reason, or still starts.
     return startServer && (yield* wake(hostId)) ? "waking" : "offline";
@@ -242,7 +242,11 @@ export function createHostedServerStatusCheck<E, R>(
     },
   };
 
-  function remember<T extends "not_hosted" | "sleeping" | "ended">(hostId: string, result: T, at: number): T {
+  function remember<T extends "not_hosted" | "sleeping" | "ended" | "trial_ended">(
+    hostId: string,
+    result: T,
+    at: number,
+  ): T {
     known.set(hostId, { result, at });
     return result;
   }

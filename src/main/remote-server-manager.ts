@@ -1537,7 +1537,8 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
   hostedServerStarting(serverId: string, server?: Parameters<typeof hostedStartStep>[0]): void {
     if (this.#stopping || !this.#store.has(serverId) || this.#connections.stateFor(serverId) === "online") return;
     this.#hostedStartRevision.set(serverId, (this.#hostedStartRevision.get(serverId) ?? 0) + 1);
-    if (this.#connections.statusFor(serverId).hostedIssue === "plan_ended") this.#events.resumeReconnect(serverId);
+    const hostedIssue = this.#connections.statusFor(serverId).hostedIssue;
+    if (hostedIssue === "plan_ended" || hostedIssue === "trial_ended") this.#events.resumeReconnect(serverId);
     // Automatic wakes stop after an expired start, so this wake came from the user.
     this.#hostedStartExpired.delete(serverId);
     this.#connections.setHostedIssue(serverId, null);
@@ -1624,7 +1625,10 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
         this.#connections.setHostedSleep(serverId, "sleeping");
       } else {
         this.#connections.setHostedSleep(serverId, null);
-        this.#connections.setHostedIssue(serverId, status.error === "plan_ended" ? "plan_ended" : "wake_failed");
+        this.#connections.setHostedIssue(
+          serverId,
+          status.error === "plan_ended" ? (status.isTrial ? "trial_ended" : "plan_ended") : "wake_failed",
+        );
         if (status.error === "plan_ended") this.#events.suspendReconnect(serverId);
       }
       this.#emitChanged();
@@ -1653,7 +1657,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
       this.#clearHostedStart(serverId);
       this.#connections.setHostedSleep(serverId, null);
       this.#connections.setHostedIssue(serverId, issue);
-      if (issue === "plan_ended") this.#events.suspendReconnect(serverId);
+      if (issue === "plan_ended" || issue === "trial_ended") this.#events.suspendReconnect(serverId);
       this.#emitChanged();
     };
     this.#connections.setHostedSleep(serverId, "waking");
@@ -1705,8 +1709,8 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
     if (availability === "waking" || this.#hostedStartAt.has(serverId) || !this.#store.has(serverId)) return;
     if (this.#connections.stateFor(serverId) === "online") return;
     this.#connections.setHostedSleep(serverId, availability === "sleeping" ? "sleeping" : null);
-    if (availability === "ended") {
-      this.#connections.setHostedIssue(serverId, "plan_ended");
+    if (availability === "ended" || availability === "trial_ended") {
+      this.#connections.setHostedIssue(serverId, availability === "trial_ended" ? "trial_ended" : "plan_ended");
       this.#events.suspendReconnect(serverId);
     }
     this.#emitChanged();

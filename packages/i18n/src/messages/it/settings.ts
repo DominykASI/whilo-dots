@@ -541,6 +541,7 @@ export const messages = {
   "settings.hostedServers.loading": "Caricamento dei server ospitati…",
   "settings.hostedServers.state.awaitingPayment": "In attesa del pagamento",
   "settings.hostedServers.state.planEnded": "Piano terminato",
+  "settings.hostedServers.state.trialEnded": "Prova terminata",
   "settings.hostedServers.state.creating": "Creazione",
   "settings.hostedServers.state.starting": "Avvio",
   "settings.hostedServers.state.running": "In esecuzione",
@@ -553,10 +554,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "La configurazione parte quando Stripe conferma il pagamento.",
   "settings.hostedServers.planEndedDescription":
     "Il piano è terminato, quindi il server si è fermato. I suoi dati restano. Rinnova il piano per avviarlo.",
+  "settings.hostedServers.trialDescription":
+    "Prova gratuita — per ora non serve un piano. Termina da sola; scegli un piano per mantenere questo server.",
+  "settings.hostedServers.trialEndedDescription":
+    "La prova gratuita è terminata, quindi il server si è fermato. I dati restano. Scegli un piano per avviarlo.",
   "settings.hostedServers.pay": "Apri la pagina di pagamento",
   "settings.hostedServers.payLabel": "Apri la pagina di pagamento per {name}",
   "settings.hostedServers.renew": "Rinnova il piano",
   "settings.hostedServers.renewLabel": "Rinnova il piano per {name}",
+  "settings.hostedServers.choosePlan": "Scegli un piano",
+  "settings.hostedServers.choosePlanLabel": "Scegli un piano per {name}",
   "settings.hostedServers.openingCheckout": "Apertura…",
   "settings.hostedServers.checkoutFailed": "Impossibile aprire la pagina di pagamento.",
   "settings.hostedServers.wake": "Avvia",

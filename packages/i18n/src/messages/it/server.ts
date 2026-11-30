@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Il piano di {name} è terminato",
+  "server.connection.trialEnded": "La prova gratuita di {name} è terminata",
   "server.connection.wakeFailed": "Impossibile avviare {name}",
   "server.connection.startTimeout": "{name} non si è avviato in tempo",
   "server.connection.sleeping": "{name} è in pausa",
@@ -17,6 +18,7 @@ export const messages = {
   "server.connection.nextRetry": "Prossimo tentativo tra {seconds} secondi.",
   "server.connection.wakeHint": "Usa questo workspace o seleziona «Riprova» per avviare il server.",
   "server.connection.planHint": "Apri le impostazioni dell'account per controllare il piano del server.",
+  "server.connection.trialHint": "Apri le impostazioni dell'account per scegliere un piano.",
   "server.connection.loadingHint": "Puoi selezionare un altro server mentre questo si carica.",
   "server.connection.cachedHint":
     "I contenuti caricati e le bozze vengono conservati. Le azioni sul server riprenderanno dopo la riconnessione.",
@@ -193,6 +195,7 @@ export const messages = {
   "server.rail.add": "Aggiungi un server",
   "server.rail.buttonLabel": "Server {name}",
   "server.rail.thisComputer": "su questo computer",
+  "server.rail.trialEndsIn": "La prova termina tra {minutes} min",
   "server.rail.notificationsMuted": "notifiche silenziate",
   "server.rail.actions": "Azioni del server",
   "server.rail.unmute": "Riattiva le notifiche",
@@ -363,8 +366,7 @@ export const messages = {
   "server.settings.restartTitle": "Riavvia",
   "server.settings.restarting": "Riavvio…",
   "server.settings.restartedTitle": "{name} si sta riavviando",
-  "server.settings.restartHiddenDescription":
-    "Whilo si riconnette automaticamente quando il server torna disponibile.",
+  "server.settings.restartHiddenDescription": "Whilo si riconnette automaticamente quando il server torna disponibile.",
   "server.settings.restartHide": "Nascondi",
   "server.settings.restartProgressTitle": "Riavvio di {name}",
   "server.settings.restartProgressDescription": "{time} · di solito circa un minuto. Puoi nascondere questa finestra.",
@@ -540,8 +542,7 @@ export const messages = {
   "server.update.loadFailed": "Lo stato dell'aggiornamento di {name} non è stato caricato.",
   "server.update.hostAction": "Aggiorna l'host",
   "server.update.dialog.offerTitle": "Aggiorna {name} a Whilo {version}",
-  "server.update.dialog.offerDescription":
-    "{name} usa Whilo {current}. Prima scarica l'aggiornamento, poi si riavvia.",
+  "server.update.dialog.offerDescription": "{name} usa Whilo {current}. Prima scarica l'aggiornamento, poi si riavvia.",
   "server.update.dialog.offerReadyDescription":
     "{name} usa Whilo {current}. L'aggiornamento è scaricato. {name} si riavvia per installarlo.",
   "server.update.dialog.progressTitle": "Aggiornamento di {name}",
@@ -597,8 +598,7 @@ export const messages = {
   "server.restartNotice.waitingDescription":
     "Il riavvio attende che i suoi agenti siano inattivi. Vieni disconnesso per poco tempo, poi Whilo si riconnette automaticamente.",
   "server.restartNotice.restartingTitle": "{name} si sta riavviando per installare un aggiornamento",
-  "server.restartNotice.restartingDescription":
-    "Whilo si riconnette automaticamente quando {name} torna disponibile.",
+  "server.restartNotice.restartingDescription": "Whilo si riconnette automaticamente quando {name} torna disponibile.",
   "server.restartNotice.backTitle": "{name} è di nuovo online",
   "server.settings.personalityTitle": "Personalità",
   "server.settings.personalityDescription": "Scegli come ti parlano gli agenti di questo server.",

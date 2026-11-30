@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Le forfait de {name} a pris fin",
+  "server.connection.trialEnded": "L'essai gratuit de {name} est terminé",
   "server.connection.wakeFailed": "Impossible de démarrer {name}",
   "server.connection.startTimeout": "{name} n’a pas démarré à temps",
   "server.connection.sleeping": "{name} est en veille",
@@ -19,6 +20,7 @@ export const messages = {
   "server.connection.wakeHint":
     "Utilisez cet espace de travail ou sélectionnez « Réessayer » pour démarrer le serveur.",
   "server.connection.planHint": "Ouvrez les réglages du compte pour vérifier le forfait du serveur.",
+  "server.connection.trialHint": "Ouvrez les réglages du compte pour choisir un forfait.",
   "server.connection.loadingHint": "Vous pouvez sélectionner un autre serveur pendant le chargement de celui-ci.",
   "server.connection.cachedHint":
     "Le contenu chargé et les brouillons sont conservés. Les actions du serveur reprendront après la reconnexion.",
@@ -198,6 +200,7 @@ export const messages = {
   "server.rail.add": "Ajouter un serveur",
   "server.rail.buttonLabel": "Serveur {name}",
   "server.rail.thisComputer": "sur cet ordinateur",
+  "server.rail.trialEndsIn": "L'essai se termine dans {minutes} min",
   "server.rail.notificationsMuted": "notifications en sourdine",
   "server.rail.actions": "Actions du serveur",
   "server.rail.unmute": "Réactiver le son",

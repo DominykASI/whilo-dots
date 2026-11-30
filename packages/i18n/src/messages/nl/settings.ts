@@ -537,6 +537,7 @@ export const messages = {
   "settings.hostedServers.loading": "Gehoste servers laden…",
   "settings.hostedServers.state.awaitingPayment": "Wacht op betaling",
   "settings.hostedServers.state.planEnded": "Abonnement beëindigd",
+  "settings.hostedServers.state.trialEnded": "Proefperiode afgelopen",
   "settings.hostedServers.state.creating": "Wordt gemaakt",
   "settings.hostedServers.state.starting": "Wordt gestart",
   "settings.hostedServers.state.running": "Actief",
@@ -549,10 +550,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "De installatie begint wanneer Stripe de betaling bevestigt.",
   "settings.hostedServers.planEndedDescription":
     "Het abonnement is beëindigd, dus de server is gestopt. De gegevens blijven bewaard. Verleng het abonnement om hem te starten.",
+  "settings.hostedServers.trialDescription":
+    "Gratis proefperiode — nog geen abonnement nodig. Die eindigt vanzelf; kies een abonnement om deze server te behouden.",
+  "settings.hostedServers.trialEndedDescription":
+    "De gratis proefperiode is afgelopen, dus de server is gestopt. De gegevens blijven bewaard. Kies een abonnement om hem te starten.",
   "settings.hostedServers.pay": "Open betaalpagina",
   "settings.hostedServers.payLabel": "Open betaalpagina voor {name}",
   "settings.hostedServers.renew": "Verleng abonnement",
   "settings.hostedServers.renewLabel": "Verleng abonnement voor {name}",
+  "settings.hostedServers.choosePlan": "Kies een abonnement",
+  "settings.hostedServers.choosePlanLabel": "Kies een abonnement voor {name}",
   "settings.hostedServers.openingCheckout": "Openen…",
   "settings.hostedServers.checkoutFailed": "Kan de betaalpagina niet openen.",
   "settings.hostedServers.wake": "Starten",

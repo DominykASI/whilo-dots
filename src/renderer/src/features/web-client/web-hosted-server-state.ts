@@ -29,6 +29,8 @@ export function createWebHostedServers(options: WebHostedServersOptions) {
   /** The hosted servers of this account. The server menu can delete these. */
   const [loaded, setLoaded] = createSignal(false);
   const [hostedIds, setHostedIds] = createSignal<ReadonlySet<string>>(new Set());
+  /** The end of each hosted trial server, from the last list read. */
+  const [trialEnds, setTrialEnds] = createSignal<ReadonlyMap<string, number>>(new Map());
   async function refresh(): Promise<boolean> {
     // A failed read keeps the last answer: a network error does not turn the plans off.
     const list = await calls.list().catch(() => null);
@@ -36,6 +38,13 @@ export function createWebHostedServers(options: WebHostedServersOptions) {
     setAvailable(list.available);
     setLoaded(true);
     setHostedIds(new Set(list.servers.map((server) => server.serverId)));
+    setTrialEnds(
+      new Map(
+        list.servers.flatMap((server) =>
+          server.isTrial && typeof server.trialEndsAt === "number" ? [[server.serverId, server.trialEndsAt]] : [],
+        ),
+      ),
+    );
     return list.available;
   }
   void refresh();
@@ -65,6 +74,8 @@ export function createWebHostedServers(options: WebHostedServersOptions) {
     available,
     loaded,
     isHosted: (serverId: string) => hostedIds().has(serverId),
+    /** The end of a hosted trial server, in milliseconds since the epoch, while its trial runs. */
+    trialEndsAt: (serverId: string) => trialEnds().get(serverId) ?? null,
     /** True when the account has a hosted server in any state, also one that waits for payment. */
     ownsHostedServer: () => hostedIds().size > 0,
     /** The add server dialog when it is open, with the checkout that it continues. */

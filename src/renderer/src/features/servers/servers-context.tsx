@@ -64,7 +64,17 @@ const Servers = createSimpleContext({
   init: () => {
     const [serversLoaded, setServersLoaded] = createSignal(false);
     const [serversLoadFailed, setServersLoadFailed] = createSignal(false);
-    const [servers, setServers] = createSignal<ServerSummary[]>([]);
+    const [serverList, setServerList] = createSignal<ServerSummary[]>([]);
+    /** The end of each hosted trial server, from the last hosted server list read. */
+    const [hostedTrialEnds, setHostedTrialEnds] = createSignal<ReadonlyMap<string, number>>(new Map());
+    const servers = createMemo(() => {
+      const ends = hostedTrialEnds();
+      if (ends.size === 0) return serverList();
+      return serverList().map((server) =>
+        ends.has(server.id) ? { ...server, hostedTrialEndsAt: ends.get(server.id) } : server,
+      );
+    });
+    const setServers = setServerList;
     const [hostStatus, setHostStatus] = createSignal<HostStatus>(FALLBACK_HOST_STATUS);
     const [joinServerOpen, setJoinServerOpen] = createSignal(false);
     /** The dialog that creates a server on this computer. */
@@ -338,6 +348,13 @@ const Servers = createSimpleContext({
       if (!list) return hostedServersAvailable();
       setHostedServersAvailable(list.available);
       setHostedServerIds(new Set(list.servers.map((server) => server.serverId)));
+      setHostedTrialEnds(
+        new Map(
+          list.servers.flatMap((server) =>
+            server.isTrial && typeof server.trialEndsAt === "number" ? [[server.serverId, server.trialEndsAt]] : [],
+          ),
+        ),
+      );
       setHostedServersLoaded(true);
       return list.available;
     }

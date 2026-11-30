@@ -549,6 +549,7 @@ export const messages = {
   "settings.hostedServers.loading": "Gehostete Server werden geladen…",
   "settings.hostedServers.state.awaitingPayment": "Warten auf Zahlung",
   "settings.hostedServers.state.planEnded": "Tarif abgelaufen",
+  "settings.hostedServers.state.trialEnded": "Testphase beendet",
   "settings.hostedServers.state.creating": "Wird erstellt",
   "settings.hostedServers.state.starting": "Wird gestartet",
   "settings.hostedServers.state.running": "Läuft",
@@ -561,10 +562,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "Die Einrichtung beginnt, sobald Stripe die Zahlung bestätigt.",
   "settings.hostedServers.planEndedDescription":
     "Der Tarif ist abgelaufen, daher wurde der Server gestoppt. Seine Daten bleiben erhalten. Verlängere den Tarif, um ihn zu starten.",
+  "settings.hostedServers.trialDescription":
+    "Kostenlose Testphase — vorerst ist kein Tarif nötig. Sie endet von selbst; wähle einen Tarif, um diesen Server zu behalten.",
+  "settings.hostedServers.trialEndedDescription":
+    "Die kostenlose Testphase ist beendet, daher wurde der Server gestoppt. Die Daten bleiben erhalten. Wähle einen Tarif, um ihn zu starten.",
   "settings.hostedServers.pay": "Zahlungsseite öffnen",
   "settings.hostedServers.payLabel": "Zahlungsseite für {name} öffnen",
   "settings.hostedServers.renew": "Tarif verlängern",
   "settings.hostedServers.renewLabel": "Tarif für {name} verlängern",
+  "settings.hostedServers.choosePlan": "Tarif wählen",
+  "settings.hostedServers.choosePlanLabel": "Tarif für {name} wählen",
   "settings.hostedServers.openingCheckout": "Wird geöffnet…",
   "settings.hostedServers.checkoutFailed": "Die Zahlungsseite konnte nicht geöffnet werden.",
   "settings.hostedServers.wake": "Starten",

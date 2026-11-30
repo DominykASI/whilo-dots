@@ -116,9 +116,14 @@ export interface ServerSummary {
   hostedIssue?: HostedServerIssue | null;
   /** The step of a hosted start in progress, while `hostedSleep` is `waking`. Local IPC metadata. */
   hostedStart?: HostedServerStart | null;
+  /**
+   * A hosted trial server's end, in milliseconds since the epoch, while the trial runs. Local IPC
+   * metadata, from the account server's hosted server list. Absent or past: no countdown shows.
+   */
+  hostedTrialEndsAt?: number | null;
 }
 
-export type HostedServerIssue = "plan_ended" | "wake_failed" | "start_timeout";
+export type HostedServerIssue = "plan_ended" | "trial_ended" | "wake_failed" | "start_timeout";
 
 /**
  * `machine`: the provider starts the machine. `whilo`: the machine runs and Whilo on it starts.

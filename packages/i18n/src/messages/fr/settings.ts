@@ -556,6 +556,7 @@ export const messages = {
   "settings.hostedServers.loading": "Chargement des serveurs hébergés…",
   "settings.hostedServers.state.awaitingPayment": "En attente de paiement",
   "settings.hostedServers.state.planEnded": "Forfait terminé",
+  "settings.hostedServers.state.trialEnded": "Essai terminé",
   "settings.hostedServers.state.creating": "Création",
   "settings.hostedServers.state.starting": "Démarrage",
   "settings.hostedServers.state.running": "En marche",
@@ -568,10 +569,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "La configuration commence quand Stripe confirme le paiement.",
   "settings.hostedServers.planEndedDescription":
     "Le forfait a pris fin, donc le serveur s’est arrêté. Ses données sont conservées. Renouvelez le forfait pour le démarrer.",
+  "settings.hostedServers.trialDescription":
+    "Essai gratuit — aucun forfait requis pour l'instant. Il se termine tout seul ; choisissez un forfait pour garder ce serveur.",
+  "settings.hostedServers.trialEndedDescription":
+    "L'essai gratuit est terminé, le serveur s'est donc arrêté. Ses données sont conservées. Choisissez un forfait pour le démarrer.",
   "settings.hostedServers.pay": "Ouvrir la page de paiement",
   "settings.hostedServers.payLabel": "Ouvrir la page de paiement de {name}",
   "settings.hostedServers.renew": "Renouveler le forfait",
   "settings.hostedServers.renewLabel": "Renouveler le forfait de {name}",
+  "settings.hostedServers.choosePlan": "Choisir un forfait",
+  "settings.hostedServers.choosePlanLabel": "Choisir un forfait pour {name}",
   "settings.hostedServers.openingCheckout": "Ouverture…",
   "settings.hostedServers.checkoutFailed": "Impossible d’ouvrir la page de paiement.",
   "settings.hostedServers.wake": "Démarrer",

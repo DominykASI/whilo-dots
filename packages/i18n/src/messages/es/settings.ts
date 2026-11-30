@@ -304,8 +304,7 @@ export const messages = {
   "settings.mobileConnect.add.install.title": "No, obtener la app",
   "settings.mobileConnect.add.install.hint": "iPhone o Android",
   "settings.mobileConnect.add.install.heading": "Obtén la app",
-  "settings.mobileConnect.add.install.note":
-    "Apunta la cámara del teléfono al código, instala Whilo y luego continúa.",
+  "settings.mobileConnect.add.install.note": "Apunta la cámara del teléfono al código, instala Whilo y luego continúa.",
   "settings.mobileConnect.add.continue": "Ir a iniciar sesión",
   "settings.mobileConnect.qr.appStore": "Abre la App Store",
   "settings.mobileConnect.qr.playStore": "Abre Google Play",
@@ -545,6 +544,7 @@ export const messages = {
   "settings.hostedServers.loading": "Cargando servidores alojados…",
   "settings.hostedServers.state.awaitingPayment": "Esperando el pago",
   "settings.hostedServers.state.planEnded": "Plan finalizado",
+  "settings.hostedServers.state.trialEnded": "Prueba finalizada",
   "settings.hostedServers.state.creating": "Creando",
   "settings.hostedServers.state.starting": "Iniciando",
   "settings.hostedServers.state.running": "En ejecución",
@@ -557,10 +557,16 @@ export const messages = {
   "settings.hostedServers.paymentDescription": "La configuración comienza cuando Stripe confirma el pago.",
   "settings.hostedServers.planEndedDescription":
     "El plan finalizó y el servidor se detuvo. Sus datos se conservan. Renueva el plan para iniciarlo.",
+  "settings.hostedServers.trialDescription":
+    "Prueba gratuita — por ahora no hace falta un plan. Termina sola; elige un plan para conservar este servidor.",
+  "settings.hostedServers.trialEndedDescription":
+    "La prueba gratuita terminó, así que el servidor se detuvo. Sus datos se conservan. Elige un plan para iniciarlo.",
   "settings.hostedServers.pay": "Abrir página de pago",
   "settings.hostedServers.payLabel": "Abrir página de pago de {name}",
   "settings.hostedServers.renew": "Renovar plan",
   "settings.hostedServers.renewLabel": "Renovar plan de {name}",
+  "settings.hostedServers.choosePlan": "Elegir plan",
+  "settings.hostedServers.choosePlanLabel": "Elegir plan para {name}",
   "settings.hostedServers.openingCheckout": "Abriendo…",
   "settings.hostedServers.checkoutFailed": "No se pudo abrir la página de pago.",
   "settings.hostedServers.wake": "Iniciar",

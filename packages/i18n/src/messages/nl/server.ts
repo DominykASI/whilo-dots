@@ -3,6 +3,7 @@ import type { messages as source } from "../en/server";
 
 export const messages = {
   "server.connection.planEnded": "Het abonnement voor {name} is beëindigd",
+  "server.connection.trialEnded": "De gratis proefperiode voor {name} is afgelopen",
   "server.connection.wakeFailed": "Kan {name} niet starten",
   "server.connection.startTimeout": "{name} is niet op tijd gestart",
   "server.connection.sleeping": "{name} slaapt",
@@ -18,6 +19,7 @@ export const messages = {
   "server.connection.nextRetry": "Volgende poging over {seconds} seconden.",
   "server.connection.wakeHint": "Gebruik deze werkruimte of kies Opnieuw om de server te starten.",
   "server.connection.planHint": "Open de accountinstellingen om het serverabonnement te controleren.",
+  "server.connection.trialHint": "Open de accountinstellingen om een abonnement te kiezen.",
   "server.connection.loadingHint": "Je kunt een andere server kiezen terwijl deze laadt.",
   "server.connection.cachedHint":
     "Geladen inhoud en concepten blijven bewaard. Serveracties gaan verder zodra de verbinding terug is.",
@@ -205,6 +207,7 @@ export const messages = {
   "server.rail.add": "Server toevoegen",
   "server.rail.buttonLabel": "Server {name}",
   "server.rail.thisComputer": "op deze computer",
+  "server.rail.trialEndsIn": "Proefperiode eindigt over {minutes} min",
   "server.rail.notificationsMuted": "meldingen gedempt",
   "server.rail.actions": "Serveracties",
   "server.rail.unmute": "Server niet meer dempen",

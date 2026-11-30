@@ -578,6 +578,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
         hostedSleep: active ? workspace.state.hostedSleep : null,
         hostedIssue: active ? workspace.state.hostedIssue : null,
         hostedStart: active ? workspace.state.hostedStart : null,
+        hostedTrialEndsAt: hostedServers.trialEndsAt(host.hostId),
         notificationsMuted: notice.muted,
         notificationsMutedUntil: notice.mutedUntil,
         notificationLevel: notice.level,

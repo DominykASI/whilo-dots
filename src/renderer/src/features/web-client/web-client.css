@@ -454,3 +454,546 @@
   padding: var(--whilo-space-6) var(--whilo-space-4);
   overflow-y: auto;
 }
+
+/* The host and account pages of the web workspace share one frame: a back button, the title and
+   one centered readable column. */
+.web-host-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.web-host-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.web-host-page-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-4);
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: var(--whilo-space-6) var(--whilo-space-4);
+}
+
+.web-host-page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--whilo-space-2);
+}
+
+.web-host-page-title {
+  margin: 0;
+  font-size: var(--whilo-text-xl);
+  font-weight: var(--whilo-weight-semibold);
+  line-height: var(--whilo-leading-xl);
+}
+
+/* The Topics page: open threads of every agent, grouped by agent. */
+.web-topics-note {
+  margin: 0;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-sm);
+}
+
+.web-topics-error {
+  color: var(--whilo-danger-text);
+}
+
+.web-topics-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-1);
+  padding: var(--whilo-space-6) 0;
+  text-align: center;
+}
+
+.web-topics-empty-title {
+  margin: 0;
+  font-size: var(--whilo-text-lg);
+  font-weight: var(--whilo-weight-semibold);
+}
+
+.web-topics-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-2);
+}
+
+.web-topics-agent {
+  margin: 0;
+  color: var(--whilo-text-secondary);
+  font-size: var(--whilo-text-sm);
+  font-weight: var(--whilo-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--whilo-tracking-wide, 0.04em);
+}
+
+.web-topics-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-surface);
+  overflow: hidden;
+}
+
+.web-topics-list li + li {
+  border-top: 1px solid var(--whilo-border);
+}
+
+.web-topics-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--whilo-space-3);
+  padding: var(--whilo-space-2) var(--whilo-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--whilo-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.web-topics-row:hover {
+  background: var(--whilo-bg-control);
+}
+
+.web-topics-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.web-topics-status {
+  flex: 0 0 auto;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+}
+
+.web-topics-time {
+  flex: 0 0 auto;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+}
+
+/* The CRM page: connector channels and the contacts that can reach them. */
+.web-crm-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-2);
+}
+
+.web-crm-heading {
+  margin: 0;
+  font-size: var(--whilo-text-sm);
+  font-weight: var(--whilo-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--whilo-tracking-wide, 0.04em);
+  color: var(--whilo-text-secondary);
+}
+
+.web-crm-note {
+  margin: 0;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-sm);
+}
+
+.web-crm-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-surface);
+  overflow: hidden;
+}
+
+.web-crm-list li + li {
+  border-top: 1px solid var(--whilo-border);
+}
+
+.web-crm-row {
+  display: flex;
+  align-items: center;
+  gap: var(--whilo-space-3);
+  padding: var(--whilo-space-2) var(--whilo-space-3);
+}
+
+.web-crm-platform {
+  flex: 0 0 auto;
+  min-width: 72px;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  font-weight: var(--whilo-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--whilo-tracking-wide, 0.04em);
+}
+
+.web-crm-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.web-crm-state {
+  flex: 0 0 auto;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+}
+
+/* The Credits page: the balance, the packs and the checkout notices. */
+.web-credits-balance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--whilo-space-3);
+  padding: var(--whilo-space-3) var(--whilo-space-4);
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-surface);
+}
+
+.web-credits-balance-label {
+  color: var(--whilo-text-secondary);
+  font-size: var(--whilo-text-sm);
+  font-weight: var(--whilo-weight-semibold);
+}
+
+.web-credits-balance-value {
+  font-size: var(--whilo-text-xl);
+  font-weight: var(--whilo-weight-bold);
+}
+
+.web-credits-note {
+  margin: 0;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-sm);
+}
+
+.web-credits-error {
+  color: var(--whilo-danger-text);
+}
+
+.web-credits-notice {
+  margin: 0;
+  padding: var(--whilo-space-2) var(--whilo-space-3);
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-md);
+  background: var(--whilo-bg-control);
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-sm);
+}
+
+.web-credits-notice-muted {
+  color: var(--whilo-text-muted);
+}
+
+.web-credits-packs {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-surface);
+  overflow: hidden;
+}
+
+.web-credits-pack {
+  display: flex;
+  align-items: center;
+  gap: var(--whilo-space-3);
+  padding: var(--whilo-space-2) var(--whilo-space-3);
+}
+
+.web-credits-pack + .web-credits-pack {
+  border-top: 1px solid var(--whilo-border);
+}
+
+.web-credits-pack-credits {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--whilo-weight-semibold);
+}
+
+.web-credits-pack-price {
+  flex: 0 0 auto;
+  color: var(--whilo-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Providers page mounts the settings section inside the page column. */
+.web-providers-mount {
+  min-width: 0;
+}
+
+/* The dots first run: the welcome dialog and the post-welcome checklist. */
+.web-first-run-backdrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--whilo-space-4);
+}
+
+.web-first-run-dialog {
+  display: flex;
+  width: min(560px, 100%);
+  max-height: min(640px, calc(100dvh - 48px));
+  flex-direction: column;
+  gap: var(--whilo-space-4);
+  overflow-y: auto;
+  border: 1px solid var(--whilo-border-strong);
+  border-radius: var(--whilo-radius-xl);
+  background: var(--whilo-bg-surface);
+  padding: var(--whilo-space-6);
+  box-shadow: var(--whilo-shadow-dialog);
+}
+
+.web-first-run-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-1-5);
+}
+
+.web-first-run-header h1,
+.web-first-run-header h2 {
+  margin: 0;
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-lg);
+  font-weight: var(--whilo-weight-semibold);
+}
+
+.web-first-run-header p {
+  margin: 0;
+  color: var(--whilo-text-secondary);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-md);
+}
+
+.web-first-run-prompt {
+  margin: 0;
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-md);
+  font-weight: var(--whilo-weight-medium);
+}
+
+.web-first-run-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--whilo-space-2);
+}
+
+.web-first-run-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--whilo-space-1-5);
+  border: 1px solid var(--whilo-border);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-canvas);
+  padding: var(--whilo-space-3);
+  text-align: left;
+  transition:
+    border-color var(--whilo-duration-fast) var(--whilo-ease-out),
+    background-color var(--whilo-duration-fast) var(--whilo-ease-out);
+}
+
+.web-first-run-card:hover {
+  border-color: var(--whilo-border-strong);
+  background: var(--whilo-bg-surface-raised);
+}
+
+.web-first-run-card:focus-visible {
+  outline: 2px solid var(--whilo-border-focus);
+  outline-offset: 1px;
+}
+
+.web-first-run-card .agent-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.web-first-run-card-name {
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-sm);
+  font-weight: var(--whilo-weight-medium);
+}
+
+.web-first-run-card-description {
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-md);
+}
+
+.web-first-run-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.web-first-run-checklist {
+  position: fixed;
+  right: var(--whilo-space-4);
+  bottom: var(--whilo-space-4);
+  z-index: 40;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--whilo-border-strong);
+  border-radius: var(--whilo-radius-lg);
+  background: var(--whilo-bg-surface);
+  padding: var(--whilo-space-4);
+  box-shadow: var(--whilo-shadow-overlay);
+}
+
+.web-first-run-checklist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--whilo-space-2);
+}
+
+.web-first-run-checklist-head h2 {
+  margin: 0;
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-md);
+  font-weight: var(--whilo-weight-semibold);
+}
+
+.web-first-run-checklist-close {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--whilo-radius-sm);
+  color: var(--whilo-text-muted);
+}
+
+.web-first-run-checklist-close:hover {
+  background: var(--whilo-bg-surface-raised);
+  color: var(--whilo-text-primary);
+}
+
+.web-first-run-checklist-progress {
+  height: 6px;
+  margin-top: var(--whilo-space-3);
+  overflow: hidden;
+  border-radius: var(--whilo-radius-pill);
+  background: var(--whilo-bg-canvas);
+}
+
+.web-first-run-checklist-progress-fill {
+  height: 100%;
+  border-radius: var(--whilo-radius-pill);
+  background: var(--whilo-accent);
+  transition: width var(--whilo-duration-slow) var(--whilo-ease-out);
+}
+
+.web-first-run-checklist ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--whilo-space-1);
+  margin: var(--whilo-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.web-first-run-checklist-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: var(--whilo-space-2);
+  border-radius: var(--whilo-radius-md);
+  padding: var(--whilo-space-1-5) var(--whilo-space-2);
+  text-align: left;
+}
+
+button.web-first-run-checklist-row:hover {
+  background: var(--whilo-bg-surface-raised);
+}
+
+.web-first-run-checklist-row:focus-visible {
+  outline: 2px solid var(--whilo-border-focus);
+  outline-offset: 1px;
+}
+
+.web-first-run-checklist-mark {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--whilo-border-strong);
+  border-radius: var(--whilo-radius-pill);
+  color: transparent;
+}
+
+.web-first-run-checklist-mark[data-done] {
+  border-color: var(--whilo-text-primary);
+  background: var(--whilo-text-primary);
+  color: var(--whilo-bg-canvas);
+}
+
+.web-first-run-checklist-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.web-first-run-checklist-title {
+  color: var(--whilo-text-primary);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-md);
+}
+
+.web-first-run-checklist-title[data-done] {
+  color: var(--whilo-text-muted);
+}
+
+.web-first-run-checklist-hint {
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-md);
+}
+
+.web-first-run-checklist-markdone {
+  flex: 0 0 auto;
+  color: var(--whilo-text-muted);
+  font-size: var(--whilo-text-sm);
+  opacity: 0;
+  transition: opacity var(--whilo-duration-fast) var(--whilo-ease-out);
+}
+
+.web-first-run-checklist-row:hover .web-first-run-checklist-markdone,
+.web-first-run-checklist-row:focus-visible .web-first-run-checklist-markdone {
+  opacity: 1;
+}
+
+.web-first-run-checklist-done {
+  margin: var(--whilo-space-2) 0 0;
+  color: var(--whilo-text-secondary);
+  font-size: var(--whilo-text-sm);
+  line-height: var(--whilo-leading-md);
+}

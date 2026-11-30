@@ -1,6 +1,7 @@
-import { For, Show, createMemo, createSignal, type Accessor } from "solid-js";
 import type { AgentReasoningEffort } from "@whilo/contracts/ipc";
 import type { AppTranslate } from "@whilo/i18n";
+import { Button } from "@whilo/ui";
+import { type Accessor, createMemo, createSignal, For, Show } from "solid-js";
 import { reasoningLabel } from "./model-effort";
 
 /**
@@ -39,9 +40,12 @@ const STOP_GLOW: Record<AgentReasoningEffort, number> = {
 const stopOf = (level: AgentReasoningEffort): number => STOP_PERCENT[level];
 
 function nearest(levels: readonly AgentReasoningEffort[], percent: number): AgentReasoningEffort {
-  return levels.reduce((best, level) =>
-    Math.abs(stopOf(level) - percent) < Math.abs(stopOf(best) - percent) ? level : best,
-  levels[0]!);
+  const [first] = levels;
+  if (first === undefined) return "medium";
+  return levels.reduce(
+    (best, level) => (Math.abs(stopOf(level) - percent) < Math.abs(stopOf(best) - percent) ? level : best),
+    first,
+  );
 }
 
 export function EffortTrack(props: {
@@ -62,11 +66,22 @@ export function EffortTrack(props: {
     const value = props.value();
     return value === undefined ? -1 : levels().indexOf(value);
   });
-  const resting = createMemo(() => (index() >= 0 ? stopOf(levels()[index()]!) : 0));
+  const resting = createMemo(() => {
+    if (index() < 0) return 0;
+    const level = levels()[index()];
+    return level === undefined ? 0 : stopOf(level);
+  });
   const percent = () => draft() ?? resting();
   const preview = createMemo(() => nearest(levels(), percent()));
   const shown = () => (draft() === null ? props.value() : preview());
-  const glow = () => (shown() ? STOP_GLOW[shown()!] : 0);
+  const glow = () => {
+    const level = shown();
+    return level === undefined ? 0 : STOP_GLOW[level];
+  };
+  const valueText = () => {
+    const level = shown();
+    return level === undefined ? props.resetLabel : reasoningLabel(level, props.t);
+  };
 
   function percentAt(clientX: number): number {
     const rect = track?.getBoundingClientRect();
@@ -85,8 +100,10 @@ export function EffortTrack(props: {
       <div class="effort-track-head">
         <span>{props.label}</span>
         <Show when={props.onReset} fallback={<Show when={props.value() === undefined}>{props.resetLabel}</Show>}>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
             class="effort-track-reset"
             data-effort-track-reset
             title={props.resetLabel}
@@ -94,9 +111,10 @@ export function EffortTrack(props: {
             onClick={() => props.onReset?.()}
           >
             {props.resetLabel}
-          </button>
+          </Button>
         </Show>
       </div>
+      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid JSX spells the attribute tabindex. */}
       <div
         ref={(element) => {
           track = element;
@@ -109,7 +127,7 @@ export function EffortTrack(props: {
         aria-valuemin={0}
         aria-valuemax={levels().length - 1}
         aria-valuenow={Math.max(0, index())}
-        aria-valuetext={shown() ? reasoningLabel(shown()!, props.t) : props.resetLabel}
+        aria-valuetext={valueText()}
         aria-disabled={props.disabled ? "true" : undefined}
         style={{ "--effort-percent": `${percent()}%`, "--effort-glow": String(glow()) }}
         onPointerDown={(event) => {
@@ -132,9 +150,12 @@ export function EffortTrack(props: {
         onPointerCancel={() => setDraft(null)}
         onKeyDown={(event) => {
           if (props.disabled) return;
-          const step = event.key === "ArrowRight" || event.key === "ArrowUp" ? 1
-            : event.key === "ArrowLeft" || event.key === "ArrowDown" ? -1
-            : 0;
+          const step =
+            event.key === "ArrowRight" || event.key === "ArrowUp"
+              ? 1
+              : event.key === "ArrowLeft" || event.key === "ArrowDown"
+                ? -1
+                : 0;
           if (step === 0) return;
           event.preventDefault();
           const from = index() >= 0 ? index() : 0;
@@ -163,7 +184,9 @@ export function EffortTrack(props: {
               <Show when={position() > 0}>
                 <span class="effort-track-dot">·</span>
               </Show>
-              <span class={["effort-track-label", { "effort-track-current": shown() === level }]}>{reasoningLabel(level, props.t)}</span>
+              <span class={["effort-track-label", { "effort-track-current": shown() === level }]}>
+                {reasoningLabel(level, props.t)}
+              </span>
             </>
           )}
         </For>

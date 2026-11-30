@@ -15,6 +15,7 @@ import { mobileUserName } from "@/features/auth/api/mobile-user-name";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { RowIcon } from "@/features/settings/components/settings-row-icon";
+import { InstallPromptBanner } from "@/shared/components/install-prompt-banner";
 import { ProfileAvatar } from "@/shared/components/profile-avatar";
 import { useText } from "@/shared/lib/text";
 

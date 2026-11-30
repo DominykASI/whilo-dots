@@ -3,12 +3,14 @@ import { AGENT_TASKS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-tas
 import type { SidebarView } from "@whilo/ui/features/sidebar/sidebar-types";
 import { PageRail, type PageRailPage } from "@whilo/ui/features/window/PageRail";
 import { useText } from "@whilo/ui/text";
-import { whiloMode } from "../../whilo-mode";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
+import { ModeToggle } from "../../ModeToggle";
 import { usePlatform } from "../../platform";
+import { whiloMode } from "../../whilo-mode";
 import { useChannels } from "../channels/channels-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
+import { useServerActions } from "../servers/server-actions";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
@@ -31,6 +33,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const channels = useChannels();
   const whatsNew = useWhatsNew();
   const { activeServer } = useServers();
+  const serverActions = useServerActions();
   const platform = usePlatform();
   /** macOS draws the window buttons in the top row of the rail. Windows and Linux show the logo there. */
   const logo = () => {
@@ -79,9 +82,13 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onSchedule={whiloMode() === "dots" ? windowPage.openSchedule : undefined}
       onTasks={whiloMode() === "dots" && tasksAvailable() ? windowPage.openTasks : undefined}
       onUsage={whiloMode() === "dots" ? windowPage.openUsage : undefined}
+      // As on the web rail: Dots alone offers the cloud computer plans. `add` opens them when the
+      // account can create a hosted server and the invite dialog otherwise.
+      onCloud={whiloMode() === "dots" ? serverActions.add : undefined}
       onMarketplace={() => setSkillsMarketplaceOpen(true)}
       onSettings={(button) => (updateNotice() ? openAppSettings(button, "updates") : windowPage.openSettings(button))}
       settingsNotice={updateNotice()}
+      modeToggle={<ModeToggle />}
       logo={logo()}
       help={
         <RailHelpMenu

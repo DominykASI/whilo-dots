@@ -1,15 +1,15 @@
-import { type WhiloExperienceMode, WHILO_MODES } from "@whilo/contracts/whilo-mode";
+import { WHILO_MODES, type WhiloExperienceMode } from "@whilo/contracts/whilo-mode";
 import { Check, DropdownMenu, LayoutGrid, MotionTooltip, PawPrint } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
-import { For, Show, createMemo, createSignal } from "solid-js";
-import { setWhiloMode, whiloMode } from "../../whilo-mode";
+import { createMemo, createSignal, For, Show } from "solid-js";
+import { setWhiloMode, whiloMode } from "./whilo-mode";
 
 /**
- * The Pets/Dots switch of the web rail. Pets is the focused companion surface, Dots the full
- * workspace. The choice persists in `localStorage`, stays in `?mode`, and notifies the rail so the
- * gated pages appear or hide at once.
+ * The Pets/Dots switch of the page rail, on the web client and on the desktop window. Pets is the
+ * focused companion surface, Dots the full workspace. The choice persists in `localStorage`, stays
+ * in `?mode`, and notifies the rail so the gated pages appear or hide at once.
  */
-export function WebModeToggle() {
+export function ModeToggle() {
   const { t } = useText();
   const [open, setOpen] = createSignal(false);
   const inDots = createMemo(() => whiloMode() === "dots");

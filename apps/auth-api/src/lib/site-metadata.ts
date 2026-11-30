@@ -6,7 +6,7 @@
 import { faqStructuredData, type LandingQuestion } from "./landing-faq";
 import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS, OPENBOT_LINKS } from "./landing-links";
 
-export const OPENBOT_SITE_URL = "https://openbot.run/";
+export const OPENBOT_SITE_URL = "https://whilo.onerall.com/";
 export const OPENBOT_SITE_TITLE = "Whilo: Run a team of AI agents on your computer";
 export const OPENBOT_SITE_DESCRIPTION =
   "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
@@ -78,9 +78,14 @@ export function pageSocialImageMeta(image: PageSocialImage, siteUrl: string) {
   } as const;
 }
 
-// The hosts production answers on. Both serve the same pages, and those pages go by
-// openbot.run.
-const OPENBOT_PRODUCTION_HOSTS = new Set(["openbot.run", "api.openbot.run"]);
+// The hosts production answers on. The pages go by whilo.onerall.com; the pre-rename
+// openbot.run hosts stay so their pages still name the canonical site.
+const OPENBOT_PRODUCTION_HOSTS = new Set([
+  "whilo.onerall.com",
+  "api.whilo.onerall.com",
+  "openbot.run",
+  "api.openbot.run",
+]);
 
 /**
  * The site that the head tags of a page served at `pageUrl` name. Social sites fetch

@@ -1321,12 +1321,7 @@ textarea:not(.ui-textarea):focus-visible {
     var(--whilo-text-primary) 18px,
     var(--whilo-text-primary) 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--whilo-text-primary) 18px,
-    var(--whilo-text-primary) 100%
-  );
+  mask-image: linear-gradient(to bottom, transparent 0, var(--whilo-text-primary) 18px, var(--whilo-text-primary) 100%);
 }
 
 .scroll-fade-bottom:not(.scroll-fade-top) {
@@ -1510,7 +1505,7 @@ body,
   gap: 0.5rem;
   margin-top: 0.25rem;
   color: var(--whilo-text-secondary);
-  font-size: 13px;
+  font-size: var(--whilo-text-md);
   line-height: 1.4;
   cursor: pointer;
   user-select: none;

@@ -11,7 +11,6 @@ import type {
   HostStatus,
   InviteSummary,
   JoinServerInput,
-  WhiloDesktopApi,
   RemoteControlPolicy,
   RemoteDesktopSession,
   SendDirectMessageInput,
@@ -22,6 +21,7 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateTeamMemberInput,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { DEFAULT_REMOTE_CONTROL_POLICY } from "@whilo/contracts/ipc";
 import { sourceText } from "@whilo/i18n/source";
@@ -184,7 +184,7 @@ export function createMockTeam(
     previewInvite: async () => ({
       serverId: "00000000-0000-4000-8000-000000000000",
       serverName: "Joined workspace",
-      apiHostname: "story-host.openbot.run",
+      apiHostname: "story-host.whilo.onerall.com",
       role: "member",
       expiresAt: "2026-09-19T10:00:00.000Z",
       emailBound: false,
@@ -422,7 +422,7 @@ export function createMockTeam(
       role: input.role,
       expiresAt: "2026-09-19T10:00:00.000Z",
       usedAt: null,
-      inviteUrl: "https://openbot.run/join?invite=mock-invite",
+      inviteUrl: "https://whilo.onerall.com/join?invite=mock-invite",
       email: input.email ?? null,
       permanent: input.permanent ?? false,
       useCount: 0,

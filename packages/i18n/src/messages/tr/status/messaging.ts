@@ -56,7 +56,7 @@ export const messages = {
   "status.messaging.whatsappWelcomeOwn":
     "👋 *Whilo bağlandı*\n\nAjanlarına sormak için buraya yaz. WhatsApp Orchestrator yanıtlar ya da işi doğru ajana verir.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Whilo bağlandı*\n\nOpenBot'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Whilo'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
+    "👋 *Whilo bağlandı*\n\nWhilo'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: Whilo'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Düzenleyicisi",
   "status.messaging.whatsappOrchestratorTitle": "WhatsApp'ta yanıt verir ve ekibe sorar",
 } as const satisfies PartialTranslation<typeof source>;

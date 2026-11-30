@@ -76,7 +76,7 @@ type HostedServerAction = (typeof HOSTED_SERVER_ACTIONS)[number];
 
 const PORTAL_FLOWS = ["manage", "update", "cancel"] as const;
 /** What a billing event is for: a hosted server plan or the commercial license. */
-export const BILLING_PRODUCTS = ["server", "license"] as const;
+export const BILLING_PRODUCTS = ["server", "license", "credits"] as const;
 export type BillingProduct = (typeof BILLING_PRODUCTS)[number];
 /** On `plan_changed`: the new plan or user count costs more (`up`) or less (`down`). */
 export const PLAN_CHANGE_DIRECTIONS = ["up", "down"] as const;

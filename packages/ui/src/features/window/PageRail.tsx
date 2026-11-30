@@ -1,15 +1,20 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { AppLogo, type AppLogoVariant, ProviderLogo } from "@whilo/brand";
 import {
+  BookOpen,
   Bot,
   Button,
   CalendarClock,
   ChartArea,
+  Coins,
+  Contact,
   DropdownMenu,
   Ellipsis,
+  KeyRound,
   ListChecks,
+  MessagesSquare,
   MotionTooltip,
   Pin,
-  BookOpen,
   Server,
   Settings,
   Store,
@@ -19,7 +24,6 @@ import {
 import { AccountUsageDetails } from "@whilo/ui/features/account/AccountUsageDetails";
 import { type AccountUsageProviderRow, accountUsageRowKey } from "@whilo/ui/features/account/account-usage-view";
 import { useText } from "@whilo/ui/text";
-import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
 /** One rail button. Its name shows as a tooltip, unless it has a `card`: the card shows instead. */
@@ -184,6 +188,10 @@ export type PageRailPage =
   | "cloud"
   | "usage"
   | "marketplace"
+  | "providers"
+  | "topics"
+  | "crm"
+  | "credits"
   | "settings";
 
 /** The pages that the user can pin to the rail, in rail order. Agents always shows. */
@@ -195,6 +203,10 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "library",
   "cloud",
   "usage",
+  "providers",
+  "topics",
+  "crm",
+  "credits",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
 
@@ -224,6 +236,14 @@ export interface PageRailProps {
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   /** Absent in the focused Pets surface, which hides the usage page. */
   onUsage?: ((button: HTMLElement) => void) | undefined;
+  /** The host's providers page: accounts, sign-ins and runtimes. Absent where there is no host page. */
+  onProviders?: ((button: HTMLElement) => void) | undefined;
+  /** The host's topics page: the threads of every agent. Absent where there is no host page. */
+  onTopics?: ((button: HTMLElement) => void) | undefined;
+  /** The host's CRM page: channels and the contacts that can reach them. Absent where there is none. */
+  onCrm?: ((button: HTMLElement) => void) | undefined;
+  /** The account's credits page. It needs no host, so it opens even without one. */
+  onCredits?: ((button: HTMLElement) => void) | undefined;
   /** Absent while Marketplace cannot open. */
   onMarketplace?: (() => void) | undefined;
   onSettings: (button: HTMLElement) => void;
@@ -399,6 +419,21 @@ export function PageRail(props: PageRailProps) {
     }
     if (onUsage) {
       list.push({ id: "usage", label: t("app.rail.usage"), icon: ChartArea, open: onUsage });
+    }
+    // Each extra page shows only where its opener exists; a surface without it skips it in the menu.
+    const extra: {
+      id: PageRailPinnablePage;
+      label: string;
+      icon: typeof Bot;
+      open: ((button: HTMLElement) => void) | undefined;
+    }[] = [
+      { id: "providers", label: t("app.rail.providers"), icon: KeyRound, open: props.onProviders },
+      { id: "topics", label: t("app.rail.topics"), icon: MessagesSquare, open: props.onTopics },
+      { id: "crm", label: t("app.rail.crm"), icon: Contact, open: props.onCrm },
+      { id: "credits", label: t("app.rail.credits"), icon: Coins, open: props.onCredits },
+    ];
+    for (const page of extra) {
+      if (page.open) list.push({ id: page.id, label: page.label, icon: page.icon, open: page.open });
     }
     return list;
   });

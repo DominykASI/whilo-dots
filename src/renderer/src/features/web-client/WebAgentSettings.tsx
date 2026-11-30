@@ -11,6 +11,7 @@ import { useText } from "@whilo/ui/text";
 import { createEffect, createStore, onSettled } from "solid-js";
 import { type CreationPreference, resolveCreationModel } from "../agents/agent-creation-model";
 import { createAgentInitialMessage } from "../agents/agent-initial-message";
+import { markWebFirstRunAgentCreated, takeWebFirstRunStart } from "./web-first-run";
 import type { WebWorkspaceRuntime } from "./web-runtime";
 
 export function WebAgentSettings(props: {
@@ -37,6 +38,26 @@ export function WebAgentSettings(props: {
   onSaved: () => Promise<void>;
 }) {
   const { t } = useText();
+  /**
+   * The first-agent form on a host with no agents opens by itself; when the welcome's quick start
+   * picked a starter, its suggestion prefills the draft exactly as tapping the card in the form
+   * would. The pick is consumed once, so a later "add agent" form starts empty.
+   */
+  function openingDraft(): FirstAgentDraft {
+    const base = props.initialDraft ?? createFirstAgentDraft();
+    if (!props.first) return base;
+    const start = takeWebFirstRunStart();
+    if (!start) return base;
+    return {
+      ...base,
+      name: t(start.nameKey),
+      purpose: t(start.purposeKey),
+      avatarSeed: start.avatarSeed,
+      avatarHue: start.avatarHue,
+      avatarColor: null,
+      suggestionId: start.id,
+    };
+  }
   const [state, setState] = createStore<{
     draft: FirstAgentDraft;
     models: ClientAgentModelOption[];
@@ -47,7 +68,7 @@ export function WebAgentSettings(props: {
     /** The user picked a model, so a new catalog no longer replaces it. */
     modelTouched: boolean;
   }>({
-    draft: props.initialDraft ?? createFirstAgentDraft(),
+    draft: openingDraft(),
     models: [],
     status: null,
     busy: false,
@@ -155,6 +176,7 @@ export function WebAgentSettings(props: {
           : {}),
       });
       created = true;
+      if (props.first) markWebFirstRunAgentCreated();
       if (!disposed) {
         await props.onSaved();
         props.onClose();

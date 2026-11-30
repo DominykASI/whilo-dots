@@ -6,8 +6,8 @@
 import {
   isWorkflowStepKind,
   nodeAgentId,
-  type WhiloDesktopApi,
   type StartWorkflowRunInput,
+  type WhiloDesktopApi,
   WORKFLOW_AUTO_VERSION_INTERVAL_MS,
   WORKFLOW_MAX_VERSIONS,
   type WorkflowDetail,
@@ -29,7 +29,7 @@ import {
 import { sourceText } from "@whilo/i18n/source";
 import { nextValidRoutineOccurrence } from "@whilo/team-client/routine-schedule";
 
-const PREVIEW_HOOKS = "https://hooks.openbot.run/wf";
+const PREVIEW_HOOKS = "https://hooks.whilo.onerall.com/wf";
 
 /** The GitHub connection of the preview: two repositories, and the bot cannot change the second one. */
 const PREVIEW_GITHUB_CATALOG: WorkflowGitHubCatalog = {

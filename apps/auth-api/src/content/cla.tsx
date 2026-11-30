@@ -4,7 +4,7 @@
 import { Link } from "@tanstack/solid-router";
 import { CLA_PDF_PATH } from "../lib/cla";
 
-const LICENSES_EMAIL = "licenses@openbot.run";
+const LICENSES_EMAIL = "licenses@whilo.onerall.com";
 
 export function Cla() {
   return (
@@ -19,12 +19,12 @@ export function Cla() {
       <h2>For Individual and Corporate Contributors</h2>
       <p>
         This Contributor License Agreement ("Agreement" or "CLA") is entered into between Synthetify Labs sp. z o.o.,
-        with its registered address at Trzebunia 513, 32-438 Trzebunia, Poland, operating the Whilo project
-        ("Whilo"), and the individual or legal entity identified below (the "Contributor").
+        with its registered address at Trzebunia 513, 32-438 Trzebunia, Poland, operating the Whilo project ("Whilo"),
+        and the individual or legal entity identified below (the "Contributor").
       </p>
       <p>
-        The purpose of this Agreement is to clarify the intellectual property rights granted to Whilo in connection
-        with Contributions made to the Whilo project.
+        The purpose of this Agreement is to clarify the intellectual property rights granted to Whilo in connection with
+        Contributions made to the Whilo project.
       </p>
       <p>
         This Agreement applies to Contributions specifically identified and voluntarily submitted by the Contributor to
@@ -133,8 +133,8 @@ export function Cla() {
       <h2>Grant of Patent License</h2>
       <p>
         Subject to the terms and conditions of this Agreement, You hereby grant to Whilo and recipients of software
-        distributed by Whilo a worldwide, non-exclusive, royalty-free patent license, effective for the duration of
-        the applicable patent rights and irrevocable (except as stated below), to make, have made, use, sell, offer for
+        distributed by Whilo a worldwide, non-exclusive, royalty-free patent license, effective for the duration of the
+        applicable patent rights and irrevocable (except as stated below), to make, have made, use, sell, offer for
         sale, import, and otherwise transfer Your Contributions, whether independently or in combination with the Work,
         including portions of such combinations.
       </p>
@@ -226,9 +226,9 @@ export function Cla() {
         those licenses, unless otherwise expressly agreed in writing.
       </p>
       <p>
-        You agree to notify Whilo of any facts or circumstances of which you become aware that would make this
-        Agreement inaccurate in any respect. If You are a Corporate Contributor, this obligation also includes changes
-        concerning the authority of individuals submitting Contributions on Your behalf.
+        You agree to notify Whilo of any facts or circumstances of which you become aware that would make this Agreement
+        inaccurate in any respect. If You are a Corporate Contributor, this obligation also includes changes concerning
+        the authority of individuals submitting Contributions on Your behalf.
       </p>
       <p>
         <strong>Please sign:</strong>
@@ -239,8 +239,8 @@ export function Cla() {
       </ul>
       <p>
         This is a legal contract containing Personally Identifiable Information. Please refer to{" "}
-        <Link to="/privacy">https://openbot.run/privacy</Link> for the policy governing how this information is used and
-        shared.
+        <Link to="/privacy">https://whilo.onerall.com/privacy</Link> for the policy governing how this information is
+        used and shared.
       </p>
     </>
   );

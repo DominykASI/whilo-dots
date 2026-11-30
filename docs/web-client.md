@@ -56,8 +56,10 @@ mock. The separate web preview implements the browser runtime with that same moc
   upload, which sends the image bytes. A site delete also needs an `Idempotency-Key`. A host logo is
   given to a member of that host, for its current `logoKey` only.
 - The page rail is the same as on desktop: Agents, the pinned pages, More, Marketplace, Settings,
-  and Help. More lists Routines and Tasks (when the host supports them), Schedule, and Usage, and
-  each row has a pin that adds the page to the rail. Usage starts pinned. This browser keeps the
+  and Help. More lists Routines and Tasks (when the host supports them), Schedule, Providers,
+  Topics, CRM, and Usage, and each row has a pin that adds the page to the rail. Usage starts
+  pinned. Credits is an account page, not a host page: it opens with no connected host and shows
+  the prepaid balance and the credit packs that Stripe sells. This browser keeps the
   pins (`whilo:rail-pins`). Settings opens a page with the desktop Profile tab
   (with Sign out), Preferences (the interface language and the completion sound), and a Billing
   button below the tabs. The server menu opens the Server settings page of the connected host.
@@ -65,6 +67,13 @@ mock. The separate web preview implements the browser runtime with that same moc
   `completion-sound.ts`). A browser session is listed as Desktop, and it can disconnect any other
   session of the account, as the desktop app can. Providers & permissions and app updates stay
   desktop only.
+- The new pages read the host's own routes: Providers shows the provider settings of the connected
+  host (`WebProvidersPage`), Topics lists the open agent threads of every agent through
+  `agent-tasks-v1` (`WebTopicsPage`), and CRM lists the messaging channels and the WhatsApp
+  contacts the host reports (`WebCrmPage`). Each rail entry shows only when the host serves what
+  the page reads. Workflows stays on the desktop adapter for now: `WorkflowsPage` reads
+  `window.whilo.workflows`, which the browser does not have, so the page cannot load workflow data
+  on web yet. A web port needs the workflow routes of `team-client` first.
 - Sign-in credentials are cookie-only. The browser receives a short connection ticket for the
   existing Signal handshake. Session creation, ticket issue and end are bound to its credential.
 - The production website accepts invitation links for `https://api.openbot.run`; the request still

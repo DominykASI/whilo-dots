@@ -17,6 +17,7 @@ import {
   isOpenBillingStatus,
   parseBillingLookupKey,
 } from "@whilo/contracts/billing";
+import { CREDIT_METADATA, CREDIT_METADATA_KIND } from "@whilo/contracts/credits";
 import type {
   HostedServerCatalog,
   HostedServerCatalogPlan,
@@ -50,6 +51,7 @@ import {
   stripeRequest,
 } from "./billing-errors";
 import { type BillingSales, type BillingSalesSynced, type PaymentReversal, paymentReversal } from "./billing-sales";
+import { CreditsService } from "./credits-service";
 import type { HostedFailure } from "./hosted-server-service";
 import {
   type FailedLicenseInvoice,
@@ -217,6 +219,8 @@ export class BillingService {
   readonly #onFirstPlanStarted: ((start: FirstPlanStart) => void) | null;
   /** The commercial license. It shares the Stripe customer and the webhook with the server plans. */
   readonly license: LicenseService;
+  /** The prepaid credits of the account. They share the Stripe customer and the webhook too. */
+  readonly credits: CreditsService;
 
   constructor(options: BillingServiceOptions) {
     const database = options.database;
@@ -246,6 +250,13 @@ export class BillingService {
       sales: this.#sales,
       ...(options.onLicenseChanged ? { onLicenseChanged: options.onLicenseChanged } : {}),
       ...(options.onLicenseEmail ? { onLicenseEmail: options.onLicenseEmail } : {}),
+    });
+    this.credits = new CreditsService({
+      database,
+      stripe,
+      secretKey: options.secretKey,
+      now,
+      ensureCustomer: (user) => this.ensureCustomer(user),
     });
   }
 
@@ -821,6 +832,8 @@ export class BillingService {
       // Stripe tries a failed renewal again by itself. The account gets one email for each unpaid invoice.
       const failedInvoice = synced?.kind === "license" ? failedRenewalInvoice(event, synced.currency) : null;
       if (synced?.kind === "license" && failedInvoice) yield* this.license.paymentFailed(synced, failedInvoice);
+      // A paid credits Checkout grants its pack here. The session id dedups the grant, so a retry is safe.
+      if (event.type.startsWith("checkout.session.")) yield* this.credits.applyCheckoutSession(event);
       // License events count as sales with `product: license`. The sync reports the license lifecycle.
       const sold: BillingSalesSynced | null =
         synced?.kind === "license"
@@ -889,7 +902,7 @@ export class BillingService {
         dependencies.analytics.track(user.id, {
           name: "billing_action",
           action: "checkout_expired",
-          product: isLicenseCheckout(event) ? "license" : "server",
+          product: isLicenseCheckout(event) ? "license" : isCreditsCheckout(event) ? "credits" : "server",
         });
       return;
     }
@@ -1298,6 +1311,13 @@ function isLicenseCheckout(event: StripeEvent): boolean {
   if (!event.type.startsWith("checkout.session.")) return false;
   const metadata = event.data.object.metadata;
   return isDynamicRecord(metadata) && metadata[LICENSE_METADATA.kind] === LICENSE_METADATA_KIND;
+}
+
+/** True for a Checkout event of a credits page. A paid page grants its pack in `CreditsService`. */
+function isCreditsCheckout(event: StripeEvent): boolean {
+  if (!event.type.startsWith("checkout.session.")) return false;
+  const metadata = event.data.object.metadata;
+  return isDynamicRecord(metadata) && metadata[CREDIT_METADATA.kind] === CREDIT_METADATA_KIND;
 }
 
 /**

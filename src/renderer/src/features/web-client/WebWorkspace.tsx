@@ -153,10 +153,19 @@ import { toAgentMessage } from "../../app-message-projection";
 import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
 import { isGlobalSearchShortcut } from "../../global-search-shortcut";
 import { LayoutProvider, useLayout } from "../../layout";
-import { AgentUsagePanel, RoutineFlowsCanvas, ScheduleView, ServerOnboarding, TasksView, WorkflowsPage } from "../../lazy-views";
+import {
+  AgentUsagePanel,
+  RoutineFlowsCanvas,
+  ScheduleView,
+  ServerOnboarding,
+  TasksView,
+  WorkflowsPage,
+} from "../../lazy-views";
+import { ModeToggle } from "../../ModeToggle";
 import { PlatformProvider } from "../../platform";
 import { deviceSendShortcut } from "../../send-shortcut-preference";
 import { WorkspaceFrame } from "../../WorkspaceFrame";
+import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import {
   ChannelCreateOverlay,
   GlobalSearchOverlay,
@@ -165,7 +174,6 @@ import {
   ServerSettingsOverlay,
   SharedAgentInstallOverlay,
 } from "../../WorkspaceOverlayViews";
-import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import { whiloMode } from "../../whilo-mode";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
 import { conversationThreads } from "../agent-threads/conversation-threads";
@@ -237,9 +245,12 @@ import type { SettingsKind, WindowPage } from "../window/window-page-context";
 import { WebAgentSettings } from "./WebAgentSettings";
 import { WebCloudUsage } from "./WebCloudUsage";
 import { WebConnectComputer } from "./WebConnectComputer";
+import { WebCreditsPage } from "./WebCreditsPage";
+import { WebCrmPage } from "./WebCrmPage";
 import { WebMobileNavigation, type WebMobilePane } from "./WebMobileNavigation";
-import { WebModeToggle } from "./WebModeToggle";
+import { WebProvidersPage } from "./WebProvidersPage";
 import { WebServerOtherTab } from "./WebServerOtherTab";
+import { WebTopicsPage } from "./WebTopicsPage";
 import { createWebAccountCalls } from "./web-account";
 import { createWebAccountUsage } from "./web-account-usage";
 import { createWebAgentImportCalls } from "./web-agent-import";
@@ -252,6 +263,7 @@ import { createWebChatHistory, type WebChatHistoryEntry } from "./web-chat-histo
 import { createWebWorkspace, type WebRuntimeFactory } from "./web-client-context";
 import { createWebConversationRuntime } from "./web-conversation-runtime";
 import { createWebConversationView } from "./web-conversation-view";
+import { createWebCreditsCalls } from "./web-credits";
 import { createWebFileSaver } from "./web-file-download";
 import { webGitHubConnectorPort } from "./web-github-connector";
 import { createWebHostedServers } from "./web-hosted-server-state";
@@ -311,7 +323,7 @@ async function reportedFailure(send: () => Promise<unknown>, options: PromptAnsw
 }
 
 /** The pages of the connected host that cover the conversation. */
-type HostPageView = "usage" | "schedule" | "tasks" | "workflows" | "library";
+type HostPageView = "usage" | "schedule" | "tasks" | "workflows" | "library" | "providers" | "topics" | "crm";
 
 type WebWorkspaceProps = {
   accountId: string;
@@ -344,6 +356,9 @@ type WebWorkspaceProps = {
   /** True on a return from the Stripe Customer Portal. The Billing dialog opens on it. */
   billingReturn?: boolean;
   onBillingReturnConsumed?: () => void;
+  /** The outcome of a return from credits Checkout. The Credits page opens on it. */
+  creditsReturn?: "completed" | "cancelled" | null;
+  onCreditsReturnConsumed?: () => void;
   /** The server of a return from Stripe Checkout. The add server dialog opens on its progress. */
   hostingReturn?: AddServerResume | null;
   onHostingReturnConsumed?: () => void;
@@ -636,8 +651,12 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const compact = () => !phone() && layout.leftPanelCompact();
   /** The Marketplace page. As on desktop, opening another page closes it. */
   const [marketplaceOpen, setMarketplaceOpen] = createSignal(false);
-  /** The Usage, Schedule or Tasks page of the connected host. As on desktop, it follows a host switch. */
+  /** The Usage, Schedule, Tasks, Providers, Topics or CRM page of the connected host. As on desktop, it follows a host switch. */
   const [hostPage, setHostPage] = createSignal<{ view: HostPageView; trigger: HTMLElement | null } | null>(null);
+  /** The account's Credits page. It needs no host, so it opens even without one. */
+  const [creditsOpen, setCreditsOpen] = createSignal(false);
+  /** The outcome of the last credits Checkout return, shown once on the page. */
+  const [creditsNotice, setCreditsNotice] = createSignal<"completed" | "cancelled" | null>(null);
   /** A server at its site limit offers the server plans, which have more sites, to its owner. */
   function canOfferServerPlans(): boolean {
     return (
@@ -662,6 +681,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     setAccountSettingsOpen(false);
     serverSettings.setOpen(false);
     setMarketplaceOpen(false);
+    setCreditsOpen(false);
     setHostPage({ view, trigger });
   }
   function closeHostPage() {
@@ -679,6 +699,16 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       return;
     }
     void openHostPage(id, view, trigger);
+  }
+  /** Opens the Credits page of the account and closes the other pages, as the other openers do. */
+  function openCreditsPage() {
+    setMobilePane("conversation");
+    setHostPage(null);
+    setMarketplaceOpen(false);
+    serverSettings.setOpen(false);
+    setAccountSettingsOpen(false);
+    setCreditsNotice(null);
+    setCreditsOpen(true);
   }
   const usageCalls = createWebUsagePort(workspace, hostRequest, servers);
   async function openNotified(hostId: string, agentId: string) {
@@ -983,6 +1013,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     if (serverSettings.state.open && server()) return "server-settings";
     if (accountSettingsOpen()) return "settings";
     if (marketplaceOpen()) return "marketplace";
+    if (creditsOpen()) return "credits";
     const host = hostPage();
     return host && server() && !blockedServer() ? host.view : "agents";
   });
@@ -1011,6 +1042,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     setAccountSettingsOpen(false);
     serverSettings.setOpen(false);
     setMarketplaceOpen(false);
+    setCreditsOpen(false);
     setHostPage(null);
   }
   /** Opens the Marketplace page. It closes the other pages, as on desktop. */
@@ -1018,6 +1050,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     setMobilePane("conversation");
     setAccountSettingsOpen(false);
     serverSettings.setOpen(false);
+    setCreditsOpen(false);
     setHostPage(null);
     setMarketplaceOpen(true);
   }
@@ -1026,6 +1059,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     setMobilePane("conversation");
     setHostPage(null);
     setMarketplaceOpen(false);
+    setCreditsOpen(false);
     serverSettings.setOpen(false);
     setAccountSettingsLoaded(true);
     setAccountSettingsOpen(true);
@@ -1051,6 +1085,9 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const marketplaceCalls = createWebMarketplaceCalls(props.accountFetch, hostRequest);
   // The host's connectors, for an owner or admin. The web client has no computer of its own.
   const connectorTarget = createMemo(() => remoteAdminServer(server(), CONNECTORS_CAPABILITY));
+  /** The CRM page reads what an owner or admin can read: the messaging connectors or WhatsApp. */
+  const crmAvailable = () =>
+    connectorTarget() !== null || remoteAdminServer(server(), WHATSAPP_CONNECTOR_CAPABILITY) !== null;
   const githubPort = webGitHubConnectorPort(() => hostRequest());
   const onePasswordPort = webOnePasswordConnectorPort(() => hostRequest());
   const bitwardenPort = webBitwardenConnectorPort(() => hostRequest());
@@ -1114,6 +1151,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const billing = createBillingStore(() => billingCalls, billingOpen);
   const licenseCalls = createWebLicenseCalls(props.accountFetch);
   const license = createLicenseStore(() => licenseCalls, billingOpen, trackLicenseEvent);
+  const creditsCalls = createWebCreditsCalls(props.accountFetch);
   // The web client has no Hosted servers settings, so a server whose plan ended is renewed or deleted in Billing.
   const billingHostedServers = createSettingsHostedServersStore(
     {
@@ -1170,6 +1208,16 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       if (!billingReturn) return;
       setBillingOpen(true);
       props.onBillingReturnConsumed?.();
+    },
+  );
+  // A return from credits Checkout opens the Credits page with the outcome, once.
+  createEffect(
+    () => props.creditsReturn,
+    (outcome) => {
+      if (!outcome) return;
+      setCreditsNotice(outcome);
+      setCreditsOpen(true);
+      props.onCreditsReturnConsumed?.();
     },
   );
   // The add server dialog waits for the first list of hosted servers: before it, the account looks
@@ -1929,6 +1977,22 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     showAgents();
     setCreating(true);
   }
+  /** The Providers page's extra sources, each gated by its capability as the settings tab does. */
+  function providersPromptCache() {
+    const current = server();
+    if (current?.state !== "online" || !serverCanAdminister(current, "prompt-cache-ttl-v1")) return undefined;
+    return { calls: hostPromptCacheTtlCalls, serverId: current.id };
+  }
+  function providersModelVisibility() {
+    const current = server();
+    if (current?.state !== "online" || !serverCanAdminister(current, "model-visibility-v1")) return undefined;
+    return { calls: hostModelVisibilityCalls, serverId: current.id };
+  }
+  function providersHostDefault() {
+    const current = server();
+    if (current?.state !== "online" || !serverCanAdminister(current, "provider-default-v1")) return undefined;
+    return { calls: providerAdmin.hostDefaultProviderCalls, serverId: current.id };
+  }
   /** The rail button of the page. The server settings open from the server menu, so no button is current. */
   const railPage = (): PageRailPage | null => {
     const current = page();
@@ -2050,9 +2114,23 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               onLibrary={() => openHostPageOrConnect("library", null)}
               onCloud={whiloMode() === "dots" ? () => hostedServers.openAddServer("server_rail") : undefined}
               onUsage={whiloMode() === "dots" ? (button) => openHostPageOrConnect("usage", button) : undefined}
+              onProviders={
+                whiloMode() === "dots" && providerSettings()
+                  ? (button) => openHostPageOrConnect("providers", button)
+                  : undefined
+              }
+              onTopics={
+                whiloMode() === "dots" && tasksSupported()
+                  ? (button) => openHostPageOrConnect("topics", button)
+                  : undefined
+              }
+              onCrm={
+                whiloMode() === "dots" && crmAvailable() ? (button) => openHostPageOrConnect("crm", button) : undefined
+              }
+              onCredits={whiloMode() === "dots" ? () => openCreditsPage() : undefined}
               onMarketplace={workspace.state.status === "online" ? openMarketplace : undefined}
               onSettings={openAccountSettings}
-              modeToggle={<WebModeToggle />}
+              modeToggle={<ModeToggle />}
               help={
                 <RailHelpMenu
                   version={null}
@@ -2103,66 +2181,86 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               sidebarHidden={tasksAgentsHidden()}
               page={
                 <Show
-                  when={page() === "usage" || page() === "schedule" || page() === "workflows" || page() === "library" ? server() : undefined}
+                  when={
+                    page() === "usage" ||
+                    page() === "schedule" ||
+                    page() === "workflows" ||
+                    page() === "library" ||
+                    page() === "providers" ||
+                    page() === "topics" ||
+                    page() === "crm"
+                      ? server()
+                      : undefined
+                  }
                   fallback={
-                    <Show
-                      when={settingsKind()}
-                      keyed
-                      fallback={
-                        <MarketplaceOverlay
-                          open={page() === "marketplace"}
-                          onOpenChange={setMarketplaceOpen}
-                          calls={marketplaceCalls}
-                          connectors={connectors}
-                          server={server()}
-                          agents={workspace.shownAgents()}
-                          activeAgentId={workspace.state.selectedId ?? ""}
-                          composerAvailable={status().phase === "ready" && !agentFormOpen()}
-                          onOpenAgent={(agentId) => {
-                            setMobilePane("conversation");
-                            if (agentId !== workspace.state.selectedId) void select(agentId);
-                            else {
-                              // The agent is already loaded; only what covers its conversation closes.
-                              userOpensChat("agent", agentId);
-                              setCreating(false);
-                              showAgents();
-                              channels.close();
+                    <>
+                      <Show when={page() === "credits"}>
+                        <WebCreditsPage
+                          calls={creditsCalls}
+                          notice={creditsNotice()}
+                          onNoticeConsumed={() => setCreditsNotice(null)}
+                          onBack={showAgents}
+                        />
+                      </Show>
+                      <Show
+                        when={settingsKind()}
+                        keyed
+                        fallback={
+                          <MarketplaceOverlay
+                            open={page() === "marketplace"}
+                            onOpenChange={setMarketplaceOpen}
+                            calls={marketplaceCalls}
+                            connectors={connectors}
+                            server={server()}
+                            agents={workspace.shownAgents()}
+                            activeAgentId={workspace.state.selectedId ?? ""}
+                            composerAvailable={status().phase === "ready" && !agentFormOpen()}
+                            onOpenAgent={(agentId) => {
+                              setMobilePane("conversation");
+                              if (agentId !== workspace.state.selectedId) void select(agentId);
+                              else {
+                                // The agent is already loaded; only what covers its conversation closes.
+                                userOpensChat("agent", agentId);
+                                setCreating(false);
+                                showAgents();
+                                channels.close();
+                              }
+                            }}
+                            onAgentInstalled={async (agent) => {
+                              setMarketplaceOpen(false);
+                              await openAddedAgent(agent);
+                            }}
+                            pluginSlug={suggestedApp()?.appId ?? props.pluginSlug}
+                            pluginConnect={suggestedApp()?.connect ?? false}
+                            onPluginSlugConsumed={() => {
+                              if (suggestedApp()) setSuggestedApp(null);
+                              else props.onPluginSlugConsumed?.();
+                            }}
+                            marketplaceListing={props.marketplaceListing}
+                            onMarketplaceListingConsumed={props.onMarketplaceListingConsumed}
+                            onAddServer={(serverId) => {
+                              void openServerSettings(serverId, null, "mcp").then(() => setMcpAddRequest(true));
+                            }}
+                          />
+                        }
+                      >
+                        {(kind) => (
+                          <SettingsPageFrame
+                            heading={
+                              kind === "personal" ? (
+                                <h1 class="settings-page-title" tabindex={-1}>
+                                  {t("app.settingsPage.title")}
+                                </h1>
+                              ) : (
+                                <Show when={server()}>{(target) => <ServerSettingsPageTitle server={target()} />}</Show>
+                              )
                             }
-                          }}
-                          onAgentInstalled={async (agent) => {
-                            setMarketplaceOpen(false);
-                            await openAddedAgent(agent);
-                          }}
-                          pluginSlug={suggestedApp()?.appId ?? props.pluginSlug}
-                          pluginConnect={suggestedApp()?.connect ?? false}
-                          onPluginSlugConsumed={() => {
-                            if (suggestedApp()) setSuggestedApp(null);
-                            else props.onPluginSlugConsumed?.();
-                          }}
-                          marketplaceListing={props.marketplaceListing}
-                          onMarketplaceListingConsumed={props.onMarketplaceListingConsumed}
-                          onAddServer={(serverId) => {
-                            void openServerSettings(serverId, null, "mcp").then(() => setMcpAddRequest(true));
-                          }}
-                        />
-                      }
-                    >
-                      {(kind) => (
-                        <SettingsPageFrame
-                          heading={
-                            kind === "personal" ? (
-                              <h1 class="settings-page-title" tabindex={-1}>
-                                {t("app.settingsPage.title")}
-                              </h1>
-                            ) : (
-                              <Show when={server()}>{(target) => <ServerSettingsPageTitle server={target()} />}</Show>
-                            )
-                          }
-                          onMounts={setSettingsMounts}
-                          onEscape={showAgents}
-                        />
-                      )}
-                    </Show>
+                            onMounts={setSettingsMounts}
+                            onEscape={showAgents}
+                          />
+                        )}
+                      </Show>
+                    </>
                   }
                 >
                   {(target) => (
@@ -2214,6 +2312,48 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       </Match>
                       <Match when={page() === "library"}>
                         <SkillsMarketplace />
+                      </Match>
+                      <Match when={page() === "providers"}>
+                        <Loading>
+                          <WebProvidersPage
+                            settings={providerSettings}
+                            hostName={target().name}
+                            usage={usageRows()}
+                            promptCache={providersPromptCache}
+                            modelVisibility={providersModelVisibility}
+                            hostDefaultProvider={providersHostDefault}
+                            onBack={closeHostPage}
+                          />
+                        </Loading>
+                      </Match>
+                      <Match when={page() === "topics"}>
+                        <Loading>
+                          <WebTopicsPage
+                            serverId={target().id}
+                            hostName={target().name}
+                            agents={workspace.profiles}
+                            source={tasksSource}
+                            onBack={closeHostPage}
+                            onOpenAgent={(agentId) => {
+                              closeHostPage();
+                              setMobilePane("conversation");
+                              void select(agentId);
+                            }}
+                          />
+                        </Loading>
+                      </Match>
+                      <Match when={page() === "crm"}>
+                        <Loading>
+                          <WebCrmPage
+                            serverId={target().id}
+                            hostName={target().name}
+                            messaging={connectorTarget() ? webMessaging.api : undefined}
+                            whatsApp={
+                              remoteAdminServer(server(), WHATSAPP_CONNECTOR_CAPABILITY) ? webWhatsApp : undefined
+                            }
+                            onBack={closeHostPage}
+                          />
+                        </Loading>
                       </Match>
                     </Switch>
                   )}
@@ -2847,9 +2987,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                     // An account with a hosted server that is not a host yet, such as one that waits for payment,
                     // must not buy a second one from here. Without one, the buy button stays visible even while
                     // the hosting service is still loading: the plans explain themselves.
-                    !hostedServers.ownsHostedServer()
-                      ? () => hostedServers.openAddServer("empty_state")
-                      : undefined
+                    !hostedServers.ownsHostedServer() ? () => hostedServers.openAddServer("empty_state") : undefined
                   }
                   onRefresh={() => void workspace.run(workspace.refreshHosts)}
                 />

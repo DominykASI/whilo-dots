@@ -81,7 +81,7 @@ export const messages = defineMessages("billing", {
   "billing.license.description": "For work at a company. It does not include a server.",
   "billing.license.loadFailed": "Could not load the license.",
   "billing.license.actionFailed": "Could not change the license.",
-  "billing.license.contactSales": "Reach out to licenses@openbot.run for more information.",
+  "billing.license.contactSales": "Reach out to licenses@whilo.onerall.com for more information.",
   "billing.license.saving": "Saving…",
   "billing.license.personal.title": "Personal use",
   "billing.license.personal.description": "Free for noncommercial use.",
@@ -221,4 +221,16 @@ export const messages = defineMessages("billing", {
     other:
       "Your license has {count} users, the maximum. Contact us for a larger license. New people cannot join your servers.",
   },
+  // The Credits page of the web workspace: the balance and the packs Stripe sells.
+  "billing.credits.description": "Credits pay for Whilo work on your account. Buy a pack and the balance shows here.",
+  "billing.credits.balance": "Balance",
+  "billing.credits.credits": { one: "{count} credit", other: "{count} credits" },
+  "billing.credits.buy": "Buy",
+  "billing.credits.buying": "Opening checkout…",
+  "billing.credits.unavailable": "Credit purchases are not available on this account server.",
+  "billing.credits.loadFailed": "Could not load credits.",
+  "billing.credits.checkoutFailed": "Could not open checkout.",
+  "billing.credits.empty": "No credit packs are on sale right now.",
+  "billing.credits.success": "Checkout finished. Your balance updates when Stripe confirms the payment.",
+  "billing.credits.cancelled": "Checkout cancelled. Nothing was charged.",
 });

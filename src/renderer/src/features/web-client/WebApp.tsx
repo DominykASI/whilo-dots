@@ -1,3 +1,4 @@
+import { Dynamic } from "@solidjs/web";
 import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@whilo/contracts/agent-template-links";
 import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@whilo/contracts/company-sign-in";
 import { type FirstTouch, readFirstTouch } from "@whilo/contracts/first-touch";
@@ -19,7 +20,6 @@ import { NotificationObserver, Toaster, toast } from "@whilo/ui";
 import { AccountLogin } from "@whilo/ui/features/account/AccountLogin";
 import { AppLoadingScreen } from "@whilo/ui/features/account/AppLoadingScreen";
 import { currentText } from "@whilo/ui/text";
-import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, onSettled, Show } from "solid-js";
 import type { DesktopAnalyticsProperties } from "../../analytics";
 import {
@@ -36,6 +36,8 @@ import { StaticI18nProvider } from "../../i18n-context";
 import { AnalyticsConsentRow, ConsentNotice } from "../onboarding/AnalyticsConsent";
 import { createOnboardingTeam, onboardingSessionSeed } from "../onboarding/onboarding-avatars";
 import { deleteRemoteWorkspaceFrames } from "../servers/remote-workspace-frame";
+import { WebFirstRunChecklist } from "./WebFirstRunChecklist";
+import { WebFirstRunWelcome } from "./WebFirstRunWelcome";
 import type { WebWorkspace } from "./WebWorkspace";
 import { createWebAccountCalls } from "./web-account";
 import { createWebAppearancePreference } from "./web-appearance-preference";
@@ -157,6 +159,19 @@ function takeBillingReturn(): BillingReturn | null {
   return kind === "license" || kind === "portal" ? { outcome, kind } : { outcome };
 }
 
+/**
+ * A return from credits Checkout: `/app?credits=completed` or `/app?credits=cancelled`. The query
+ * is removed after it is read.
+ */
+function takeCreditsReturn(): "completed" | "cancelled" | null {
+  const url = new URL(window.location.href);
+  const outcome = url.searchParams.get("credits");
+  if (outcome !== "completed" && outcome !== "cancelled") return null;
+  url.searchParams.delete("credits");
+  window.history.replaceState(window.history.state, "", url);
+  return outcome;
+}
+
 /** What a `/app?start=<server|license>` link from the pricing page opens. The query is removed after it is read. */
 function takeStartLink(): WebAppStart | null {
   const url = new URL(window.location.href);
@@ -215,8 +230,10 @@ export function WebApp(props: { createRuntime?: WebRuntimeFactory } = {}) {
   const [startLink, setStartLink] = createSignal(takeStartLink());
   const initialBillingReturn = takeBillingReturn();
   const initialHostingReturn = takeHostingReturn();
+  const initialCreditsReturn = takeCreditsReturn();
   const [billingReturn, setBillingReturn] = createSignal(initialBillingReturn !== null);
   const [hostingReturn, setHostingReturn] = createSignal(initialHostingReturn);
+  const [creditsReturn, setCreditsReturn] = createSignal<"completed" | "cancelled" | null>(initialCreditsReturn);
   /** Sent once, when analytics has the account. */
   let billingReturnEvent: BillingReturn | null =
     initialBillingReturn ??
@@ -569,37 +586,43 @@ export function WebApp(props: { createRuntime?: WebRuntimeFactory } = {}) {
               }
             >
               {(accountId) => (
-                <Dynamic
-                  component={workspace()}
-                  accountId={accountId}
-                  accountEmail={state.account?.email ?? ""}
-                  accountName={state.account?.name ?? null}
-                  accountAvatarUrl={state.account?.avatarUrl ?? null}
-                  accountChatColor={state.account?.chatColor ?? null}
-                  accountFetch={accountFetch}
-                  onSessionCheck={checkSession}
-                  accountSessionEnded={() => sessionEnded}
-                  onLogout={logout}
-                  createRuntime={props.createRuntime}
-                  agentTemplateId={agentTemplateId()}
-                  onAgentTemplateClose={() => setAgentTemplateId(null)}
-                  inviteUrl={inviteUrl()}
-                  onInviteClose={() => setInviteUrl(null)}
-                  pluginSlug={pluginSlug()}
-                  onPluginSlugConsumed={() => setPluginSlug(null)}
-                  marketplaceListing={marketplaceListing()}
-                  onMarketplaceListingConsumed={() => setMarketplaceListing(null)}
-                  start={startLink()}
-                  onStartConsumed={() => setStartLink(null)}
-                  billingReturn={billingReturn()}
-                  onBillingReturnConsumed={() => setBillingReturn(false)}
-                  hostingReturn={hostingReturn()}
-                  onHostingReturnConsumed={() => setHostingReturn(null)}
-                  language={languagePreference.language()}
-                  onChangeLanguage={languagePreference.setLanguage}
-                  appearance={appearancePreference.appearance()}
-                  onChangeAppearance={appearancePreference.setAppearance}
-                />
+                <>
+                  <Dynamic
+                    component={workspace()}
+                    accountId={accountId}
+                    accountEmail={state.account?.email ?? ""}
+                    accountName={state.account?.name ?? null}
+                    accountAvatarUrl={state.account?.avatarUrl ?? null}
+                    accountChatColor={state.account?.chatColor ?? null}
+                    accountFetch={accountFetch}
+                    onSessionCheck={checkSession}
+                    accountSessionEnded={() => sessionEnded}
+                    onLogout={logout}
+                    createRuntime={props.createRuntime}
+                    agentTemplateId={agentTemplateId()}
+                    onAgentTemplateClose={() => setAgentTemplateId(null)}
+                    inviteUrl={inviteUrl()}
+                    onInviteClose={() => setInviteUrl(null)}
+                    pluginSlug={pluginSlug()}
+                    onPluginSlugConsumed={() => setPluginSlug(null)}
+                    marketplaceListing={marketplaceListing()}
+                    onMarketplaceListingConsumed={() => setMarketplaceListing(null)}
+                    start={startLink()}
+                    onStartConsumed={() => setStartLink(null)}
+                    billingReturn={billingReturn()}
+                    onBillingReturnConsumed={() => setBillingReturn(false)}
+                    creditsReturn={creditsReturn()}
+                    onCreditsReturnConsumed={() => setCreditsReturn(null)}
+                    hostingReturn={hostingReturn()}
+                    onHostingReturnConsumed={() => setHostingReturn(null)}
+                    language={languagePreference.language()}
+                    onChangeLanguage={languagePreference.setLanguage}
+                    appearance={appearancePreference.appearance()}
+                    onChangeAppearance={appearancePreference.setAppearance}
+                  />
+                  <WebFirstRunWelcome />
+                  <WebFirstRunChecklist />
+                </>
               )}
             </Show>
           </Show>

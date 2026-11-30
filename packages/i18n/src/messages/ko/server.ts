@@ -533,7 +533,7 @@ export const messages = {
   "server.desktop.accessMembers": "모든 멤버",
   "server.desktop.askLabel": "이 컴퓨터에서 묻기",
   "server.desktop.askDescription":
-    "각 세션은 이 컴퓨터 앞에 있는 사람이 허용할 때까지 기다려요. 30초 안에 응답이 없으면 OpenBot이 거부해요.",
+    "각 세션은 이 컴퓨터 앞에 있는 사람이 허용할 때까지 기다려요. 30초 안에 응답이 없으면 Whilo이 거부해요.",
   "server.desktop.activeTitle": "활성 원격 데스크톱 세션: {active}",
   "server.desktop.activeDescription": "모든 세션을 바로 끝내요. 멤버는 다시 요청할 수 있어요.",
   "server.desktop.stopAll": "모든 원격 제어 중지",

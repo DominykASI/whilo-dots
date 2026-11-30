@@ -75,7 +75,7 @@ export const messages = {
   "remoteDesktop.setup.finishTest": "테스트 완료",
   "remoteDesktop.host.questionTitle": "{name}님이 이 컴퓨터를 제어하려고 해요",
   "remoteDesktop.host.questionDetail":
-    "{name}님이 화면을 보고 마우스와 키보드를 사용할 수 있게 돼요. 30초 안에 응답하지 않으면 OpenBot이 요청을 거부해요.",
+    "{name}님이 화면을 보고 마우스와 키보드를 사용할 수 있게 돼요. 30초 안에 응답하지 않으면 Whilo이 요청을 거부해요.",
   "remoteDesktop.host.allow": "허용",
   "remoteDesktop.host.deny": "거부",
   "remoteDesktop.host.startedTitle": "원격 제어 시작됨",

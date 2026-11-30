@@ -338,6 +338,42 @@ export class StripeClient {
   }).bind(this);
 
   /**
+   * A one-time payment Checkout for a credits pack. The metadata goes on the session only: a payment
+   * session has no subscription. The credits webhook reads the pack from it.
+   */
+
+  readonly createPaymentCheckoutSession = Effect.fn("StripeClient.createPaymentCheckoutSession")(function* (
+    this: StripeClient,
+    input: {
+      customerId: string;
+      priceId: string;
+      currency: BillingCurrency;
+      userId: string;
+      metadata: Readonly<Record<string, string>>;
+      successUrl: string;
+      cancelUrl: string;
+      nowSeconds: number;
+    },
+  ): Effect.fn.Return<{ id: string; url: string }, StripeRequestError | StripeTransportError> {
+    const body = new URLSearchParams({
+      mode: "payment",
+      customer: input.customerId,
+      "line_items[0][price]": input.priceId,
+      "line_items[0][quantity]": "1",
+      currency: input.currency,
+      allow_promotion_codes: "true",
+      success_url: input.successUrl,
+      cancel_url: input.cancelUrl,
+      expires_at: String(input.nowSeconds + CHECKOUT_LIFETIME_SECONDS),
+    });
+    body.set(`metadata[${BILLING_METADATA.userId}]`, input.userId);
+    for (const [key, value] of Object.entries(input.metadata)) body.set(`metadata[${key}]`, value);
+    const session = yield* this.#requestEffect("POST", "/v1/checkout/sessions", body, checkoutSessionSchema);
+    if (!session.url) return yield* new StripeRequestError(200, "invalid_response", "missing_url");
+    return { id: session.id, url: session.url };
+  }).bind(this);
+
+  /**
    * Closes a Checkout page. Returns the page in its final status: `expired`, or `complete` for a page
    * that the user paid. Stripe refuses to expire a session that is not open, so the service then reads it.
    */

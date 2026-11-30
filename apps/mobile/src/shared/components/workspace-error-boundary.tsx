@@ -38,21 +38,21 @@ interface WorkspaceErrorBoundaryState {
  * with no way back. The group shows the empty home instead, and `Retry` mounts the tree again.
  */
 export class WorkspaceErrorBoundary extends Component<PropsWithChildren, WorkspaceErrorBoundaryState> {
-  state: WorkspaceErrorBoundaryState = { failed: false };
+  override state: WorkspaceErrorBoundaryState = { failed: false };
 
   static getDerivedStateFromError(): WorkspaceErrorBoundaryState {
     return { failed: true };
   }
 
   /** The log keeps the failure for the support screen, since the screen that threw is gone. */
-  componentDidCatch(error: unknown): void {
+  override componentDidCatch(error: unknown): void {
     supportLog.add("error", "app", `Screen failed: ${supportLogValue(error)}`);
   }
 
   /** A new mount of the children gives the failing read another try. */
   retry = (): void => this.setState({ failed: false });
 
-  render(): ReactNode {
+  override render(): ReactNode {
     if (this.state.failed) return <WorkspaceFailure retry={this.retry} />;
     return this.props.children;
   }

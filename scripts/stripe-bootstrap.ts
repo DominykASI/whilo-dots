@@ -9,6 +9,16 @@ import {
   billingLookupKey,
 } from "@whilo/contracts/billing";
 import {
+  CREDIT_METADATA,
+  CREDIT_METADATA_KIND,
+  CREDIT_PACK_LOOKUP_KEYS,
+  CREDIT_PACK_PRICES,
+  CREDIT_PACKS,
+  CREDIT_PRODUCT_ID,
+  type CreditPack,
+  creditPackLookupKey,
+} from "@whilo/contracts/credits";
+import {
   LICENSE_LOOKUP_KEYS,
   LICENSE_METADATA,
   LICENSE_METADATA_KIND,
@@ -55,6 +65,7 @@ export const BILLING_WEBHOOK_EVENTS = [
   "invoice.paid",
   "invoice.payment_failed",
   "checkout.session.expired",
+  "checkout.session.async_payment_succeeded",
   "refund.created",
   "refund.updated",
   "refund.failed",
@@ -281,6 +292,74 @@ async function ensureLicensePrice(stripe: StripeAdmin, existing: readonly Price[
   return created.id;
 }
 
+/** The amounts and the credits of a pack as one metadata value, so a run can see that the Price is up to date. */
+function creditPriceSignature(pack: CreditPack): string {
+  const amounts = BILLING_CURRENCIES.map((currency) => `${currency}:${CREDIT_PACK_PRICES[pack.id][currency]}`).join(
+    ",",
+  );
+  return `${amounts};${pack.credits}`;
+}
+
+async function ensureCreditProduct(stripe: StripeAdmin): Promise<void> {
+  const body = new URLSearchParams({
+    name: "Whilo credits",
+    active: "true",
+    [`metadata[${CREDIT_METADATA.kind}]`]: CREDIT_METADATA_KIND,
+  });
+  if (await stripe.findProduct(CREDIT_PRODUCT_ID)) {
+    await stripe.request("POST", `/v1/products/${CREDIT_PRODUCT_ID}`, body, productSchema);
+    logger.info(`Product ${CREDIT_PRODUCT_ID} is up to date.`);
+    return;
+  }
+  body.set("id", CREDIT_PRODUCT_ID);
+  await stripe.request("POST", "/v1/products", body, productSchema);
+  logger.info(`Created product ${CREDIT_PRODUCT_ID}.`);
+}
+
+/**
+ * The Price of one credit pack: a one-time payment, so no `recurring`. EUR is the base currency, and
+ * USD and PLN are currency options with their own amounts. Only an active Price with the same amounts
+ * is kept, so an archived Price stays archived and a new Price takes its lookup key.
+ */
+async function ensureCreditPrice(stripe: StripeAdmin, existing: readonly Price[], pack: CreditPack): Promise<string> {
+  const lookupKey = creditPackLookupKey(pack.id);
+  const signature = creditPriceSignature(pack);
+  const current = existing.find((price) => price.lookup_key === lookupKey);
+  const amounts = CREDIT_PACK_PRICES[pack.id];
+  if (
+    current &&
+    current.active !== false &&
+    current.product === CREDIT_PRODUCT_ID &&
+    current.currency === "eur" &&
+    current.unit_amount === amounts.eur &&
+    current.recurring === null &&
+    current.currency_options?.usd?.unit_amount === amounts.usd &&
+    current.currency_options?.pln?.unit_amount === amounts.pln &&
+    current.metadata?.[CREDIT_METADATA.signature] === signature &&
+    current.metadata?.[CREDIT_METADATA.pack] === pack.id &&
+    current.metadata?.[CREDIT_METADATA.credits] === String(pack.credits)
+  ) {
+    logger.info(`Price ${lookupKey} is up to date.`);
+    return current.id;
+  }
+  const body = new URLSearchParams({
+    product: CREDIT_PRODUCT_ID,
+    currency: "eur",
+    unit_amount: String(amounts.eur),
+    lookup_key: lookupKey,
+    transfer_lookup_key: "true",
+    [`metadata[${CREDIT_METADATA.kind}]`]: CREDIT_METADATA_KIND,
+    [`metadata[${CREDIT_METADATA.pack}]`]: pack.id,
+    [`metadata[${CREDIT_METADATA.credits}]`]: String(pack.credits),
+    [`metadata[${CREDIT_METADATA.signature}]`]: signature,
+    "currency_options[usd][unit_amount]": String(amounts.usd),
+    "currency_options[pln][unit_amount]": String(amounts.pln),
+  });
+  const created = await stripe.request("POST", "/v1/prices", body, priceSchema);
+  logger.info(`${current ? "Replaced" : "Created"} price ${lookupKey}.`);
+  return created.id;
+}
+
 /**
  * Portal sessions use the default configuration, and the API cannot create a default one. Stripe makes
  * it for the first Portal session, so this opens one session for a temporary customer and deletes it.
@@ -417,6 +496,7 @@ export async function bootstrapStripe(options: StripeBootstrapOptions): Promise<
   const lookupKeys = [
     ...BILLING_PLAN_IDS.flatMap((plan) => BILLING_INTERVALS.map((interval) => billingLookupKey(plan, interval))),
     ...LICENSE_LOOKUP_KEYS,
+    ...CREDIT_PACK_LOOKUP_KEYS,
   ];
   const existing: Price[] = [];
   // Stripe accepts at most 10 lookup keys in one list request.
@@ -439,6 +519,11 @@ export async function bootstrapStripe(options: StripeBootstrapOptions): Promise<
   await ensureLicenseProduct(stripe);
   for (const plan of LICENSE_PLANS)
     logger.info(`Price ${licenseLookupKey(plan)}: ${await ensureLicensePrice(stripe, existing, plan)}`);
+
+  // The credits are one-time payments. The Portal cannot sell or refund them.
+  await ensureCreditProduct(stripe);
+  for (const pack of CREDIT_PACKS)
+    logger.info(`Price ${creditPackLookupKey(pack.id)}: ${await ensureCreditPrice(stripe, existing, pack)}`);
 
   await updatePortalConfiguration(stripe, prices);
   return webhookUrl ? await ensureWebhookEndpoint(stripe, webhookUrl, options.replaceWebhook ?? false) : null;

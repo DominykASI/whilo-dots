@@ -14,8 +14,7 @@ export const messages = {
   "onboarding.setup.title": "Où Whilo va-t-il s’exécuter ?",
   "onboarding.setup.localDescription": "Les agents, les conversations et les fichiers restent sur cet ordinateur.",
   "onboarding.setup.remoteDescription": "Utilisez une invitation de la personne qui gère votre hôte Whilo.",
-  "onboarding.setup.description":
-    "Utilisez cet ordinateur, ou connectez-vous à un hôte Whilo qui s’exécute ailleurs.",
+  "onboarding.setup.description": "Utilisez cet ordinateur, ou connectez-vous à un hôte Whilo qui s’exécute ailleurs.",
   "onboarding.setup.back": "Retour au choix de la connexion",
   "onboarding.setup.signOut": "Se déconnecter",
   "onboarding.setup.eyebrow": "Configuration d’Whilo",
@@ -29,7 +28,7 @@ export const messages = {
   "onboarding.setup.defaultProviderHint":
     "Utilisé pour les nouveaux agents locaux. Vous pourrez le changer pour chaque agent plus tard.",
   "onboarding.setup.invitation": "Invitation de l’hôte",
-  "onboarding.setup.invitationPlaceholder": "Collez un lien d’invitation https://openbot.run/join",
+  "onboarding.setup.invitationPlaceholder": "Collez un lien d’invitation https://whilo.onerall.com/join",
   "onboarding.setup.otherInvitation": "Utiliser une autre invitation",
   "onboarding.setup.joinNote":
     "Vous rejoindrez l’hôte en tant que {email}. Les invitations par e-mail ne fonctionnent que pour l’adresse qui les a reçues.",

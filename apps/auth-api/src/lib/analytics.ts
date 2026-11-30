@@ -1,3 +1,4 @@
+import { OpenPanel, OpenPanelBase, type OpenPanelOptions, type TrackProperties } from "@openpanel/web";
 import {
   type FIRST_TOUCH_CAMPAIGN_FIELDS,
   FIRST_TOUCH_CAMPAIGN_VALUE,
@@ -8,7 +9,6 @@ import {
   rememberFirstTouch,
 } from "@whilo/contracts/first-touch";
 import { isBoolean, isOneOf } from "@whilo/contracts/runtime-values";
-import { OpenPanel, OpenPanelBase, type OpenPanelOptions, type TrackProperties } from "@openpanel/web";
 import { BRAND_ROUTE } from "./brand-page";
 import { CLA_ROUTE } from "./cla";
 import { COMMERCIAL_LICENSE_ROUTE } from "./commercial-license";
@@ -295,7 +295,7 @@ const EVENT_PROPERTY_ALLOWLIST = {
 const PENDING_EVENT_LIMIT = 4;
 
 function shouldEnableLandingAnalytics(hostname: string, productionBuild: boolean): boolean {
-  return productionBuild && hostname === "openbot.run";
+  return productionBuild && (hostname === "whilo.onerall.com" || hostname === "openbot.run");
 }
 
 class LandingAnalytics {

@@ -898,7 +898,11 @@ class DesktopAnalytics {
    * failure reports, and the web preference controls both.
    */
   configureWeb(options: { version: string; user: AnalyticsIdentity | null; enabled: boolean }): boolean {
-    if (!this.#client && (!this.#productionBuild || window.location.origin !== "https://openbot.run")) {
+    if (
+      !this.#client &&
+      (!this.#productionBuild ||
+        (window.location.origin !== "https://whilo.onerall.com" && window.location.origin !== "https://openbot.run"))
+    ) {
       this.#disabled = true;
       this.#pending = [];
       return false;

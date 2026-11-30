@@ -59,6 +59,9 @@ export const DOTS_ONLY_VIEWS: ReadonlySet<string> = new Set<string>([
   "whilo-data",
   "server-cloud",
   "routines",
+  "providers",
+  "topics",
+  "crm",
 ]);
 
 export function toolAllowedInMode(toolId: string, mode: WhiloExperienceMode): boolean {

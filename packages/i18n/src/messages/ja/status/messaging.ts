@@ -52,7 +52,7 @@ export const messages = {
   "status.messaging.whatsappWelcomeOwn":
     "👋 *Whilo が接続しました*\n\nここに書いてエージェントに依頼できます。WhatsApp Orchestrator が答えるか、適切なエージェントに仕事を渡します。\n\n依頼を止めるには *stop* と送ってください。",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *Whilo が接続しました*\n\nOpenBot で許可した人がこの番号に書けるようになりました。新しい人にはコードが届きます。Whilo の「リクエスト」で承認してください。\n\n依頼を止めるには *stop* と送ってください。",
+    "👋 *Whilo が接続しました*\n\nWhilo で許可した人がこの番号に書けるようになりました。新しい人にはコードが届きます。Whilo の「リクエスト」で承認してください。\n\n依頼を止めるには *stop* と送ってください。",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Orchestrator",
   "status.messaging.whatsappOrchestratorTitle": "WhatsApp で回答し、チームに依頼します",
 } as const satisfies PartialTranslation<typeof source>;

@@ -585,8 +585,8 @@ export function PrivacyPolicy() {
 
       <h3>Sharing of Google User Data</h3>
       <p>
-        Whilo does not sell or rent Google User Data and does not transfer it to advertising platforms, data brokers,
-        or information resellers.
+        Whilo does not sell or rent Google User Data and does not transfer it to advertising platforms, data brokers, or
+        information resellers.
       </p>
       <p>
         Google User Data is transmitted to the third-party AI provider selected by the user only when an AI agent
@@ -647,8 +647,8 @@ export function PrivacyPolicy() {
       </p>
       <p>
         Users may disconnect a Google account in the application settings at any time. Disconnecting a Google account
-        deletes the associated access tokens and stops further access to Google User Data. Users may also revoke
-        Whilo's access through their Google Account settings at{" "}
+        deletes the associated access tokens and stops further access to Google User Data. Users may also revoke Whilo's
+        access through their Google Account settings at{" "}
         <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
       </p>
       <p>
@@ -908,9 +908,9 @@ export function PrivacyPolicy() {
         the Platform and cannot be disabled without affecting its core functionality.
       </p>
       <p>
-        When you choose a language on the openbot.run website, the website saves that choice in the{" "}
+        When you choose a language on the whilo.onerall.com website, the website saves that choice in the{" "}
         <code>openbot_lang</code> cookie for one year, so that the next pages open in the same language. The cookie
-        holds only the language code. To remove it, clear the site data of openbot.run.
+        holds only the language code. To remove it, clear the site data of whilo.onerall.com.
       </p>
 
       <h2>Children's Privacy</h2>

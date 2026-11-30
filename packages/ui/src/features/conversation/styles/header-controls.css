@@ -900,7 +900,7 @@
 
 .effort-track-reset {
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--whilo-radius-sm);
   background: transparent;
   padding-inline: 4px;
   color: var(--whilo-text-muted);
@@ -920,7 +920,7 @@
 }
 
 .effort-track-reset:focus-visible {
-  outline: 2px solid var(--whilo-accent, #1084fe);
+  outline: 2px solid var(--whilo-accent);
   outline-offset: 1px;
 }
 
@@ -928,9 +928,9 @@
   position: relative;
   height: 34px;
   border: 1px solid var(--whilo-border);
-  border-radius: 999px;
+  border-radius: var(--whilo-radius-pill);
   background: color-mix(in srgb, var(--whilo-text-primary) 6%, transparent);
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.28);
+  box-shadow: inset 0 2px 8px var(--whilo-glass-shadow);
   cursor: grab;
   touch-action: none;
 }
@@ -940,7 +940,7 @@
 }
 
 .effort-track:focus-visible {
-  outline: 2px solid var(--whilo-accent, #1084fe);
+  outline: 2px solid var(--whilo-accent);
   outline-offset: 2px;
 }
 
@@ -953,17 +953,18 @@
   position: absolute;
   inset: 3px auto 3px 3px;
   width: calc(var(--effort-percent, 0%) - 6px);
-  border-radius: 999px;
+  border-radius: var(--whilo-radius-pill);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--whilo-accent, #1084fe) 45%, transparent),
-    var(--whilo-accent, #1084fe) 58%,
-    color-mix(in srgb, var(--whilo-accent, #1084fe) 65%, #7dd3fc)
+    color-mix(in srgb, var(--whilo-accent) 45%, transparent),
+    var(--whilo-accent) 58%,
+    color-mix(in srgb, var(--whilo-accent) 65%, var(--whilo-text-on-accent))
   );
   opacity: calc(0.35 + var(--effort-glow, 0) * 0.65);
-  box-shadow: 0 0 calc(8px + var(--effort-glow, 0) * 24px)
-    color-mix(in srgb, var(--whilo-accent, #1084fe) 55%, transparent);
-  transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s linear;
+  box-shadow: 0 0 calc(8px + var(--effort-glow, 0) * 24px) color-mix(in srgb, var(--whilo-accent) 55%, transparent);
+  transition:
+    width var(--whilo-duration-slow) var(--whilo-ease-out),
+    opacity var(--whilo-duration-slow) linear;
 }
 
 .effort-track-stop {
@@ -971,15 +972,17 @@
   top: 50%;
   width: 3px;
   height: 3px;
-  border-radius: 999px;
+  border-radius: var(--whilo-radius-pill);
   background: color-mix(in srgb, var(--whilo-text-primary) 32%, transparent);
   transform: translate(-50%, -50%);
-  transition: background 0.2s linear, box-shadow 0.2s linear;
+  transition:
+    background var(--whilo-duration-slow) linear,
+    box-shadow var(--whilo-duration-slow) linear;
 }
 
 .effort-track-stop[data-passed="true"] {
-  background: color-mix(in srgb, var(--whilo-accent, #1084fe) 70%, #ffffff);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--whilo-accent, #1084fe) 60%, transparent);
+  background: color-mix(in srgb, var(--whilo-accent) 70%, var(--whilo-text-on-accent));
+  box-shadow: 0 0 7px color-mix(in srgb, var(--whilo-accent) 60%, transparent);
 }
 
 .effort-track-thumb {
@@ -988,18 +991,21 @@
   left: var(--effort-percent, 0%);
   width: 24px;
   height: 24px;
-  border: 1.5px solid color-mix(in srgb, #ffffff 55%, transparent);
-  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--whilo-text-on-accent) 55%, transparent);
+  border-radius: var(--whilo-radius-pill);
   background: radial-gradient(
     circle at 32% 30%,
-    #ffffff 0%,
-    color-mix(in srgb, var(--whilo-accent, #1084fe) 40%, #ffffff) 38%,
-    var(--whilo-accent, #1084fe) 88%
+    var(--whilo-text-on-accent) 0%,
+    color-mix(in srgb, var(--whilo-accent) 40%, var(--whilo-text-on-accent)) 38%,
+    var(--whilo-accent) 88%
   );
-  box-shadow: 0 0 0 2px color-mix(in srgb, #ffffff 18%, transparent),
-    0 4px 14px color-mix(in srgb, var(--whilo-accent, #1084fe) 50%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--whilo-text-on-accent) 18%, transparent),
+    0 4px 14px color-mix(in srgb, var(--whilo-accent) 50%, transparent);
   transform: translate(-50%, -50%);
-  transition: left 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s linear;
+  transition:
+    left var(--whilo-duration-slow) var(--whilo-ease-out),
+    box-shadow var(--whilo-duration-slow) linear;
   pointer-events: none;
 }
 
@@ -1009,7 +1015,7 @@
   justify-content: center;
   gap: 4px;
   color: var(--whilo-text-muted);
-  font-size: 10px;
+  font-size: var(--whilo-text-sm);
   letter-spacing: 0.04em;
 }
 

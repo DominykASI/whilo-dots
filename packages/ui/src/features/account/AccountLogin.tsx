@@ -1,12 +1,12 @@
+import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@whilo/brand";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@whilo/contracts/ipc";
 import { normalizeEmailAddress, normalizeOneTimeCode } from "@whilo/contracts/validation";
 import type { TranslatedLocale } from "@whilo/i18n";
 import { appLanguageOption } from "@whilo/i18n/languages";
-import { ArrowLeft, Button, ErrorReference, Globe2, Input, Lock, RefreshCw } from "@whilo/ui";
+import { ArrowLeft, Button, Checkbox, ErrorReference, Globe2, Input, Lock, RefreshCw } from "@whilo/ui";
 import { errorReference, type UserErrorDetails } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { OtpInput, type OtpInputStatus } from "./OtpInput";
@@ -634,9 +634,9 @@ export function AccountLogin(props: AccountLoginProps) {
                         : t("account.login.sendingCode")}
                     </Show>
                   </Button>
-                  <label class="account-login-remember">
-                    <input
-                      type="checkbox"
+                  <label class="account-login-remember" for="account-login-remember">
+                    <Checkbox
+                      id="account-login-remember"
                       checked={remember()}
                       onChange={(event) => setRemember(event.currentTarget.checked)}
                     />

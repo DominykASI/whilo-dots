@@ -7,6 +7,7 @@ import {
   type BillingPlanId,
   isBillingAmount,
 } from "@whilo/contracts/billing";
+import { CREDIT_METADATA, CREDIT_METADATA_KIND } from "@whilo/contracts/credits";
 import { HOSTED_SERVER_ENTRY_POINTS, type HostedServerEntryPoint } from "@whilo/contracts/hosted-servers";
 import { LICENSE_METADATA, LICENSE_METADATA_KIND, LICENSE_PRODUCT_ID } from "@whilo/contracts/license";
 import { isOneOf } from "@whilo/contracts/runtime-values";
@@ -457,7 +458,7 @@ export class BillingSales {
     }
     const attributes = row ? checkoutAttributes(row) : yield* this.#startedAttributes(sessionId);
     // A license page that was never reported as started is not reported as ended.
-    if (!row && isLicenseSession(metadata) && !attributes) return;
+    if (!row && (isLicenseSession(metadata) || isCreditsSession(metadata)) && !attributes) return;
     yield* d1(this.#database, () =>
       this.#database
         .prepare(
@@ -515,7 +516,7 @@ export class BillingSales {
     }
     const attributes = row ? checkoutAttributes(row) : yield* this.#startedAttributes(sessionId);
     // A license page that was never reported as started is not reported as expired.
-    if (!row && isLicenseSession(metadata) && !attributes) return;
+    if (!row && (isLicenseSession(metadata) || isCreditsSession(metadata)) && !attributes) return;
     yield* d1(this.#database, () =>
       this.#database
         .prepare(
@@ -1082,6 +1083,11 @@ function checkoutAttributes(row: CheckoutRow): FactAttributes {
 /** True for the metadata of a license Checkout page. */
 function isLicenseSession(metadata: StripeEvent["data"]["object"] | null): boolean {
   return metadata?.[LICENSE_METADATA.kind] === LICENSE_METADATA_KIND;
+}
+
+/** A credits Checkout page is not a plan sale: its grant lives in `CreditsService`, not here. */
+function isCreditsSession(metadata: StripeEvent["data"]["object"] | null): boolean {
+  return metadata?.[CREDIT_METADATA.kind] === CREDIT_METADATA_KIND;
 }
 
 function d1<A>(_database: D1Database, operation: () => Promise<A>): Effect.Effect<A, BillingSalesError> {

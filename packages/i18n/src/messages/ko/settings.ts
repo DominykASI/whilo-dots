@@ -71,7 +71,7 @@ export const messages = {
   "settings.keepRunning.title": "Whilo을 백그라운드에서 계속 실행",
   "settings.keepRunning.description": "창을 닫은 뒤에도 진행 중인 작업을 계속 실행해요.",
   "settings.menuBar.title": "메뉴 막대에 Whilo 표시",
-  "settings.menuBar.description": "메뉴 막대 아이콘에서 OpenBot을 열거나 종료해요.",
+  "settings.menuBar.description": "메뉴 막대 아이콘에서 Whilo을 열거나 종료해요.",
   "settings.keepAwake.title": "이 컴퓨터를 절전 모드로 전환하지 않기",
   "settings.keepAwake.description": "컴퓨터가 전원에 연결되어 있으면 루틴이 제시간에 실행돼요. 화면은 꺼질 수 있어요.",
   "settings.keepAwakeOnBattery.title": "배터리 사용 중에도 적용",
@@ -221,7 +221,7 @@ export const messages = {
   "settings.agentDock.show.description": "에이전트를 화면 가장자리에 표시해 바로 채팅할 수 있습니다.",
   "settings.agentDock.placement.title": "위치",
   "settings.agentDock.placement.description":
-    "'다른 앱 위'를 선택하면 OpenBot이 백그라운드에 있어도 독이 화면에 표시됩니다.",
+    "'다른 앱 위'를 선택하면 Whilo이 백그라운드에 있어도 독이 화면에 표시됩니다.",
   "settings.agentDock.placement.screen": "다른 앱 위",
   "settings.agentDock.placement.window": "Whilo 창 안",
   "settings.agentDock.display.title": "디스플레이",

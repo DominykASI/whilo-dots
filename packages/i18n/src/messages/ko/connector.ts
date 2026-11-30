@@ -187,8 +187,7 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "Discord 채널에 답변을 올려요",
   "connector.discord.orchestratorModel": "모델",
   "connector.discord.doneTitle": "Whilo이 {workspace}에 들어왔어요",
-  "connector.discord.doneDescription":
-    "채널에서 @Whilo을 멘션하세요. 대화를 이어가려면 Whilo의 메시지에 답장하세요.",
+  "connector.discord.doneDescription": "채널에서 @Whilo을 멘션하세요. 대화를 이어가려면 Whilo의 메시지에 답장하세요.",
   "connector.discord.done": "완료",
   "connector.discord.disconnectTitle": "{workspace} 연결을 해제할까요?",
   "connector.discord.disconnectDescription":
@@ -306,14 +305,14 @@ export const messages = {
   "connector.whatsapp.actionFailed": "WhatsApp이 변경 사항을 받아들이지 않았어요",
   "connector.whatsapp.numbersTitle": "번호",
   "connector.whatsapp.linkNumber": "번호 연결",
-  "connector.whatsapp.ownNumberNote": "“나에게 메시지 보내기” 채팅과 허용한 사람들이 OpenBot에 연락할 수 있어요.",
+  "connector.whatsapp.ownNumberNote": "“나에게 메시지 보내기” 채팅과 허용한 사람들이 Whilo에 연락할 수 있어요.",
   "connector.whatsapp.dedicatedNote":
-    "허용한 사람들이 OpenBot에 연락할 수 있어요. 다른 사람은 나에게 알려 줄 코드를 받아요.",
+    "허용한 사람들이 Whilo에 연락할 수 있어요. 다른 사람은 나에게 알려 줄 코드를 받아요.",
   "connector.whatsapp.helpLoggedOut": "WhatsApp이 연결된 기기에서 이 컴퓨터를 삭제했어요. 번호를 다시 연결해 주세요.",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp이 연결된 기기에서 이 서버를 삭제했어요. 번호를 다시 연결해 주세요.",
   "connector.whatsapp.helpError":
-    "OpenBot이 이 번호로 WhatsApp에 접근할 수 없어요. 다시 연결하거나 번호 연결을 해제해 주세요.",
-  "connector.whatsapp.retryAt": "WhatsApp이 OpenBot에 기다리라고 요청했어요. {time}에 다시 시도해요.",
+    "Whilo이 이 번호로 WhatsApp에 접근할 수 없어요. 다시 연결하거나 번호 연결을 해제해 주세요.",
+  "connector.whatsapp.retryAt": "WhatsApp이 Whilo에 기다리라고 요청했어요. {time}에 다시 시도해요.",
   "connector.whatsapp.pause": "일시 정지",
   "connector.whatsapp.resume": "재개",
   "connector.whatsapp.reconnect": "다시 연결",
@@ -323,14 +322,14 @@ export const messages = {
   "connector.whatsapp.disconnectAllSummary":
     "모든 번호의 연결이 해제돼요. 더 이상 WhatsApp으로 에이전트에게 연락할 수 없어요.",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
-    "모든 번호의 연결이 해제돼요. WhatsApp 오케스트레이터와 그 대화가 OpenBot에서 삭제돼요.",
+    "모든 번호의 연결이 해제돼요. WhatsApp 오케스트레이터와 그 대화가 Whilo에서 삭제돼요.",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "개인 번호",
   "connector.whatsapp.ownNumberDescription":
     "“나에게 메시지 보내기” 채팅과 허용한 사람들만 메시지를 보낼 수 있어요. Whilo 전용 번호라면 끄세요.",
   "connector.whatsapp.orchestratorTitle": "WhatsApp 오케스트레이터",
   "connector.whatsapp.orchestratorDescription":
-    "이 에이전트가 연결된 모든 번호에서 OpenBot에게 오는 메시지를 받아요. 짧은 요청은 직접 답하고, 나머지는 알맞은 에이전트에게 맡긴 뒤 WhatsApp에서 답해요.",
+    "이 에이전트가 연결된 모든 번호에서 Whilo에게 오는 메시지를 받아요. 짧은 요청은 직접 답하고, 나머지는 알맞은 에이전트에게 맡긴 뒤 WhatsApp에서 답해요.",
   "connector.whatsapp.orchestratorNone": "아직 답변하는 에이전트 없음",
   "connector.whatsapp.orchestratorNoneDescription":
     "WhatsApp 오케스트레이터를 추가하지 않으면 WhatsApp에는 답변이 가지 않아요.",
@@ -343,7 +342,7 @@ export const messages = {
   "connector.whatsapp.connectDescriptionHost": "번호를 선택한 다음 휴대폰의 WhatsApp에서 이 서버를 연결하세요.",
   "connector.whatsapp.kindLabel": "번호",
   "connector.whatsapp.kindPersonal": "내 개인 번호",
-  "connector.whatsapp.kindPersonalDescription": "OpenBot은 “나에게 메시지 보내기” 채팅과 허용한 사람들에게만 답해요.",
+  "connector.whatsapp.kindPersonalDescription": "Whilo은 “나에게 메시지 보내기” 채팅과 허용한 사람들에게만 답해요.",
   "connector.whatsapp.kindDedicated": "Whilo 전용 번호",
   "connector.whatsapp.kindDedicatedDescription": "모르는 사람은 나에게 알려 줄 코드를 받아요. 여기에서 승인하세요.",
   "connector.whatsapp.methodLabel": "연결 방법",
@@ -370,25 +369,25 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "휴대폰이 사용하기 전에 코드가 만료되었어요.",
   "connector.whatsapp.failedRefused": "WhatsApp이 연결을 거부했어요. 몇 분 기다린 다음 다시 시도해 주세요.",
   "connector.whatsapp.failedBusy": "다른 연결이 진행 중이에요. 끝날 때까지 기다린 다음 다시 시도해 주세요.",
-  "connector.whatsapp.failedUnavailable": "OpenBot이 WhatsApp에 연결할 수 없어요. 인터넷 연결을 확인하세요.",
+  "connector.whatsapp.failedUnavailable": "Whilo이 WhatsApp에 연결할 수 없어요. 인터넷 연결을 확인하세요.",
   "connector.whatsapp.tryAgain": "다시 시도",
   "connector.whatsapp.agentStepTitle": "WhatsApp 오케스트레이터 추가",
   "connector.whatsapp.agentStepDescription":
-    "이 새 에이전트가 {number} 및 이후에 연결하는 모든 번호에서 OpenBot에게 오는 메시지에 답해요.",
+    "이 새 에이전트가 {number} 및 이후에 연결하는 모든 번호에서 Whilo에게 오는 메시지에 답해요.",
   "connector.whatsapp.orchestratorName": "WhatsApp 오케스트레이터",
   "connector.whatsapp.orchestratorRole": "WhatsApp에서 답하고 팀에 물어봐요",
-  "connector.whatsapp.orchestratorDoesReceive": "OpenBot에게 오는 모든 WhatsApp 메시지를 가장 먼저 받아요",
+  "connector.whatsapp.orchestratorDoesReceive": "Whilo에게 오는 모든 WhatsApp 메시지를 가장 먼저 받아요",
   "connector.whatsapp.orchestratorDoesDelegate": "각 작업을 가장 알맞은 에이전트에게 맡겨요",
   "connector.whatsapp.orchestratorDoesAnswer": "WhatsApp 채팅에 답변을 올려요",
   "connector.whatsapp.orchestratorModel": "모델",
-  "connector.whatsapp.doneTitle": "OpenBot이 {number}에 연결되었어요",
+  "connector.whatsapp.doneTitle": "Whilo이 {number}에 연결되었어요",
   "connector.whatsapp.done": "완료",
   "connector.whatsapp.disconnectTitle": "{number} 연결을 해제할까요?",
   "connector.whatsapp.disconnectDescription":
-    "OpenBot이 {number}의 WhatsApp에서 로그아웃해요. OpenBot이 꺼져 있었다면 WhatsApp > 연결된 기기에서도 기기를 삭제하세요.",
+    "Whilo이 {number}의 WhatsApp에서 로그아웃해요. Whilo이 꺼져 있었다면 WhatsApp > 연결된 기기에서도 기기를 삭제하세요.",
   "connector.whatsapp.disconnectEffect": "더 이상 {number}을(를) 통해 내 에이전트에게 연락할 수 없어요.",
-  "connector.whatsapp.removeEffectKept": "대화와 WhatsApp 오케스트레이터는 OpenBot에 그대로 남아요.",
-  "connector.whatsapp.removeEffectDeleted": "마지막 번호라서 WhatsApp 오케스트레이터와 대화가 OpenBot에서 삭제돼요.",
+  "connector.whatsapp.removeEffectKept": "대화와 WhatsApp 오케스트레이터는 Whilo에 그대로 남아요.",
+  "connector.whatsapp.removeEffectDeleted": "마지막 번호라서 WhatsApp 오케스트레이터와 대화가 Whilo에서 삭제돼요.",
   "connector.whatsapp.keep": "연결 유지",
   "connector.whatsapp.close": "닫기",
   "connector.whatsapp.sendersTitle": "{number}에 메시지를 보낼 수 있는 사람",
@@ -408,7 +407,7 @@ export const messages = {
   "connector.whatsapp.groupDescription": "이 그룹의 사람들은 내 에이전트에게 작업을 맡길 수 있어요.",
   "connector.whatsapp.groupSearch": "그룹 검색",
   "connector.whatsapp.groupsLoading": "그룹을 읽는 중이에요…",
-  "connector.whatsapp.groupsLoadFailed": "OpenBot이 그룹을 읽지 못했어요",
+  "connector.whatsapp.groupsLoadFailed": "Whilo이 그룹을 읽지 못했어요",
   "connector.whatsapp.groupsEmpty": "이 번호가 속한 그룹이 없어요.",
   "connector.whatsapp.groupsNoMatch": "이 이름의 그룹이 없어요.",
   "connector.whatsapp.groupAdded": "추가됨",
@@ -518,18 +517,18 @@ export const messages = {
   "connector.protonPass.keyPlaceholder": "pst_…",
   "connector.protonPass.setupTitle": "설정",
   "connector.protonPass.setupDescription":
-    "연결을 누르면 브라우저에서 Proton 로그인이 열립니다. 그다음 OpenBot이 공유 보관함을 만들고 읽기 전용 키만 보관합니다.",
+    "연결을 누르면 브라우저에서 Proton 로그인이 열립니다. 그다음 Whilo이 공유 보관함을 만들고 읽기 전용 키만 보관합니다.",
   "connector.protonPass.setupDescriptionHost":
     "연결을 누르면 브라우저에서 Proton 로그인이 열립니다. 그다음 {host}이(가) 공유 보관함을 만들고 읽기 전용 키만 보관합니다.",
   "connector.protonPass.vaultName": "Shared with Whilo",
-  "connector.protonPass.vaultSetup": "연결하면 OpenBot이 이 보관함을 만듭니다. 공유할 로그인 정보를 여기로 옮기세요.",
+  "connector.protonPass.vaultSetup": "연결하면 Whilo이 이 보관함을 만듭니다. 공유할 로그인 정보를 여기로 옮기세요.",
   "connector.protonPass.showSteps": "단계 보기",
   "connector.protonPass.stepsLabel": "연결 단계",
   "connector.protonPass.stepSignIn": "로그인",
   "connector.protonPass.stepVault": "공유 보관함 만들기",
   "connector.protonPass.stepDone": "완료",
   "connector.protonPass.signInTitle": "Proton에 로그인",
-  "connector.protonPass.signInStarting": "OpenBot이 로그인을 시작합니다. 브라우저에서 Proton 페이지가 열립니다.",
+  "connector.protonPass.signInStarting": "Whilo이 로그인을 시작합니다. 브라우저에서 Proton 페이지가 열립니다.",
   "connector.protonPass.signInDescription":
     "브라우저에서 로그인이 열려 있습니다. Proton이 비밀번호와 2단계 인증을 요청합니다.",
   "connector.protonPass.signInDescriptionHost":
@@ -540,7 +539,7 @@ export const messages = {
   "connector.protonPass.continue": "계속",
   "connector.protonPass.setupStepTitle": "공유 보관함 만드는 중",
   "connector.protonPass.setupStepDescription":
-    "OpenBot이 보관함 “{vault}”와 읽기 전용 키를 만듭니다. 그다음 Proton 세션에서 로그아웃합니다.",
+    "Whilo이 보관함 “{vault}”와 읽기 전용 키를 만듭니다. 그다음 Proton 세션에서 로그아웃합니다.",
   "connector.protonPass.doneTitle": "Proton Pass가 연결되었습니다",
   "connector.protonPass.doneDescription":
     "로그인 정보를 “{vault}”(으)로 옮기면 에이전트가 그 정보로 로그인할 수 있습니다.",
@@ -569,9 +568,9 @@ export const messages = {
   "connector.protonPass.keyNoExpiry": "읽기 전용. 만료되지 않습니다.",
   "connector.protonPass.disconnectTitle": "Proton Pass 연결 해제",
   "connector.protonPass.disconnectSummary":
-    "OpenBot이 이 컴퓨터의 액세스 키를 삭제합니다. 보관함과 그 안의 로그인 정보는 Proton 계정에 남습니다.",
+    "Whilo이 이 컴퓨터의 액세스 키를 삭제합니다. 보관함과 그 안의 로그인 정보는 Proton 계정에 남습니다.",
   "connector.protonPass.disconnectSummaryHost":
-    "OpenBot이 {host}의 액세스 키를 삭제합니다. 보관함과 그 안의 로그인 정보는 Proton 계정에 남습니다.",
+    "Whilo이 {host}의 액세스 키를 삭제합니다. 보관함과 그 안의 로그인 정보는 Proton 계정에 남습니다.",
   "connector.protonPass.disconnect": "연결 해제",
-  "connector.protonPass.actionFailed": "OpenBot이 Proton Pass 연결을 변경하지 못했습니다.",
+  "connector.protonPass.actionFailed": "Whilo이 Proton Pass 연결을 변경하지 못했습니다.",
 } as const satisfies PartialTranslation<typeof source>;

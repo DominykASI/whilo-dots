@@ -15,6 +15,10 @@ export type WindowPage =
   | "library"
   | "usage"
   | "marketplace"
+  | "providers"
+  | "topics"
+  | "crm"
+  | "credits"
   | "settings"
   | "server-settings";
 

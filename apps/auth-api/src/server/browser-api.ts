@@ -1,6 +1,7 @@
 import { isAvatarMimeType } from "@whilo/contracts/avatar-images";
 import { parseBillingPortalRequest } from "@whilo/contracts/billing";
 import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@whilo/contracts/company-sign-in";
+import { CREDITS_UNAVAILABLE_STATE, parseCreditCheckoutRequest } from "@whilo/contracts/credits";
 import { parseHostedServerLifecycleInput } from "@whilo/contracts/hosted-servers";
 import {
   LICENSE_UNAVAILABLE_STATE,
@@ -82,7 +83,7 @@ export interface BrowserApiServices {
   inviteEmailDelivery: () => TeamInviteEmailDelivery | null;
   attribution: () => Pick<AccountAttribution, "recordCheckout">;
   /** The billing service, or null when this deployment has no Stripe key. */
-  billing: () => Pick<BillingService, "getState" | "createPortal" | "license"> | null;
+  billing: () => Pick<BillingService, "getState" | "createPortal" | "license" | "credits"> | null;
   avatarBucket: () => R2Bucket;
   hostedSites: () => Pick<HostedSiteService, "list" | "delete">;
   sourceIp: (request: Request) => string;
@@ -422,7 +423,7 @@ const handleAccount = Effect.fn("BrowserApi.handleAccount")(function* (
     return json(yield* removeAccountAvatar(services.auth, services.avatarBucket(), token, user));
   if (path === "v1/me/sessions" && request.method === "GET")
     return json({ sessions: yield* services.auth.listAccountSessions(token) });
-  if (path.startsWith("v1/me/billing") || path.startsWith("v1/me/license"))
+  if (path.startsWith("v1/me/billing") || path.startsWith("v1/me/license") || path.startsWith("v1/me/credits"))
     return yield* handleBilling(request, path, user, services);
   // A session ID is a UUID, so the segment needs no decoding; the service refuses any other value.
   const [, sessionId] = /^v1\/me\/sessions\/([^/]+)$/u.exec(path) ?? [];
@@ -455,6 +456,14 @@ const handleBilling = Effect.fn("BrowserApi.handleBilling")(function* (
   }
   if (path === "v1/me/license" && request.method === "GET")
     return json(billing ? yield* billing.license.getState(user.id) : LICENSE_UNAVAILABLE_STATE);
+  if (path === "v1/me/credits" && request.method === "GET")
+    return json(billing ? yield* billing.credits.getState(user.id) : CREDITS_UNAVAILABLE_STATE);
+  if (path === "v1/me/credits/checkout" && request.method === "POST") {
+    if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
+    const input = parseCreditCheckoutRequest(yield* readJsonObject(request));
+    if (!input) return failure(400, "invalid_billing_request", "The billing request is invalid.");
+    return json({ url: yield* billing.credits.createCheckout(user, input, origin) });
+  }
   if (!path.startsWith("v1/me/license/") || request.method !== "POST") return null;
   if (!billing) return failure(503, "billing_unavailable", "Billing is not available.");
   const body = yield* readJsonObject(request);

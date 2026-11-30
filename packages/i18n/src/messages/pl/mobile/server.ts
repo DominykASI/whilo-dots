@@ -599,8 +599,7 @@ export const messages = {
   "mobile.server.browserProxies.change": "Zmień serwer proxy",
   "mobile.server.browserProxies.choiceHint":
     "„Automatycznie” używa ustawień proxy komputera, na którym działa serwer. Zmiana zamyka otwarte karty profilu.",
-  "mobile.server.browserProxies.shareHint":
-    "Aby użyć swojego komputera, udostępnij go w aplikacji Whilo na komputer.",
+  "mobile.server.browserProxies.shareHint": "Aby użyć swojego komputera, udostępnij go w aplikacji Whilo na komputer.",
   "mobile.server.route.connectors": "Konektory",
   "mobile.server.connectors.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zarządzać jego konektorami.",
@@ -711,9 +710,9 @@ export const messages = {
     "{host} zapomina token. Sejf i konto usługi zostają w 1Password; usuń je tam, jeśli już ich nie potrzebujesz.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Udostępnij jeden sejf Proton Pass OpenBotowi na {host}, aby agenci na {host} mogli logować się do stron w jego przeglądarce.",
+    "Udostępnij jeden sejf Proton Pass Whiloowi na {host}, aby agenci na {host} mogli logować się do stron w jego przeglądarce.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "W Proton Pass utwórz klucz dostępu, który może czytać tylko sejf udostępniony OpenBotowi, i wklej go tutaj. {host} przechowuje klucz; ten telefon nie.",
+    "W Proton Pass utwórz klucz dostępu, który może czytać tylko sejf udostępniony Whiloowi, i wklej go tutaj. {host} przechowuje klucz; ten telefon nie.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.passwordManager.unavailable": "{name} nie jest dostępny na tym serwerze.",
   "mobile.server.connectors.passwordManager.howItWorks":
@@ -778,8 +777,7 @@ export const messages = {
     other: "Możesz połączyć maksymalnie {count} obszaru roboczego.",
   },
   "mobile.server.connectors.slack.workspaceTitle": "Obszar roboczy",
-  "mobile.server.connectors.slack.workspaceDescription":
-    "Ludzie oznaczają @Whilo lub wysyłają mu wiadomość prywatną.",
+  "mobile.server.connectors.slack.workspaceDescription": "Ludzie oznaczają @Whilo lub wysyłają mu wiadomość prywatną.",
   "mobile.server.connectors.slack.missingScopes":
     "Whilo nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
   "mobile.server.connectors.slack.retryAt": "Slack poprosił Whilo o czekanie. Kolejna próba o {time}.",
@@ -847,8 +845,7 @@ export const messages = {
   "mobile.server.connectors.discord.disconnectBody":
     "Whilo przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
   "mobile.server.connectors.discord.disconnectKept": "Rozmowy i Discord Orchestrator zostają w Whilo.",
-  "mobile.server.connectors.discord.disconnectDeleted":
-    "Discord Orchestrator i jego rozmowy zostaną usunięte z Whilo.",
+  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator i jego rozmowy zostaną usunięte z Whilo.",
   "mobile.server.connectors.discord.agentPromptTitle": "Dodać Discord Orchestrator?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Whilo w obszarze roboczym {workspace}.",

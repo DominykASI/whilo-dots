@@ -3,8 +3,7 @@ import type { messages as source } from "../en/onboarding";
 
 export const messages = {
   "onboarding.readFailed.title": "تعذّر على Whilo قراءة إعدادك.",
-  "onboarding.readFailed.description":
-    "لم تتغير بياناتك المحلية. أعد المحاولة. إذا استمرت المشكلة، فأعد إعداد Whilo.",
+  "onboarding.readFailed.description": "لم تتغير بياناتك المحلية. أعد المحاولة. إذا استمرت المشكلة، فأعد إعداد Whilo.",
   "onboarding.readFailed.setUpAgain": "إعادة الإعداد",
   "onboarding.setup.saveFailed": "تعذّر على Whilo حفظ إعدادك المحلي.",
   "onboarding.setup.verifyFailed": "تعذّر على Whilo التحقق من هذه الدعوة.",
@@ -27,7 +26,7 @@ export const messages = {
   "onboarding.setup.defaultProvider": "المزوّد الافتراضي",
   "onboarding.setup.defaultProviderHint": "يُستخدم للوكلاء المحليين الجدد. يمكنك تغييره لكل وكيل لاحقًا.",
   "onboarding.setup.invitation": "دعوة المضيف",
-  "onboarding.setup.invitationPlaceholder": "الصق رابط دعوة https://openbot.run/join",
+  "onboarding.setup.invitationPlaceholder": "الصق رابط دعوة https://whilo.onerall.com/join",
   "onboarding.setup.otherInvitation": "استخدام دعوة أخرى",
   "onboarding.setup.joinNote": "ستنضم باسم {email}. تعمل دعوات البريد الإلكتروني فقط للعنوان الذي تلقّاها.",
   "onboarding.setup.connect": "الاتصال بالمضيف",

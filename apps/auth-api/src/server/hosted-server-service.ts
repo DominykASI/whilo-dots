@@ -48,6 +48,7 @@ import {
   verifyBoatWebhookSignature,
 } from "./boat-client";
 import { constantTimeEqual, deriveSecret, hmacSha256, randomToken, sha256 } from "./crypto";
+import { BASE_HOSTED_TEMPLATE, hostedBaseSetupScript } from "./hosted-base-setup";
 import type { RemoteFailure } from "./remote-control-plane";
 import { PERSISTENT_SESSION_EXPIRES_AT } from "./session-policy";
 import type { AuthUser, WorkerBindings } from "./types";
@@ -164,6 +165,9 @@ export type HostedServerBindings = Pick<
   | "HOSTED_SERVERS_MAX_PER_ACCOUNT"
   | "HOSTED_SERVERS_DEVELOPER_KEY"
   | "HOSTED_SERVER_TEMPLATE"
+  | "HOSTED_SERVER_AUTH_API_URL"
+  | "HOSTED_SERVER_APPIMAGE_URL"
+  | "HOSTED_SERVER_APPIMAGE_SHA256"
   | "BOAT_API_KEY"
   | "BOAT_WEBHOOK_SECRET"
   | "REMOTE_TICKET_PRIVATE_JWK"
@@ -312,6 +316,8 @@ export class HostedServerService {
 
   readonly #boat: BoatClient | null;
   readonly #template: string | null;
+  /** The base-sandbox setup script, or null when a configured value is not safe to send to boat. */
+  readonly #baseSetup: string | null;
   readonly #ticketKey: string | null;
   readonly #webhookSecret: string | null;
   #claimSecret: string | null = null;
@@ -329,6 +335,13 @@ export class HostedServerService {
     const apiKey = bindings.BOAT_API_KEY?.trim() || null;
     this.#boat = apiKey ? new BoatClient({ apiKey, fetch: options.fetch }) : null;
     this.#template = bindings.HOSTED_SERVER_TEMPLATE?.trim() || null;
+    // Built for every mode: a row that stored `base` as its provider template keeps it after the
+    // Worker binding changes, and its retries still send the base request.
+    this.#baseSetup = hostedBaseSetupScript({
+      appImageUrl: bindings.HOSTED_SERVER_APPIMAGE_URL,
+      appImageSha256: bindings.HOSTED_SERVER_APPIMAGE_SHA256,
+      authApiUrl: bindings.HOSTED_SERVER_AUTH_API_URL,
+    });
     this.#webhookSecret = bindings.BOAT_WEBHOOK_SECRET?.trim() || null;
     this.#ticketKey = bindings.REMOTE_TICKET_PRIVATE_JWK?.trim() || null;
     this.#enabled =
@@ -1780,15 +1793,20 @@ export class HostedServerService {
     const template = this.#template;
     const secret = yield* this.#claimKey();
     // Thrown before the row changes, so the webhook retry or the cron provisions it later.
-    if (!boat || !template || !secret) {
+    if (
+      !boat ||
+      !template ||
+      !secret ||
+      ((row.provider_template ?? template) === BASE_HOSTED_TEMPLATE && this.#baseSetup === null)
+    ) {
       return yield* new HostedServerServiceError(403, "hosting_unavailable", "Hosted servers are not available.");
     }
+    // A retry sends the request of the first attempt, also after a deploy that changed the template.
+    const from = row.provider_template ?? template;
     // The claim works from now, so its lifetime counts from the start of the sandbox, not from the payment page.
     // A VM that signed in during a lost attempt keeps its session, and the claim stays spent.
     const claim = yield* hostedClaim(secret, row.server_id).pipe(Effect.mapError(hostedFailure));
     const claimHash = yield* sha256(claim).pipe(Effect.mapError(hostedFailure));
-    // A retry sends the request of the first attempt, also after a deploy that changed the template.
-    const from = row.provider_template ?? template;
     const now = dependencies.now();
     const claimed = yield* hostedCall(() =>
       dependencies.database
@@ -1805,7 +1823,7 @@ export class HostedServerService {
         .run(),
     );
     if (claimed.meta.changes !== 1) return;
-    const request = createRequest(row, from, claim);
+    const request = createRequest(row, from, claim, this.#baseSetup);
     return yield* Effect.gen({ self: this }, function* () {
       // The same idempotency key and request body make a retry safe: boat returns the sandbox that it made.
       const sandbox = yield* boat.createSandbox(request).pipe(
@@ -2633,12 +2651,14 @@ export class HostedServerService {
     const providerTemplate = row.provider_template;
     const boat = dependencies.boat;
     const secret = yield* this.#claimKey();
-    if (!boat || !secret || !providerTemplate) return null;
+    if (!boat || !secret || !providerTemplate || (providerTemplate === BASE_HOSTED_TEMPLATE && !this.#baseSetup))
+      return null;
     return yield* Effect.gen({ self: this }, function* () {
       const request = createRequest(
         row,
         providerTemplate,
         yield* hostedClaim(secret, row.server_id).pipe(Effect.mapError(hostedFailure)),
+        this.#baseSetup,
       );
       return (yield* boat.createSandbox(request)).id;
     }).pipe(
@@ -2801,14 +2821,18 @@ function summary(row: HostedServerRow): HostedServerSummary {
  * the row says so: from a create or a start of a VM that never signed in, until it expires.
  */
 /** The create request of a server. Each attempt sends the same one, so boat can return a sandbox that it made. */
-function createRequest(row: HostedServerRow, from: string, claim: string) {
+function createRequest(row: HostedServerRow, from: string, claim: string, baseSetupScript: string | null) {
+  // `base` is not a snapshot name: boat makes a base sandbox and runs the bootstrap instead of the
+  // template's env handoff. The stored provider template keeps the retries on the same request.
+  const base = from === BASE_HOSTED_TEMPLATE;
   return {
     type: row.size,
-    from,
+    from: base ? null : from,
     // The claim is the only secret that the VM gets. It works for a short time after its first use, and expires.
     env: { OPENBOT_HOSTED_CLAIM: claim, OPENBOT_HOSTED_HOST_ID: row.server_id },
     ttlSeconds: LEASE_TTL_SECONDS,
     idempotencyKey: row.server_id,
+    ...(base && baseSetupScript !== null ? { setupScript: baseSetupScript } : {}),
   };
 }
 

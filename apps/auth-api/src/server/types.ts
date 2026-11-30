@@ -113,8 +113,13 @@ export interface WorkerBindings {
   HOSTED_SERVERS_DEVELOPER_KEY?: string;
   /** At most this many hosted servers per account. Absent or invalid uses the server default. */
   HOSTED_SERVERS_MAX_PER_ACCOUNT?: string;
-  /** The boat named snapshot that new hosted servers start from. */
+  /** The boat named snapshot that new hosted servers start from. `base` makes a base sandbox instead. */
   HOSTED_SERVER_TEMPLATE?: string;
+  /** The account server a base sandbox signs in to. Absent uses https://api.whilo.onerall.com. */
+  HOSTED_SERVER_AUTH_API_URL?: string;
+  /** The AppImage a base sandbox installs first. Absent uses the pinned release in hosted-base-setup. */
+  HOSTED_SERVER_APPIMAGE_URL?: string;
+  HOSTED_SERVER_APPIMAGE_SHA256?: string;
   BOAT_API_KEY?: string;
   BOAT_WEBHOOK_SECRET?: string;
   /** An OpenPanel server client and its write-only secret, for account events. Set only in production. */

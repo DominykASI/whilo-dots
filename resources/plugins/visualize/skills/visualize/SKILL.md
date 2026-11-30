@@ -109,8 +109,8 @@ Choose the smallest composition that fits.
 
 ### UI mockups
 
-- For alternative designs of the same component or screen, read [Variant carousel](tweak.md#variant-carousel), even when design controls are not requested. Use descriptive variant names without numeric or ordinal prefixes (for example, `Compact`, never `01 · Compact`); the carousel already displays the count.
-- Include a few thoughtfully chosen design alternatives whenever they would help the user explore a mockup, without waiting for the user to ask. Read [tweak.md](tweak.md) and bind useful options with the host-provided `Tweak` helper. Keep ordinary mockup interactions local; do not add design controls to charts, explainers, or simulations unless requested. Do not render a second controls panel or open annotation mode automatically.
+- For alternative designs of the same component or screen, read the Variant carousel section of `tweak.md`, even when design controls are not requested. Use descriptive variant names without numeric or ordinal prefixes (for example, `Compact`, never `01 · Compact`); the carousel already displays the count.
+- Include a few thoughtfully chosen design alternatives whenever they would help the user explore a mockup, without waiting for the user to ask. Read `tweak.md` and bind useful options with the host-provided `Tweak` helper. Keep ordinary mockup interactions local; do not add design controls to charts, explainers, or simulations unless requested. Do not render a second controls panel or open annotation mode automatically.
 - "In the widget" means the in-conversation visualization, not a widget inside the depicted product.
 - Use product and platform context already available in the conversation; don't search the project to render a mockup. Match the product's chrome, navigation, typography, colors, and content. If its design is unavailable, infer one from the platform and request.
 - NEVER use visualization CSS variables or utility classes inside a mockup (for example, `--card`, `--font-size-base`, `.card`, or `.btn`). Define root-scoped, product-specific colors, typography, surfaces, and controls instead. This rule overrides all general visualization guidance.
@@ -122,7 +122,7 @@ Choose the smallest composition that fits.
 
 ### Calendar
 
-- Use the bundled compact `<viz-calendar>` for a day schedule. Read [Calendar](widgets/calendar.md) and start from the [example](examples/calendar.html). Supply verified dates and events; the component handles durations, overlap lanes, and responsive layout. Short blocks show the title; hover, focus, or tap reveals the full title, time, and detail. Do not stretch the schedule to fit secondary text or wrap the element in another card.
+- Use the bundled compact `<viz-calendar>` for a day schedule. Read `widgets/calendar.md` and start from `examples/calendar.html`. Supply verified dates and events; the component handles durations, overlap lanes, and responsive layout. Short blocks show the title; hover, focus, or tap reveals the full title, time, and detail. Do not stretch the schedule to fit secondary text or wrap the element in another card.
 
 ### Interactive explainer or simulation
 

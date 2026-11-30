@@ -2091,8 +2091,7 @@ fieldset.wfn-picker-group {
   outline-offset: var(--wfn-select-gap);
   transition-property: box-shadow, outline-color, min-height, height;
   transition-duration:
-    var(--whilo-duration-hover), var(--whilo-duration-hover), var(--whilo-duration-slow),
-    var(--whilo-duration-slow);
+    var(--whilo-duration-hover), var(--whilo-duration-hover), var(--whilo-duration-slow), var(--whilo-duration-slow);
   transition-timing-function: var(--whilo-ease-out);
 }
 

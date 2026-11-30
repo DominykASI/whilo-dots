@@ -4,7 +4,6 @@ import { createWhiloLogger } from "@whilo/logging";
 import { Effect } from "effect";
 import type { DynamicToolCallParams } from "../protocol";
 import { requestedRuntime, requestedToolModel } from "./model-tools";
-import type { OpenBotToolRouterHooks } from "./whilo-tool-router";
 import {
   profileToolErrorMessage,
   restrictionInput,
@@ -13,6 +12,7 @@ import {
 } from "./profile-tools";
 import { type WhiloToolResponse, whiloToolResult } from "./routine-tools";
 import { ToolOperationFailed, toolStep } from "./tool-operation";
+import type { OpenBotToolRouterHooks } from "./whilo-tool-router";
 
 const logger = createWhiloLogger("update-agents-tool");
 

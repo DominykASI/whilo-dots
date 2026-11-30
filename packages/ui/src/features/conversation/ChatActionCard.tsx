@@ -1,5 +1,5 @@
-import { Button, Check, ChevronRight, Spinner, TriangleAlert } from "@whilo/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, Check, ChevronRight, Spinner, TriangleAlert } from "@whilo/ui";
 import { createUniqueId, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 

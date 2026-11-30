@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { serializeChatTagReference } from "@whilo/contracts/chat-tag-references";
 import { canAdministerServer, type MarketplaceAgentDetail, type MarketplaceSkillDetail } from "@whilo/contracts/ipc";
-import { useQuery } from "@tanstack/react-query";
 import * as Crypto from "expo-crypto";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";

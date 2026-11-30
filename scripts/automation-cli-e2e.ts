@@ -266,14 +266,9 @@ try {
   });
   await check("a wrong command line exits 2", ["run", "Ada"], 2, (run) => run.stderr.includes("Usage:"));
   const oldUrl = readFileSync(join(root, "url"), "utf8");
-  await check(
-    "run --wait continues after Whilo restarts",
-    ["run", "Ada", "restart", "--wait", "--json"],
-    0,
-    (run) => {
-      return parsed(run).status === "completed" && readFileSync(join(root, "url"), "utf8") !== oldUrl;
-    },
-  );
+  await check("run --wait continues after Whilo restarts", ["run", "Ada", "restart", "--wait", "--json"], 0, (run) => {
+    return parsed(run).status === "completed" && readFileSync(join(root, "url"), "utf8") !== oldUrl;
+  });
   await restarted;
   const newToken = readFileSync(join(root, "token"), "utf8").trim();
   await check("set-account changes the account", ["agent", "set-account", "Ada", "a0123456789abcdef"], 0, (run) => {

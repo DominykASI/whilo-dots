@@ -350,8 +350,7 @@ export const messages = defineMessages("error.provider", {
   "error.provider.accountUsesKey":
     "This {provider} account uses the saved API key and has no sign-in. Change the key in Server settings → Providers.",
   "error.provider.accountInUse": "An agent on this account is working. Try again when the agent stops.",
-  "error.provider.accountsReadOnly":
-    "The saved provider accounts cannot be read. Update Whilo before you change them.",
+  "error.provider.accountsReadOnly": "The saved provider accounts cannot be read. Update Whilo before you change them.",
   "error.provider.accountSignedOut": "This {provider} account is signed out. Sign in again.",
   "error.provider.sessionSettingUnavailable": "This setting is not available in the current provider session.",
   "error.provider.sessionSettingInvalid": "This value is not available for the setting.",

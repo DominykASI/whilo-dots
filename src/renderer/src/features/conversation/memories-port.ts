@@ -7,8 +7,8 @@ import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type {
   AgentMemorySelectionState,
   MemoryEntry,
-  WhiloDesktopApi,
   SetAgentMemoryInclusionInput,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 
 export interface MemoriesPort {

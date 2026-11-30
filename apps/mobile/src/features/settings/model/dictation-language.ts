@@ -1,5 +1,5 @@
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /** Follow the phone's language list. Any other value is a locale the recognizer listed. */
 export const AUTOMATIC_DICTATION_LANGUAGE = "automatic";

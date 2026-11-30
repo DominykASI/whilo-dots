@@ -1,5 +1,5 @@
-import { PlatformLogo } from "@whilo/brand";
 import { Link } from "@tanstack/solid-router";
+import { PlatformLogo } from "@whilo/brand";
 import { createTrackedEffect, For, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import {

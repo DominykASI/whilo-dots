@@ -10,8 +10,7 @@ export const messages = {
   "sitePage.join.title": "Bir Whilo sunucusuna katıl",
   "sitePage.join.description": "Özel bir sunucu davetini Whilo'ta açın.",
   "sitePage.join.eyebrow": "Özel davet",
-  "sitePage.join.intro":
-    "Bu daveti Whilo'ta açın. Uygulama sunucuyu kontrol eder ve bağlanmadan önce onayınızı ister.",
+  "sitePage.join.intro": "Bu daveti Whilo'ta açın. Uygulama sunucuyu kontrol eder ve bağlanmadan önce onayınızı ister.",
   "sitePage.join.invalid": "Bu davet bağlantısı geçerli değil veya eksik. Sunucu sahibinden yeni bir davet isteyin.",
   "sitePage.join.open": "Whilo'u aç",
   "sitePage.join.browser": "Tarayıcıda aç",
@@ -87,11 +86,14 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Daha büyük sunucular, {count} üyeden fazlası veya ihtiyacınız olan her şey. Kurumsal destekle.",
   "sitePage.pricing.enterprise.contact": "Satış ekibine ulaşın",
-  "sitePage.pricing.unavailable": "Ödemeler henüz kullanılamıyor. Bu sayfa, ödemeler kullanılabilir olduğunda fiyatları yeniden gösterecek.",
+  "sitePage.pricing.unavailable":
+    "Ödemeler henüz kullanılamıyor. Bu sayfa, ödemeler kullanılabilir olduğunda fiyatları yeniden gösterecek.",
   "sitePage.billing.pendingTitle": "Ödeme sürüyor",
-  "sitePage.billing.pendingBody": "Ödemenizi onaylıyoruz. Bu biraz sürebilir. Sunucunuzu görmek için Whilo'ya dönün veya bekleyip tekrar deneyin.",
+  "sitePage.billing.pendingBody":
+    "Ödemenizi onaylıyoruz. Bu biraz sürebilir. Sunucunuzu görmek için Whilo'ya dönün veya bekleyip tekrar deneyin.",
   "sitePage.billing.unavailableTitle": "Ödemeler kullanılamıyor",
-  "sitePage.billing.unavailableBody": "Ödeme hizmeti henüz kurulmadı, bu yüzden hiçbir şeyi onaylayamıyoruz. Hiçbir ücret alınmadı. Whilo'ya dönün.",
+  "sitePage.billing.unavailableBody":
+    "Ödeme hizmeti henüz kurulmadı, bu yüzden hiçbir şeyi onaylayamıyoruz. Hiçbir ücret alınmadı. Whilo'ya dönün.",
   "sitePage.marketplace.agents.title": "Ajanlar — Whilo Pazaryeri",
   "sitePage.marketplace.agents.description":
     "Başkalarının Whilo'ta yaptığı ajanlar. Birini becerileri ve rutinleriyle birlikte Whilo'a ekle.",
@@ -134,8 +136,7 @@ export const messages = {
     "Başka bir Whilo kullanıcısı yaptı. Whilo yayınlanmadan önce inceledi. Eklendiğinde senin adına işlem yapabilir.",
   "sitePage.marketplace.trust.agentPending":
     "Yapan kişi, Whilo incelemeden önce paylaştı. Eklendiğinde senin adına işlem yapabilir.",
-  "sitePage.marketplace.trust.skillReviewed":
-    "Başka bir Whilo kullanıcısı yaptı. Whilo yayınlanmadan önce inceledi.",
+  "sitePage.marketplace.trust.skillReviewed": "Başka bir Whilo kullanıcısı yaptı. Whilo yayınlanmadan önce inceledi.",
   "sitePage.marketplace.source.verified": "Whilo tarafından doğrulandı",
   "sitePage.marketplace.source.reviewed": "Whilo tarafından incelendi",
   "sitePage.marketplace.source.pending": "Henüz incelenmedi",

@@ -1,8 +1,4 @@
-import {
-  type AgentMemoryLimitPreference,
-  DEFAULT_AGENT_MEMORY_LIMIT,
-  isAgentMemoryLimit,
-} from "@whilo/contracts/ipc";
+import { type AgentMemoryLimitPreference, DEFAULT_AGENT_MEMORY_LIMIT, isAgentMemoryLimit } from "@whilo/contracts/ipc";
 import { isDynamicRecord } from "@whilo/contracts/runtime-values";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";

@@ -5,8 +5,8 @@ import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type {
   AgentSummary,
   AgentTemplateSkill,
-  InstalledSkill,
   InstallBundledInput,
+  InstalledSkill,
   InstallSkillInput,
   MarketplaceAgentSkill,
   MarketplaceSkillDetail,
@@ -521,7 +521,6 @@ export class SkillMarketplaceService {
       yield* this.refreshAgentRuntime(input.agentId).pipe(toSkillMarketplaceFailure);
     });
   }
-
 
   /** Installs every skill of a bundled plugin into the agent's workspace, as lock entries. */
   installBundled(input: InstallBundledInput): Effect.Effect<void, SkillMarketplaceFailure> {

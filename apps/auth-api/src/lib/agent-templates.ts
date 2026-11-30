@@ -1,6 +1,6 @@
+import { createServerFn } from "@tanstack/solid-start";
 import { isAgentTemplateId } from "@whilo/contracts/agent-template-links";
 import type { AgentTemplateDetail } from "@whilo/contracts/ipc";
-import { createServerFn } from "@tanstack/solid-start";
 import { runApiEffect } from "../server/effect-runtime";
 
 /**

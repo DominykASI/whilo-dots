@@ -1,3 +1,4 @@
+import { isDynamicRecord } from "@whilo/contracts/runtime-values";
 import {
   isWhiloMode,
   WHILO_MODE_ATTRIBUTE,
@@ -30,7 +31,8 @@ const [mode, setMode] = createSignal<WhiloExperienceMode>(readMode());
 
 if (typeof window !== "undefined") {
   window.addEventListener(WHILO_MODE_EVENT, (event) => {
-    const next = (event as CustomEvent<{ mode?: WhiloExperienceMode }>).detail?.mode;
+    const detail = event instanceof CustomEvent ? event.detail : undefined;
+    const next = isDynamicRecord(detail) ? detail.mode : undefined;
     if (isWhiloMode(next)) setMode(next);
   });
 }

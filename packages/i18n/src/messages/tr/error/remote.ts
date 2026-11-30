@@ -62,8 +62,7 @@ export const messages = {
   "error.remote.localServerRemove": "Yerel sunucu kaldırılamaz.",
   "error.remote.desktopSetupHostUpdate":
     "Uzak masaüstü kurulumunu kontrol etmek için ana makinedeki Whilo'u güncelleyin.",
-  "error.remote.desktopTestHostUpdate":
-    "Uzak masaüstü kurulumunu test etmek için ana makinedeki Whilo'u güncelleyin.",
+  "error.remote.desktopTestHostUpdate": "Uzak masaüstü kurulumunu test etmek için ana makinedeki Whilo'u güncelleyin.",
   "error.remote.viewerProxyUnavailable": "Yerel uzak görüntüleyici vekili kullanılamıyor.",
   "error.remote.viewerTransportInvalid": "Uzak görüntüleyici iletimi geçersiz.",
   "error.remote.viewerProxyNoPort": "Yerel uzak görüntüleyici vekili bir bağlantı noktası alamadı.",

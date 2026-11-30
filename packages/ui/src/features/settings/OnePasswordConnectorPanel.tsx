@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { OnePasswordConnectorStatus, OnePasswordSetup } from "@whilo/contracts/ipc";
 import {
   Button,
@@ -18,7 +19,6 @@ import {
   SettingsSection,
   Text,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import { OnePasswordMark } from "./brand-marks";

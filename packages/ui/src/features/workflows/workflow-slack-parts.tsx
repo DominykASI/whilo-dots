@@ -5,6 +5,7 @@
  * ones.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_SLACK_ACTIONS,
   WORKFLOW_SLACK_EMOJI,
@@ -17,7 +18,6 @@ import {
 } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { AtSign, CirclePlus, Hash, Megaphone, MessageSquare, MessageSquareReply, Zap } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { SlackMark } from "../settings/brand-marks";

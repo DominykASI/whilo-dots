@@ -53,8 +53,7 @@ export const messages = defineMessages("error.workflow", {
   "error.workflow.githubNotConnected": "Connect GitHub on the computer that runs this workflow.",
   "error.workflow.githubNoAccess":
     "The Whilo GitHub App cannot see this repository or item. Open GitHub and give it access.",
-  "error.workflow.githubNoWrite":
-    "The Whilo GitHub App cannot change this repository. Open GitHub and give it access.",
+  "error.workflow.githubNoWrite": "The Whilo GitHub App cannot change this repository. Open GitHub and give it access.",
   "error.workflow.githubLocked": "This conversation is locked on GitHub.",
   "error.workflow.githubRefused": "GitHub refused the change: {detail}",
   "error.workflow.githubUnreachable": "Whilo could not reach GitHub. Run the step again.",

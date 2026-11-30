@@ -4,15 +4,13 @@ import type { messages as source } from "../../en/mobile/link";
 export const messages = {
   "mobile.link.connectFailed": "Whilo nie mógł się połączyć. Spróbuj ponownie.",
   "mobile.link.invite.signInTitle": "Zaloguj się, aby dołączyć do tego serwera",
-  "mobile.link.invite.signInDescription":
-    "Zeskanuj kod QR w Whilo na komputerze. Potem możesz przejrzeć zaproszenie.",
+  "mobile.link.invite.signInDescription": "Zeskanuj kod QR w Whilo na komputerze. Potem możesz przejrzeć zaproszenie.",
   "mobile.link.invite.cancel": "Anuluj zaproszenie",
   "mobile.link.pairing.title": "Połącz ten telefon",
   "mobile.link.pairing.alreadySignedIn":
     "Logowanie jest już aktywne. Wyloguj się w Ustawieniach, zanim połączysz inne konto.",
   "mobile.link.pairing.description": "Kontynuuj tylko wtedy, gdy ten link Mobile Connect pochodzi z twojego komputera.",
-  "mobile.link.pairing.accountService":
-    "Ten link łączy z usługą kont pod adresem {origin}, a nie z usługą kont Whilo.",
+  "mobile.link.pairing.accountService": "Ten link łączy z usługą kont pod adresem {origin}, a nie z usługą kont Whilo.",
   "mobile.link.pairing.connect": "Połącz",
   "mobile.link.plugin.title": "Otwórz stronę wtyczki",
   "mobile.link.plugin.description": "Zobacz tę wtyczkę na stronie Whilo.",

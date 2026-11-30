@@ -13,8 +13,8 @@ import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpServerError, McpServerStore } from "../src/backend/mcp-server-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/mcp-server-unreadable-row-e2e");
 const HEADER_SECRET = "header-secret-5e19c3";

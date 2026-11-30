@@ -143,10 +143,8 @@ export const messages = {
   "error.team.adminRequired": "管理者のアクセス権が必要です。",
   "error.team.ownerRequired": "この操作ができるのはこのサーバーのオーナーだけです。",
   "error.team.requestTooLarge": "リクエストの本文が大きすぎます。",
-  "error.team.signInRelayUnsupported":
-    "このサーバーはサインインを中継できません。ホストの Whilo を更新してください。",
-  "error.team.connectorsUnsupported":
-    "このサーバーの接続はここから管理できません。ホストの Whilo を更新してください。",
+  "error.team.signInRelayUnsupported": "このサーバーはサインインを中継できません。ホストの Whilo を更新してください。",
+  "error.team.connectorsUnsupported": "このサーバーの接続はここから管理できません。ホストの Whilo を更新してください。",
   "error.team.discordAccessUnsupported":
     "このサーバーでは Discord のロールを設定できません。サーバーの Whilo を更新してください。",
   "error.team.connectorPageRefused": "サーバーが Whilo で開かないページを送信しました。",

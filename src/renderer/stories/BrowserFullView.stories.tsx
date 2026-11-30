@@ -1,9 +1,4 @@
-import type {
-  BrowserControlSession,
-  BrowserDockIsland,
-  BrowserLiveViewEvent,
-  BrowserTab,
-} from "@whilo/contracts/ipc";
+import type { BrowserControlSession, BrowserDockIsland, BrowserLiveViewEvent, BrowserTab } from "@whilo/contracts/ipc";
 import { BrowserDock } from "@whilo/ui/features/browser/BrowserDock";
 import BrowserFullView from "@whilo/ui/features/browser/BrowserFullView";
 import type { BrowserViewRuntime } from "@whilo/ui/features/browser/BrowserLiveView";

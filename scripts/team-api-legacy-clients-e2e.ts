@@ -82,8 +82,8 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 

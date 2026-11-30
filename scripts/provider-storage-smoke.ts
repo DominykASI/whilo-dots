@@ -9,7 +9,6 @@ import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GrokAgentClient } from "../src/backend/grok-client";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import {
   decodeAccountReadResult,
   decodeModelListResponse,
@@ -19,6 +18,7 @@ import {
   getRecord,
   getString,
 } from "../src/backend/protocol";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const EXPECTED = "WHILO_SQLITE_SMOKE_OK";
 const root = await mkdtemp(join(tmpdir(), "whilo-provider-storage-smoke-"));

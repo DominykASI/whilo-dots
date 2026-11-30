@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentTask, DraftAttachment } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import {
@@ -43,7 +44,6 @@ import {
 } from "@whilo/ui/features/conversation/VoiceRecordingMorph";
 import { useText } from "@whilo/ui/text";
 import { prefersReducedMotion } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { TasksEmptyBoard, TasksEmptyPitch } from "./TasksEmpty";
 

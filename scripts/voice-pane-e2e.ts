@@ -21,7 +21,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import type { WhiloDesktopApi, StoredFileRow } from "@whilo/contracts/ipc";
+import type { StoredFileRow, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { createWhiloLogger } from "@whilo/logging";
 import { ANALYTICS_GENERATIONS } from "@whilo/telemetry";
 import type { Page } from "playwright-core";
@@ -381,8 +381,7 @@ try {
   if (recording) {
     // A Storage row has a message id only for a thread placement, so find the message by its recording.
     const page = await host.evaluate(
-      (id) =>
-        window.whilo.agent.readConversationPage({ agentId: id, anchor: { type: "latest" }, limit: 20 }, "local"),
+      (id) => window.whilo.agent.readConversationPage({ agentId: id, anchor: { type: "latest" }, limit: 20 }, "local"),
       AGENT_ID,
     );
     const message = page.messages.find((candidate) => candidate.voiceRecording?.id === recording.id);

@@ -11,7 +11,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { ConversationPage, WhiloDesktopApi, QueueDeliveryStatus } from "@whilo/contracts/ipc";
+import type { ConversationPage, QueueDeliveryStatus, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { createWhiloLogger } from "@whilo/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";

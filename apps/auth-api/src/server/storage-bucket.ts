@@ -10,7 +10,14 @@ export function storageBucket(bucket: R2Bucket | undefined, binding: string): R2
   const unavailable = () => {
     throw new StorageUnavailableError(binding);
   };
-  return { get: unavailable, put: unavailable, delete: unavailable, head: unavailable, list: unavailable } as unknown as R2Bucket;
+  return {
+    get: unavailable,
+    put: unavailable,
+    delete: unavailable,
+    head: unavailable,
+    list: unavailable,
+    // biome-ignore lint/nursery/noUnsafeTypeAssertion: the stub implements every R2Bucket member by throwing StorageUnavailableError.
+  } as unknown as R2Bucket;
 }
 
 /** R2 is off on this deployment, so a route that needs a bucket answers `503` rather than `500`. */

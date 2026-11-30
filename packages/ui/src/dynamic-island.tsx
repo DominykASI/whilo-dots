@@ -1,5 +1,5 @@
-import type { DynamicIslandNotchSize } from "@whilo/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { DynamicIslandNotchSize } from "@whilo/contracts/ipc";
 import { createEffect, createSignal, createUniqueId, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { computedBlur, computedScale, type Spring, springKeyframes } from "./spring-motion";
 import { useText } from "./text";

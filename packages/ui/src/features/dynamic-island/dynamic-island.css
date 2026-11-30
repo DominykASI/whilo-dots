@@ -308,8 +308,7 @@
   filter: none;
   transform: scale(0.92);
   transition-duration:
-    var(--whilo-duration-normal), var(--whilo-duration-island-content-exit),
-    var(--whilo-duration-island-content-exit);
+    var(--whilo-duration-normal), var(--whilo-duration-island-content-exit), var(--whilo-duration-island-content-exit);
   transition-timing-function:
     var(--whilo-ease-out), var(--dynamic-island-shared-ease), var(--dynamic-island-shared-ease);
 }

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   analyticsRange,
   type ClientAgentSummary,
@@ -31,7 +32,6 @@ import {
 } from "@whilo/ui/features/usage/usage-format";
 import { useText } from "@whilo/ui/text";
 import { errorReference } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, onSettled, Show } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { type UsagePort, usagePort } from "./usage-port";

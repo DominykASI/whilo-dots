@@ -21,8 +21,8 @@ import { ChannelStore } from "../src/backend/channel-store";
 import { databaseRows, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const NOW = new Date("2035-01-01T00:01:00.000Z");

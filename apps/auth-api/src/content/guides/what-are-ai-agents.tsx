@@ -106,9 +106,9 @@ export function WhatAreAIAgents() {
 
       <h2>AI Agents in Whilo</h2>
       <p>
-        Whilo gives each agent a role, workspace, and conversation. Agents can hand work and files to one another
-        while the project stays together. Whilo organizes the work around the connected provider; that provider still
-        handles the model requests.
+        Whilo gives each agent a role, workspace, and conversation. Agents can hand work and files to one another while
+        the project stays together. Whilo organizes the work around the connected provider; that provider still handles
+        the model requests.
       </p>
       <p>
         Whilo is local-first, but that does not necessarily mean the model runs on your computer. The workspace can be

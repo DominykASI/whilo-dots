@@ -141,8 +141,7 @@
 
 .integration-wizard-logos[data-link="broken"] .integration-wizard-link {
   background:
-    radial-gradient(circle, var(--whilo-border-strong) 0 1px, var(--whilo-transparent) 1.5px) 0 50% / 8px 2px
-    repeat-x;
+    radial-gradient(circle, var(--whilo-border-strong) 0 1px, var(--whilo-transparent) 1.5px) 0 50% / 8px 2px repeat-x;
   animation: none;
 }
 

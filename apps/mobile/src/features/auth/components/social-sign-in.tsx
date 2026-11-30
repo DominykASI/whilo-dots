@@ -147,7 +147,10 @@ export function SocialSignInRow({ social, reduced }: { social: SocialSignInState
         </GlassDisc>
       </View>
       {note ? (
-        <Animated.View entering={reduced ? undefined : FadeIn.duration(160)} exiting={reduced ? undefined : FadeOut.duration(120)}>
+        <Animated.View
+          entering={reduced ? undefined : FadeIn.duration(160)}
+          exiting={reduced ? undefined : FadeOut.duration(120)}
+        >
           <Typography.Paragraph type="body-xs" style={{ color: colors.muted }}>
             {note}
           </Typography.Paragraph>

@@ -1,7 +1,7 @@
 import { BloubBot } from "@norbert_bodziony/bloub";
+import { render } from "@solidjs/web";
 import { bloubAvatarProfile } from "@whilo/brand/bloub-avatar";
 import type { AvatarColor, AvatarHue } from "@whilo/contracts/ipc";
-import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 
 /**

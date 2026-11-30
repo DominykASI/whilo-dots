@@ -133,16 +133,14 @@ export const messages = {
     "Codex CLI は見つかりましたが、起動できませんでした。新しいターミナルで `codex --version` を実行してください。",
   "error.provider.codexManagedNotStarted":
     "ChatGPT はダウンロード済みですが、起動できませんでした。Whilo でもう一度ダウンロードしてください。",
-  "error.provider.codexMissing":
-    "ChatGPT はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
+  "error.provider.codexMissing": "ChatGPT はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
   "error.provider.claudeOutdated": "Claude Code {version} は古すぎます。Whilo には 2.1.232 以降が必要です。",
   "error.provider.claudeNotStarted": "Claude CLI は見つかりましたが、起動できませんでした。",
   "error.provider.claudeNotStartedHint":
     "Claude CLI は見つかりましたが、起動できませんでした。新しいターミナルで `claude --version` を実行してください。",
   "error.provider.claudeManagedNotStarted":
     "Claude はダウンロード済みですが、起動できませんでした。Whilo でもう一度ダウンロードしてください。",
-  "error.provider.claudeMissing":
-    "Claude はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
+  "error.provider.claudeMissing": "Claude はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
   "error.provider.grokOutdated": "Grok CLI {version} は古すぎます。Whilo には 1.0.5 以降が必要です。",
   "error.provider.grokNotStarted": "Grok CLI は見つかりましたが、起動できませんでした。",
   "error.provider.grokNotStartedHint":
@@ -261,8 +259,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Cursor のアーカイブに予期しないファイルがあります。",
   "error.provider.cursorChecksum": "Cursor ランタイムのチェックサムが一致しません。",
   "error.provider.cursorReleaseShape": "Cursor のリリースの形式が予期しないものです。",
-  "error.provider.cursorMissing":
-    "Cursor はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
+  "error.provider.cursorMissing": "Cursor はダウンロードされていません。続けるには Whilo でダウンロードしてください。",
   "error.provider.cursorNotStarted": "Cursor エージェントは見つかりましたが、バージョンを読み取れません。",
   "error.provider.cursorVersionUnreadable": "Cursor エージェントのバージョンを読み取れません。",
   "error.provider.cursorSignIn": "Cursor を使うには Cursor でサインインするか、CURSOR_API_KEY を設定してください。",
@@ -322,8 +319,7 @@ export const messages = {
     "{provider} は保存された API キーを拒否しました。設定でキーを置き換えるか削除してから、もう一度お試しください。",
   "error.provider.keyProviderNoBalance":
     "保存された API キーの {provider} アカウントに残高がありません。アカウントにクレジットを追加してから、もう一度お試しください。",
-  "error.provider.messageTooLarge":
-    "{limit} MB を超えるメッセージを送信したため、Whilo は {provider} を停止しました。",
+  "error.provider.messageTooLarge": "{limit} MB を超えるメッセージを送信したため、Whilo は {provider} を停止しました。",
   "error.provider.customAgentIdInvalid":
     "エージェント ID には英小文字、数字、`-` のみを使用してください。組み込みプロバイダーの ID は使用できません。",
   "error.provider.customAgentEnvInvalid":

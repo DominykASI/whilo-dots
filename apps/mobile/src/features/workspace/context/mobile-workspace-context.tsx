@@ -1,3 +1,4 @@
+import { replaceEqualDeep, useQueryClient } from "@tanstack/react-query";
 import {
   type AgentEvent,
   type AvatarColor,
@@ -54,10 +55,7 @@ import { ROUTINE_RECOVERY_CAPABILITY } from "@whilo/contracts/team-protocol/rout
 import { ROUTINE_RESULTS_CAPABILITY } from "@whilo/contracts/team-protocol/routine-results-v1";
 import { SERVER_AUDIT_CAPABILITY } from "@whilo/contracts/team-protocol/server-audit-v1";
 import { SHARED_TABLES_CAPABILITY } from "@whilo/contracts/team-protocol/shared-tables-v1";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@whilo/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@whilo/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY } from "@whilo/contracts/team-protocol/sidebar-pins-v1";
 import { SIGN_IN_RELAY_CAPABILITY } from "@whilo/contracts/team-protocol/sign-in-relay-v1";
 import { SKILLS_ADMIN_CAPABILITY } from "@whilo/contracts/team-protocol/skills-admin-v1";
@@ -108,7 +106,6 @@ import {
   type TeamApiRequest,
   uploadAttachmentDraft,
 } from "@whilo/team-client/team-api-requests";
-import { replaceEqualDeep, useQueryClient } from "@tanstack/react-query";
 import { Effect } from "effect";
 import * as Crypto from "expo-crypto";
 import { type PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from "react";

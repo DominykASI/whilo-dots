@@ -3,12 +3,7 @@
  * before it is saved anywhere.
  */
 
-import {
-  applyMcpFlow,
-  type McpAuthValues,
-  type McpKeyFlow,
-  mcpFlowComplete,
-} from "@whilo/contracts/mcp-connect-flows";
+import { applyMcpFlow, type McpAuthValues, type McpKeyFlow, mcpFlowComplete } from "@whilo/contracts/mcp-connect-flows";
 import { Button, ExternalLink, Field, Input, ShieldCheck, Text } from "@whilo/ui";
 import { createMemo, createStore, For, Show } from "solid-js";
 import { useText } from "../../text";

@@ -1,7 +1,6 @@
 // The routines twin of `memories-port.ts`: one settings panel, two owners.
 
 import type {
-  WhiloDesktopApi,
   RoutineFields,
   RoutineLimitPolicy,
   RoutineMissedPolicy,
@@ -11,6 +10,7 @@ import type {
   RoutineRunFields,
   RoutineRunPlace,
   RoutineSchedule,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import type { EventRoutine, EventRoutineOwner, EventRoutineTriggerInput } from "@whilo/contracts/ipc-events";
 import type { EventRoutinesApi, RoutineWebhooksApi } from "./routine-webhooks-api";

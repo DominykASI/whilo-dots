@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AttachmentSummary, AvatarColor, ConversationReaction, InstalledSkill } from "@whilo/contracts/ipc";
 import {
   Bubble,
@@ -9,7 +10,6 @@ import {
   MessageContent,
   MessageHeader,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { children, createMemo, For, Show } from "solid-js";
 import { avatarHeadColor } from "../../bloub-avatar";
 import type { AgentMessage, AgentProfile } from "../../data";

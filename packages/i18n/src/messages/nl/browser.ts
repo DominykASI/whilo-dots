@@ -145,8 +145,7 @@ export const messages = {
   "browser.signIn.reopen": "Inlogvenster openen",
   "browser.signIn.sending": "Versturen naar {server}…",
   "browser.signIn.sent": "Ingelogd bij {site} op {server}",
-  "browser.signIn.notFound":
-    "Whilo heeft geen login voor {site} gevonden. Log in in het venster en kies daarna Klaar.",
+  "browser.signIn.notFound": "Whilo heeft geen login voor {site} gevonden. Log in in het venster en kies daarna Klaar.",
   "browser.signIn.stillSignedOut":
     "{server} toont nog een inlogpagina voor {site}. Rond het inloggen af in het venster.",
   "browser.signIn.failed": "Whilo kon de login niet versturen.",

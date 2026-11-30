@@ -1,5 +1,5 @@
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 const key = "whilo.mobile.live-activities.v1";
 export const useLiveActivitiesPreference = create<{ enabled: boolean; ready: boolean; saving: boolean }>(() => ({

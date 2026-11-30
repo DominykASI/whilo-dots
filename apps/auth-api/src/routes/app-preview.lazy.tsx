@@ -1,6 +1,6 @@
+import { createLazyFileRoute } from "@tanstack/solid-router";
 import { DEFAULT_APP_LANGUAGE } from "@whilo/contracts/app-language";
 import { loadLocale, resolveLocale } from "@whilo/i18n";
-import { createLazyFileRoute } from "@tanstack/solid-router";
 import { createSignal, lazy, onSettled, Show } from "solid-js";
 
 // The demo follows the visitor's language. Its catalogs load with the code, so the demo does not

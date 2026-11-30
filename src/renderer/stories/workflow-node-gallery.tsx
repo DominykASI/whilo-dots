@@ -3,6 +3,7 @@
  * selection, and Delete in a node toolbar removes the node. Ports connect here too.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   BoardProvider,
   createBoard,
@@ -13,7 +14,6 @@ import {
 } from "@whilo/ui/features/workflows/workflow-board";
 import type { WorkflowGitHubCanvas } from "@whilo/ui/features/workflows/workflow-github";
 import type { WorkflowCatalogs } from "@whilo/ui/features/workflows/workflow-model";
-import type { JSX } from "@solidjs/web";
 import { createStore, onCleanup, untrack } from "solid-js";
 import { STEP_ANSWER, STORY_CATALOGS, STORY_IMAGES, STORY_SEED } from "./workflow-story-data";
 

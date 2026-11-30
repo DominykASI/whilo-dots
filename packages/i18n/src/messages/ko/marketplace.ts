@@ -51,7 +51,8 @@ export const messages = {
     one: "{name}을(를) 에이전트 {count}개에서 제거했습니다.",
     other: "{name}을(를) 에이전트 {count}개에서 제거했습니다.",
   },
-  "marketplace.error.pluginsLocalOnly": "이 플러그인은 에이전트 작업 공간을 보관하는 이 컴퓨터에만 설치됩니다. 이 컴퓨터의 에이전트로 전환하세요.",
+  "marketplace.error.pluginsLocalOnly":
+    "이 플러그인은 에이전트 작업 공간을 보관하는 이 컴퓨터에만 설치됩니다. 이 컴퓨터의 에이전트로 전환하세요.",
   "marketplace.plugins.missing": "이 플러그인은 Whilo 카탈로그에 없어요.",
   "marketplace.agents.loadingDetail": "에이전트 상세 정보 불러오는 중…",
   "marketplace.agents.skills": "스킬",

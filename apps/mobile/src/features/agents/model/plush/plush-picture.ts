@@ -1,7 +1,7 @@
+import { ImageFormat, Skia } from "@shopify/react-native-skia";
 import { avatarHeadColor, avatarStyleForSeed } from "@whilo/brand/bloub-avatar";
 import type { AvatarMood } from "@whilo/brand/bloub-avatar-motion";
 import type { AvatarColor, AvatarHue } from "@whilo/contracts/ipc";
-import { ImageFormat, Skia } from "@shopify/react-native-skia";
 import { Directory, File, Paths } from "expo-file-system";
 import { drawFlat, flatGeometryKey, flatRestFrame } from "./flat-draw";
 import { loadPlushArt } from "./plush-assets";

@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { APP_LOGO_COLOR_HEX, APP_LOGO_COLORS, type AppLogoColor } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { Button } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import { useText } from "../../text";
 

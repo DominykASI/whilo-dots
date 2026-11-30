@@ -125,8 +125,8 @@ export function AIAgentsExamples() {
       </p>
 
       <p>
-        Start with one agent. If you later need a second opinion, another Whilo agent can review the saved file or
-        take a separate writing task. Your review remains the final step for important facts, messages, code changes and
+        Start with one agent. If you later need a second opinion, another Whilo agent can review the saved file or take
+        a separate writing task. Your review remains the final step for important facts, messages, code changes and
         publishing.
       </p>
 

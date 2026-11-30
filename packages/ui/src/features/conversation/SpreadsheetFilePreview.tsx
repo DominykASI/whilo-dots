@@ -1,8 +1,4 @@
-import {
-  parseSpreadsheet,
-  SPREADSHEET_MAX_COLUMNS,
-  SPREADSHEET_MAX_ROWS,
-} from "@whilo/contracts/spreadsheet-workbook";
+import { parseSpreadsheet, SPREADSHEET_MAX_COLUMNS, SPREADSHEET_MAX_ROWS } from "@whilo/contracts/spreadsheet-workbook";
 import { Button } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";

@@ -1,5 +1,5 @@
-import { AppLogo } from "@whilo/brand";
 import type { JSX } from "@solidjs/web";
+import { AppLogo } from "@whilo/brand";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 // The site's stylesheet, not the desktop app's. It is imported here rather than in
 // .storybook/preview.tsx because it carries `html`, `body` and `a` rules of its
@@ -116,8 +116,8 @@ export const InTheArticle: Story = {
           </div>
           <div class="post-prose">
             <p>
-              I built Whilo because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder
-              it works in, the history of what it did, and a name you can call it by.
+              I built Whilo because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder it
+              works in, the history of what it did, and a name you can call it by.
             </p>
             <p>
               Four things belong to an agent, and all four survive a restart and a change of model: a workspace, a

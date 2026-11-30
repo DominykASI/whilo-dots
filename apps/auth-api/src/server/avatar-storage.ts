@@ -2,8 +2,8 @@ import { isAvatarMimeType, isValidAvatarImage } from "@whilo/contracts/avatar-im
 import { AVATAR_IMAGE_LIMITS } from "@whilo/contracts/input-limits";
 import { isUuidV4 } from "@whilo/contracts/validation";
 import { Effect, Result, Schema } from "effect";
-import { AuthOperationError, type AuthService, AuthServiceError } from "./auth-service";
 import { WHILO_SITE_URL } from "../lib/site-metadata";
+import { AuthOperationError, type AuthService, AuthServiceError } from "./auth-service";
 import type { AuthUser } from "./types";
 
 export interface StoredAvatarUpload {

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import { Button, ChevronRight, Monitor } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show } from "solid-js";
 import { useText } from "../../text";
 import { HermesLogo } from "./HermesImportView";

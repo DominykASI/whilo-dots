@@ -1,8 +1,8 @@
 import type { ConversationMessage } from "@whilo/contracts/ipc";
 import type { WebRuntimeFactory } from "../features/web-client/web-client-context";
 import type { WebWorkspaceRuntime } from "../features/web-client/web-runtime";
-import { createMockWhilo } from "./mock-whilo";
 import { mockWebRuntimeFor } from "./mock-web-runtime";
+import { createMockWhilo } from "./mock-whilo";
 
 /**
  * The mock host for `bun run perf:web` (`scripts/web-client-perf-e2e.ts`) and

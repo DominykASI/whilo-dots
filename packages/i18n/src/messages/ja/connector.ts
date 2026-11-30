@@ -170,8 +170,7 @@ export const messages = {
   "connector.discord.addAgent": "エージェントを追加",
   "connector.discord.actionFailed": "Discord は変更を受け付けませんでした",
   "connector.discord.workspaceTitle": "Discord サーバー",
-  "connector.discord.workspaceDescription":
-    "チャンネルで @Whilo をメンションします。続けるには Whilo に返信します。",
+  "connector.discord.workspaceDescription": "チャンネルで @Whilo をメンションします。続けるには Whilo に返信します。",
   "connector.discord.disconnectWorkspace": "切断",
   "connector.discord.disconnectAllTitle": "Discord を切断",
   "connector.discord.disconnectAllSummary":
@@ -420,8 +419,7 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "スマートフォンで使われる前に、コードの有効期限が切れました。",
   "connector.whatsapp.failedRefused": "WhatsApp がリンクを拒否しました。数分待ってから、もう一度お試しください。",
   "connector.whatsapp.failedBusy": "別のリンクを実行中です。終わるのを待ってから、もう一度お試しください。",
-  "connector.whatsapp.failedUnavailable":
-    "Whilo は WhatsApp に接続できません。インターネット接続を確認してください。",
+  "connector.whatsapp.failedUnavailable": "Whilo は WhatsApp に接続できません。インターネット接続を確認してください。",
   "connector.whatsapp.tryAgain": "もう一度試す",
   "connector.whatsapp.agentStepTitle": "WhatsApp Orchestrator を追加",
   "connector.whatsapp.agentStepDescription":

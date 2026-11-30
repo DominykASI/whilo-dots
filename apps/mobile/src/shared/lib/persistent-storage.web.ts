@@ -20,7 +20,14 @@ export const WHEN_UNLOCKED_THIS_DEVICE_ONLY = "WHEN_UNLOCKED_THIS_DEVICE_ONLY";
 
 // Namespace compatibility for `SecureStore.SecureStoreOptions` / `SecureStore.WHEN_*` usage.
 export namespace SecureStore {
-  export type SecureStoreOptions = Record<string, unknown>;
+  export interface SecureStoreOptions {
+    keychainService?: string;
+    requireAuthentication?: boolean;
+    requireConfirmation?: boolean;
+    authenticationPrompt?: string;
+    keychainAccessible?: KeychainAccessibilityConstant;
+    accessGroup?: string;
+  }
   export type KeychainAccessibilityConstant = string;
   export const AFTER_FIRST_UNLOCK = "AFTER_FIRST_UNLOCK";
   export const AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY = "AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY";

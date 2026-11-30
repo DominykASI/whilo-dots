@@ -584,9 +584,7 @@ export function createRendererForwarders({
     for (const window of appWindows()) sendToRenderer(window, IPC_ENDPOINTS.linkAccount.changed, status);
   }
 
-  function forwardOnePasswordConnectorStatus(
-    status: import("@whilo/contracts/ipc").OnePasswordConnectorStatus,
-  ): void {
+  function forwardOnePasswordConnectorStatus(status: import("@whilo/contracts/ipc").OnePasswordConnectorStatus): void {
     for (const window of appWindows()) sendToRenderer(window, IPC_ENDPOINTS.onePasswordConnector.changed, status);
   }
 
@@ -622,10 +620,7 @@ export function createRendererForwarders({
     for (const target of appWindows()) sendToRenderer(target, IPC_ENDPOINTS.servers.event, summaries);
   }
 
-  function forwardTeamPresence(
-    serverId: string,
-    snapshot: import("@whilo/contracts/ipc").TeamPresenceSnapshot,
-  ): void {
+  function forwardTeamPresence(serverId: string, snapshot: import("@whilo/contracts/ipc").TeamPresenceSnapshot): void {
     for (const target of appWindows()) {
       sendToRenderer(target, IPC_ENDPOINTS.servers.scopedPresence, { serverId, snapshot });
     }

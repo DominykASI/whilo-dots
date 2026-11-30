@@ -1,6 +1,6 @@
+import { type JSX, Portal } from "@solidjs/web";
 import { Button, ChevronRight } from "@whilo/ui";
 import { cx, prefersReducedMotion } from "@whilo/ui/utils";
-import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, onCleanup, Show, untrack } from "solid-js";
 
 /** Where a settings page puts its parts, when the settings show as a page of the window. */

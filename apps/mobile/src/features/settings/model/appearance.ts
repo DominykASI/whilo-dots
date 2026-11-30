@@ -1,6 +1,6 @@
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { Uniwind } from "uniwind";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 export type Appearance = "system" | "light" | "dark";
 const key = "whilo.mobile.appearance.v1";

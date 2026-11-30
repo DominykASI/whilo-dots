@@ -1,7 +1,7 @@
+import { createFileRoute } from "@tanstack/solid-router";
 import { AppLogo } from "@whilo/brand";
 import { readFirstTouch } from "@whilo/contracts/first-touch";
 import { isDynamicRecord, isOneOf, isString } from "@whilo/contracts/runtime-values";
-import { createFileRoute } from "@tanstack/solid-router";
 import { createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { billingReturnText } from "../../components/transactional/page-text";
 import { TransactionalPage } from "../../components/transactional/TransactionalPage";

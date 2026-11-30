@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@whilo/i18n";
 import {
   Button,
@@ -10,7 +11,6 @@ import {
   ItemTitle,
   SettingsSection,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { DangerZone, type IntegrationStatus, UNKNOWN_STATUS } from "./IntegrationLayout";

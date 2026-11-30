@@ -4,6 +4,7 @@
  * results strip. The control blocks share their choice pills, the toolbar menus and the colours.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { ProviderLogoVariant } from "@whilo/brand";
 import { isKnownAgentProvider } from "@whilo/contracts/agent-providers";
 import { isAgentProviderRef } from "@whilo/contracts/ipc";
@@ -36,7 +37,6 @@ import {
   TriangleAlert,
   Type,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { children, createEffect, createSignal, createStore, For, onSettled, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

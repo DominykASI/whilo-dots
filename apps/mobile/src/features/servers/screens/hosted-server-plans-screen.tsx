@@ -1,7 +1,7 @@
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { type BillingPlanId, siteLimitForPlan } from "@whilo/contracts/billing";
 import type { HostedServerCatalogPlan, HostedServerList, HostedServerSummary } from "@whilo/contracts/hosted-servers";
 import type { MobileTextKey } from "@whilo/i18n/mobile";
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Chip, Skeleton, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

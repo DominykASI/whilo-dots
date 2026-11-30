@@ -55,7 +55,6 @@ import {
   readDevelopmentRemoteDebuggingPort,
   shouldAutoStartHost,
 } from "./development-profile";
-import { migrateUserDataDirectory } from "./user-data-migration";
 import { stopStuckExitAfterLimit } from "./exit-watchdog";
 import { filePreviewPages } from "./file-preview-pages";
 import { hostAllowsTenantLaunch } from "./host-update-coordinator";
@@ -153,6 +152,7 @@ import { TeardownRegistry } from "./teardown-registry";
 import type { TraceFile } from "./trace-file";
 import { setIpcCallObserver } from "./trusted-ipc";
 import { UPDATE_INSTALL_TIMEOUT_MS } from "./update-service";
+import { migrateUserDataDirectory } from "./user-data-migration";
 import { setInitialWindowGlass, setWindowAppearance } from "./window-appearance";
 import { placeWindowButtons } from "./window-buttons";
 
@@ -231,8 +231,7 @@ try {
 const commandLineUserDataDirectory = app.commandLine.getSwitchValue("user-data-dir").trim();
 const developmentProfile = !app.isPackaged ? readDevelopmentProfile(process.env.WHILO_DEV_PROFILE) : null;
 const developmentRemoteRole =
-  !app.isPackaged &&
-  (process.env.WHILO_DEV_REMOTE_ROLE === "host" || process.env.WHILO_DEV_REMOTE_ROLE === "client")
+  !app.isPackaged && (process.env.WHILO_DEV_REMOTE_ROLE === "host" || process.env.WHILO_DEV_REMOTE_ROLE === "client")
     ? process.env.WHILO_DEV_REMOTE_ROLE
     : null;
 const developmentTestClientEnabled = !app.isPackaged && process.env.WHILO_DEV_TEST_CLIENT_ENABLED === "1";

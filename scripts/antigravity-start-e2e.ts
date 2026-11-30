@@ -24,13 +24,13 @@ import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
 import { type AgentCliInfo, ANTIGRAVITY_MANIFEST } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
   requireProviderDriver,
 } from "../src/backend/provider-drivers";
 import { sweepProviderTemp } from "../src/backend/provider-temp";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/antigravity-start-e2e");
 const WAIT_MS = 15_000;

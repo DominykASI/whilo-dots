@@ -1,9 +1,9 @@
+import type { UseQueryResult } from "@tanstack/react-query";
 import type { PasswordManagerStatus } from "@whilo/contracts/ipc";
 import {
   PASSWORD_MANAGERS_KEY_LIMIT,
   PASSWORD_MANAGERS_PASSWORD_LIMIT,
 } from "@whilo/contracts/team-protocol/password-managers-v1";
-import type { UseQueryResult } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { openBrowserAsync } from "expo-web-browser";
 import { Typography } from "heroui-native";

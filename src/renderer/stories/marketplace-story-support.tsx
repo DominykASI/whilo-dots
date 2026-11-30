@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   AVATAR_HUES,
   type ClientAgentSummary,
@@ -25,7 +26,6 @@ import {
 import { McpConnectDialog } from "@whilo/ui/features/settings/McpConnectDialog";
 import type { McpConnectSubject } from "@whilo/ui/features/settings/McpConnectShell";
 import { currentText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, onSettled, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import { MARKETPLACE_PLUGINS } from "../src/features/settings/marketplace-plugin-catalog";

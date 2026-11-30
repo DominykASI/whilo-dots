@@ -46,6 +46,10 @@ import type { MailboxStore } from "../mailbox-store";
 import { agentMcpServers, codexDeferredMcpServers } from "../mcp-provider-shapes";
 import type { MessagingThreads } from "../messaging/messaging-threads";
 import { MESSAGING_OUTBOUND_TOOLS } from "../messaging/messaging-tools";
+import { type AppServerRequest, type DynamicToolCallParams, type DynamicToolResult, isRecord } from "../protocol";
+import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
+import type { StoredStateFailure } from "../stored-state-effects";
+import type { VaultItems } from "../vault-items";
 import {
   ACKNOWLEDGE_REQUEST_ACTIONS,
   acknowledgeRequestToolSchema,
@@ -60,10 +64,6 @@ import {
   saveApiKeyToolSchema,
   sendToChannelToolSchema,
 } from "../whilo-tools";
-import { type AppServerRequest, type DynamicToolCallParams, type DynamicToolResult, isRecord } from "../protocol";
-import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
-import type { StoredStateFailure } from "../stored-state-effects";
-import type { VaultItems } from "../vault-items";
 import {
   handleWorkflowTool,
   WORKFLOW_CHANGE_TOOL_NAMES,
@@ -434,9 +434,7 @@ export class OpenBotToolRouter {
             }
             const result = yield* this.#history.call(scope.agentId, targetThreadId, params.tool, params.arguments).pipe(
               Effect.catch(() => Effect.succeed(whiloToolFailure(sourceText("error.agent.historyUnavailable")))),
-              Effect.catchDefect(() =>
-                Effect.succeed(whiloToolFailure(sourceText("error.agent.historyUnavailable"))),
-              ),
+              Effect.catchDefect(() => Effect.succeed(whiloToolFailure(sourceText("error.agent.historyUnavailable")))),
             );
             const currentScope = this.#conversation.historyScope(params.threadId, client);
             if (!request.signal?.aborted && client.running)
@@ -701,8 +699,7 @@ export class OpenBotToolRouter {
     }
     if (params.tool === "save_api_key") return yield* this.#saveApiKey(apiKeys, agentId, params);
     const parsed = requestApiKeyToolSchema.safeParse(params.arguments);
-    if (!parsed.success)
-      return whiloToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+    if (!parsed.success) return whiloToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     // A key that the Vault has is used as it is: a copy for this agent would not follow a change in the Vault.
     const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
     const vaultKey = keys.find((key) => key.name === parsed.data.name && key.source === "vault");
@@ -734,8 +731,7 @@ export class OpenBotToolRouter {
     const raw = secretKeyArgument.safeParse(params.arguments);
     if (raw.success) registerSecretValue(raw.data.key);
     const parsed = saveApiKeyToolSchema.safeParse(params.arguments);
-    if (!parsed.success)
-      return whiloToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+    if (!parsed.success) return whiloToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const { name, key, notes } = parsed.data;
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     // A person in an external chat is not an Whilo user, and every agent reads a Vault key.

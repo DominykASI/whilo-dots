@@ -93,8 +93,8 @@
 
   /* The stage waits before it shows, so a fast load does not flash the crew. */
   .app-loading-stage {
-    animation: app-loading-enter var(--whilo-duration-overlay) var(--whilo-ease-out)
-      calc(250ms - var(--app-loading-at)) both;
+    animation: app-loading-enter var(--whilo-duration-overlay) var(--whilo-ease-out) calc(250ms - var(--app-loading-at))
+      both;
   }
 
   .app-loading-line {

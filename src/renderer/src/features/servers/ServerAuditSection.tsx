@@ -1,10 +1,10 @@
-import type { WhiloDesktopApi, ServerAuditEntry } from "@whilo/contracts/ipc";
+import type { JSX } from "@solidjs/web";
+import type { ServerAuditEntry, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { SERVER_AUDIT_CAPABILITY } from "@whilo/contracts/team-protocol/server-audit-v1";
 import { Alert, AlertContent, AlertDescription } from "@whilo/ui";
 import { ServerAuditLogPanel } from "@whilo/ui/features/servers/ServerAuditLog";
 import type { RoleAgent } from "@whilo/ui/features/servers/ServerRoles";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";

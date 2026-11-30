@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { APP_APPEARANCES, type AppAppearance, isAppAppearance } from "@whilo/contracts/app-appearance";
 import type { AppTextKey } from "@whilo/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo } from "solid-js";
 import { useText } from "../../text";
 

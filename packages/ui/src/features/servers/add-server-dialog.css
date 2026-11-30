@@ -232,8 +232,8 @@
   transition:
     opacity var(--whilo-duration-overlay) var(--whilo-ease-out),
     background-color var(--whilo-duration-normal) var(--whilo-ease-out);
-  animation: hosted-plan-in var(--whilo-duration-overlay) var(--whilo-ease-out)
-    calc(var(--plan-index) * 40ms + 60ms) backwards;
+  animation: hosted-plan-in var(--whilo-duration-overlay) var(--whilo-ease-out) calc(var(--plan-index) * 40ms + 60ms)
+    backwards;
 }
 
 .hosted-plan + .hosted-plan {
@@ -778,8 +778,7 @@
 .add-server-ring-result svg path {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;
-  animation: add-server-check-draw var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-slow)
-    forwards;
+  animation: add-server-check-draw var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-slow) forwards;
 }
 
 /* What happens now. Each new line rolls in from below. */

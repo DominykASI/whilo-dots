@@ -1,4 +1,4 @@
-import { nextSpeechSpeed, type WhiloDesktopApi, type SpeechSettings, type SpeechSpeed } from "@whilo/contracts/ipc";
+import { nextSpeechSpeed, type SpeechSettings, type SpeechSpeed, type WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { toast } from "@whilo/ui";
 import { currentText } from "@whilo/ui/text";
 import { createSignal } from "solid-js";

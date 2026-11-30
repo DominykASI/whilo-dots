@@ -88,17 +88,19 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Более крупные серверы, участников больше {count} или всё остальное, что вам нужно. С корпоративной поддержкой.",
   "sitePage.pricing.enterprise.contact": "Связаться с отделом продаж",
-  "sitePage.pricing.unavailable": "Платежи пока недоступны. Эта страница снова покажет цены, когда они станут доступны.",
+  "sitePage.pricing.unavailable":
+    "Платежи пока недоступны. Эта страница снова покажет цены, когда они станут доступны.",
   "sitePage.billing.pendingTitle": "Платёж обрабатывается",
-  "sitePage.billing.pendingBody": "Мы подтверждаем ваш платёж. Это может занять некоторое время. Вернитесь в Whilo, чтобы увидеть свой сервер, или подождите и попробуйте снова.",
+  "sitePage.billing.pendingBody":
+    "Мы подтверждаем ваш платёж. Это может занять некоторое время. Вернитесь в Whilo, чтобы увидеть свой сервер, или подождите и попробуйте снова.",
   "sitePage.billing.unavailableTitle": "Платежи недоступны",
-  "sitePage.billing.unavailableBody": "Платёжный сервис ещё не настроен, поэтому мы ничего не можем подтвердить. Ничего не было списано. Вернитесь в Whilo.",
+  "sitePage.billing.unavailableBody":
+    "Платёжный сервис ещё не настроен, поэтому мы ничего не можем подтвердить. Ничего не было списано. Вернитесь в Whilo.",
   "sitePage.marketplace.agents.title": "Агенты — каталог Whilo",
   "sitePage.marketplace.agents.description":
     "Агенты, которых другие люди создали в Whilo. Добавьте агента в Whilo вместе с его навыками и регулярными задачами.",
   "sitePage.marketplace.skills.title": "Навыки — каталог Whilo",
-  "sitePage.marketplace.skills.description":
-    "Навыки, которые может использовать агент Whilo. Добавьте навык в Whilo.",
+  "sitePage.marketplace.skills.description": "Навыки, которые может использовать агент Whilo. Добавьте навык в Whilo.",
   "sitePage.marketplace.apps.title": "Приложения — каталог Whilo",
   "sitePage.marketplace.apps.description":
     "Приложения и инструменты, которые может использовать агент Whilo. Откройте приложение в Whilo и там решите, к чему оно подключается.",

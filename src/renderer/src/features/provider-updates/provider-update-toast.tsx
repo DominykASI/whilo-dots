@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import type { AgentProviderId } from "@whilo/contracts/ipc";
 import { Button, Progress, TOAST_DURATION, toast } from "@whilo/ui";
@@ -8,7 +9,6 @@ import {
   presentProviderUpdate,
 } from "@whilo/ui/features/provider-updates/provider-update";
 import { currentText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

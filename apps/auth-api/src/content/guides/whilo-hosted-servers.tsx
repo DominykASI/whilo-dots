@@ -14,9 +14,9 @@ export function WhiloHostedServers() {
 
       <h2>What Is an Whilo Hosted Server?</h2>
       <p>
-        An Whilo hosted server is a Linux machine where your team’s Whilo runs. Whilo sets it up for you, so you
-        don’t need to prepare your own computer or VPS. Your agents’ workspaces, conversations, and files stay on the
-        server, and you can connect to your team from another device. Hosted servers run in the EU.
+        An Whilo hosted server is a Linux machine where your team’s Whilo runs. Whilo sets it up for you, so you don’t
+        need to prepare your own computer or VPS. Your agents’ workspaces, conversations, and files stay on the server,
+        and you can connect to your team from another device. Hosted servers run in the EU.
       </p>
       <p>
         The server provides a place for Whilo to run; it doesn’t include AI model access. You connect a provider
@@ -65,9 +65,9 @@ export function WhiloHostedServers() {
         then takes you straight to provider setup, so you don’t need to look for it in Server settings.
       </p>
       <p>
-        Connect an AI provider before creating your first agent. The server plan covers the machine Whilo runs on;
-        model access comes from the provider you connect. After that, you can set up agents for your team and invite
-        teammates to join.
+        Connect an AI provider before creating your first agent. The server plan covers the machine Whilo runs on; model
+        access comes from the provider you connect. After that, you can set up agents for your team and invite teammates
+        to join.
       </p>
 
       <h2>What Happens When You’re Not Using the Server?</h2>
@@ -88,9 +88,9 @@ export function WhiloHostedServers() {
         provides and looks after the machine. Here’s what to consider when choosing between the two.
       </p>
       <p>
-        With a hosted server, Whilo provides the Linux machine, so your team doesn’t need to set up or maintain its
-        own server computer. If you self-host, Whilo runs on a machine you control. You have more control over the
-        hardware, but keeping it available and maintaining it are up to you.
+        With a hosted server, Whilo provides the Linux machine, so your team doesn’t need to set up or maintain its own
+        server computer. If you self-host, Whilo runs on a machine you control. You have more control over the hardware,
+        but keeping it available and maintaining it are up to you.
       </p>
       <p>
         A hosted server suits teams that want to use Whilo without looking after a machine. Self-hosting makes more

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@whilo/i18n";
 import {
   AudioLines,
@@ -22,7 +23,6 @@ import {
 import { ComputerIcon } from "@whilo/ui/features/conversation/ConversationIcons";
 import type { ThreadItem } from "@whilo/ui/features/conversation/threads/thread-types";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For, flush, onSettled, Show } from "solid-js";
 import { ThreadStatusText, ThreadTabIcon, threadAttention } from "./threads/ThreadStatusMark";
 import { ThreadTabGhost } from "./threads/ThreadTabGhost";

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { SettingsPagePlacement } from "@whilo/ui/features/settings/SettingsDialogShell";
 import { cx } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import { SettingsPageFrame } from "../src/features/window/SettingsPageFrame";
 import "./settings-page-story.css";

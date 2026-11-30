@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@whilo/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { useText } from "../../text";
 import { SEND_SHORTCUT_MODES, type SendShortcutMode } from "../conversation/send-shortcut";
 

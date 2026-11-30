@@ -24,8 +24,8 @@ import {
 import { AgentApiKeys } from "../src/backend/agent-api-keys";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { requestApiKeyToolSchema } from "../src/backend/whilo-tools";
 import type { RequestId } from "../src/backend/protocol";
+import { requestApiKeyToolSchema } from "../src/backend/whilo-tools";
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";
 

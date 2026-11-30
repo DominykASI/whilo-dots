@@ -1,5 +1,5 @@
-import type { AgentBrowserProfile, AvatarHue, BrowserProfileList, BrowserProfileSummary } from "@whilo/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { AgentBrowserProfile, AvatarHue, BrowserProfileList, BrowserProfileSummary } from "@whilo/contracts/ipc";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {
   useMobileWorkspaceActions,

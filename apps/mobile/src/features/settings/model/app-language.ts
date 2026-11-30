@@ -1,6 +1,6 @@
 import { type AppLanguage, DEFAULT_APP_LANGUAGE, isAppLanguage } from "@whilo/i18n/mobile";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /**
  * The interface language on this phone. `"system"` follows the phone's first language. The desktop

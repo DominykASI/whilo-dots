@@ -13,8 +13,7 @@ export const messages = {
   "error.auth.hostCredentialUnavailable": "Poświadczenie zdalnego hosta jest niedostępne. Zarejestruj hosta ponownie.",
   "error.auth.codeNotVerified": "Nie udało się zweryfikować kodu logowania.",
   "error.auth.serviceError": "Usługa kont zwróciła błąd.",
-  "error.auth.serviceUnreachable":
-    "Whilo nie może połączyć się z usługą kont. Sprawdź połączenie i spróbuj ponownie.",
+  "error.auth.serviceUnreachable": "Whilo nie może połączyć się z usługą kont. Sprawdź połączenie i spróbuj ponownie.",
   "error.auth.serviceTimeout": "Usługa kont nie odpowiedziała na czas. Spróbuj ponownie.",
   "error.auth.serviceStatus": "Usługa kont zwróciła błąd ({status}). Spróbuj ponownie później.",
   "error.auth.invalidHostedServer": "Usługa kont zwróciła nieprawidłowy serwer hostowany.",

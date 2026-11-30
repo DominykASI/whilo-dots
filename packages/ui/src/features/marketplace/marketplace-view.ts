@@ -1,3 +1,4 @@
+import type { BundledPlugin } from "@whilo/contracts/ipc";
 import {
   type MarketplaceAgentDetail,
   type MarketplaceAgentSummary,
@@ -10,7 +11,6 @@ import {
 import type { MarketplaceListingKind } from "@whilo/contracts/marketplace-links";
 import { errorReference } from "@whilo/user-errors";
 import { createStore, onCleanup, onSettled, untrack } from "solid-js";
-import type { BundledPlugin } from "@whilo/contracts/ipc";
 import type { MarketplaceListing } from "./marketplace-listing";
 import type { MarketplaceApp, MarketplaceModel } from "./marketplace-model";
 

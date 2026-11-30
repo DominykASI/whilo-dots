@@ -2,11 +2,11 @@
 // so "send again" marks the delivery as sent at once.
 
 import type {
-  WhiloDesktopApi,
   Routine,
   RoutineResultConnectionOption,
   RoutineResultDelivery,
   RoutineResultDestination,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 
 export interface MockRoutineResultsOptions {

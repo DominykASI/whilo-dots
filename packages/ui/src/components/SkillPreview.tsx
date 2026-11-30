@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { MarketplaceSkillDetail } from "@whilo/contracts/ipc";
 import type { AppTranslate } from "@whilo/i18n";
 import { ArrowRight, ErrorReference, IconButton, Puzzle } from "@whilo/ui";
@@ -6,7 +7,6 @@ import { safeBrowserUrl } from "@whilo/ui/features/conversation/RichMessageText"
 import { ReferenceChip } from "@whilo/ui/reference-chip";
 import { SkillGradient } from "@whilo/ui/skill-gradient";
 import { errorReference, type UserErrorDetails } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { currentText, useText } from "../text";
 

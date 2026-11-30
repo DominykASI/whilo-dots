@@ -21,12 +21,7 @@ import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";
 
 const run = Effect.runPromise;
 const root = await mkdtemp(join(tmpdir(), "whilo-transfer-pack-"));
-const reportPath = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  ".whilo-build",
-  "transfer-skill-pack-e2e.json",
-);
+const reportPath = join(dirname(fileURLToPath(import.meta.url)), "..", ".whilo-build", "transfer-skill-pack-e2e.json");
 interface Report {
   status: "running" | "pass" | "fail";
   summarySkillCount?: number | undefined;

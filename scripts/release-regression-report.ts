@@ -553,9 +553,7 @@ function sections(report: Report): Embed[] {
   const failures = of("failures");
   add(
     "Failed turns",
-    failures.map((row) =>
-      statusLine(row, `${group(row)}${row.metric === "failed turns" ? "" : " Whilo causes only"}`),
-    ),
+    failures.map((row) => statusLine(row, `${group(row)}${row.metric === "failed turns" ? "" : " Whilo causes only"}`)),
     failures,
     `Providers with ${MIN_TURNS_FOR_SHARE} turns or more in both releases. Whilo causes leave out limits, sign-in, network and provider outages.`,
   );

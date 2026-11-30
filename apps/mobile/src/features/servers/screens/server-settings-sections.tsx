@@ -1,6 +1,6 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { DEFAULT_TEAM_MEMBER_LIMIT } from "@whilo/contracts/input-limits";
 import { WAKE_RECONNECT_STATES } from "@whilo/team-client/hosted-server-wake";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";

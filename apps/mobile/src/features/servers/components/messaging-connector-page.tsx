@@ -1,3 +1,4 @@
+import type { UseQueryResult } from "@tanstack/react-query";
 import {
   type ConnectorMessagingPlatform,
   MESSAGING_LIMITS,
@@ -5,7 +6,6 @@ import {
   type MessagingOverview,
 } from "@whilo/contracts/ipc";
 import type { MessagingConnectorPage as HostPage } from "@whilo/team-client/team-admin-requests";
-import type { UseQueryResult } from "@tanstack/react-query";
 import { openAuthSessionAsync } from "expo-web-browser";
 import { Typography } from "heroui-native";
 import { Alert, Linking } from "react-native";

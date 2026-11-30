@@ -11,9 +11,7 @@ export interface FilesPort {
    * own, such as the web client, has none.
    */
   storage: Pick<WhiloDesktopApi["storage"], "clear" | "deleteFile" | "getUsage" | "openFile"> &
-    Partial<
-      Pick<WhiloDesktopApi["storage"], "getRemovableRuntimes" | "removeRemovableRuntimes" | "getMachineMetrics">
-    >;
+    Partial<Pick<WhiloDesktopApi["storage"], "getRemovableRuntimes" | "removeRemovableRuntimes" | "getMachineMetrics">>;
   /** The machine alert settings, beside `storage.getMachineMetrics`. */
   hostAdmin?: Pick<WhiloDesktopApi["hostAdmin"], "getMachineAlerts" | "setMachineAlerts">;
 }

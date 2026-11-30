@@ -164,9 +164,7 @@ export interface InstalledSkill {
 
 /** A skill that Whilo puts on the agent. The user does not remove it. */
 export function isBuiltInSkill(skill: InstalledSkill): boolean {
-  return (
-    skill.origin === "managed" || skill.slug === "whilo-site-hosting" || skill.skillId === "whilo-site-hosting"
-  );
+  return skill.origin === "managed" || skill.slug === "whilo-site-hosting" || skill.skillId === "whilo-site-hosting";
 }
 
 /** A skill in a skill folder that Whilo lists but does not manage. */

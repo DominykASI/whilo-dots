@@ -1,5 +1,5 @@
-import type { ConnectorMessagingPlatform } from "@whilo/contracts/ipc";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import type { ConnectorMessagingPlatform } from "@whilo/contracts/ipc";
 import { useIsFocused } from "expo-router";
 import { useRef } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

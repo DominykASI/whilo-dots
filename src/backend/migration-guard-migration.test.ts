@@ -131,9 +131,7 @@ describe("migration guards", () => {
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(missing);
     const schemaBefore = db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all();
 
-    expect(() => migrateWhiloDatabase(db)).toThrow(
-      `Whilo database migration history is missing version ${missing}.`,
-    );
+    expect(() => migrateWhiloDatabase(db)).toThrow(`Whilo database migration history is missing version ${missing}.`);
     expect(versions(db)).toEqual(range(8, 58).filter((version) => version !== missing));
     expect(db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all()).toEqual(schemaBefore);
   });

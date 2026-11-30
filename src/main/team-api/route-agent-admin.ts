@@ -12,19 +12,13 @@ import {
   AGENT_BACKUP_MODELS_CAPABILITY,
   AGENT_BACKUP_MODELS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-backup-models-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
 import {
   AGENT_HOST_SETTINGS_CAPABILITY,
   AGENT_HOST_SETTINGS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-host-settings-v1";
 import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@whilo/contracts/team-protocol/agent-new-chat-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@whilo/contracts/team-protocol/agent-plan-card-v1";
 import {
   AGENT_TASK_LIMIT_CAPABILITY,
   AGENT_TASK_LIMIT_ROUTES,

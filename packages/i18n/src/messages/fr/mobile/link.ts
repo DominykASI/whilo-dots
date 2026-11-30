@@ -36,8 +36,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "Compétence de la Marketplace, version {version}",
   "mobile.link.template.server.title": "Ajouter au serveur",
   "mobile.link.template.server.footer": "Seuls les serveurs dont vous êtes propriétaire ou administrateur sont listés.",
-  "mobile.link.template.server.updateRequired":
-    "Mettez à jour Whilo sur ce serveur pour ajouter des agents partagés.",
+  "mobile.link.template.server.updateRequired": "Mettez à jour Whilo sur ce serveur pour ajouter des agents partagés.",
   "mobile.link.template.server.none":
     "Vous devez être propriétaire ou administrateur d’un serveur pour ajouter un agent partagé.",
   "mobile.link.template.install.action": "Ajouter l’agent",

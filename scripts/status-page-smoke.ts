@@ -361,9 +361,10 @@ const receiver = createServer((request, response) => {
   request.on("data", (chunk: Buffer) => chunks.push(chunk));
   request.on("end", () => {
     const headers = Object.fromEntries(
-      ["content-type", "x-whilo-event", "x-whilo-delivery-id", "x-whilo-timestamp", "x-whilo-signature"].map(
-        (name) => [name, request.headers[name]?.toString()],
-      ),
+      ["content-type", "x-whilo-event", "x-whilo-delivery-id", "x-whilo-timestamp", "x-whilo-signature"].map((name) => [
+        name,
+        request.headers[name]?.toString(),
+      ]),
     );
     received.push({ subscription, headers, body: Buffer.concat(chunks).toString("utf8") });
     if (subscription === "dead" || (subscription === "flaky" && flakyFailures.left-- > 0)) {

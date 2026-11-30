@@ -1,6 +1,6 @@
+import { createFileRoute } from "@tanstack/solid-router";
 import { isSkillCategory } from "@whilo/contracts/ipc";
 import { isString } from "@whilo/contracts/runtime-values";
-import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../server/effect-runtime";
 import { readMultipartFormData } from "../../../../server/json-body";

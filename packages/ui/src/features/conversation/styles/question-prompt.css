@@ -231,8 +231,7 @@
 }
 
 .question-prompt-bubble[data-entrance][data-state="done"] .question-prompt-letter[data-answered].ui-kbd {
-  animation: question-prompt-badge-pop var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-fast)
-    both;
+  animation: question-prompt-badge-pop var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-fast) both;
 }
 
 @keyframes question-prompt-badge-pop {

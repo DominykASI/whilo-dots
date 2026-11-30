@@ -157,8 +157,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Désinstaller",
   "mobile.agent.skill.uninstallNamed": "Désinstaller {name}",
   "mobile.agent.skill.uninstallTitle": "Désinstaller {name} ?",
-  "mobile.agent.skill.uninstallBody":
-    "Whilo va retirer cette compétence de l’agent. L’historique de discussion reste.",
+  "mobile.agent.skill.uninstallBody": "Whilo va retirer cette compétence de l’agent. L’historique de discussion reste.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Cette compétence a des modifications locales dans l’espace de travail de l’agent. La désinstallation supprime ces fichiers. L’historique de discussion reste.",
   "mobile.agent.skill.uninstalling": "Désinstallation…",

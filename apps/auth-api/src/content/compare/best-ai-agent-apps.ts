@@ -13,7 +13,7 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
   answer:
     "For one coding agent on one AI plan, pick Claude Code, Codex, Cursor or Antigravity. For an agent that keeps working with your computer off, pick a cloud agent like Devin, Manus, Claude Cowork or ChatGPT dots. If you want several of these agents working together on your own computer, with plans you already pay for, that's what we built Whilo for.",
   intro:
-    "An AI agent app gives a model tools. It reads and writes files, runs commands, browses the web and keeps going until the task is done. The apps below differ in three ways: where the agent works (your computer or someone else's), which models it uses and who you pay for them, and how many agents can work together. After Whilo, the list runs from coding agents to personal assistants. It's not a ranking.",
+    "An AI agent app gives a model tools. It reads and writes files, runs commands, browses the web and keeps going until the task is done. The apps below differ in three ways: where the agent works (your computer or someone else's), which models it uses and who you pay for them, and how many agents can work together. After Whilo, the list runs from coding agents to personal assistants, AI employees and agent builders. It's not a ranking.",
   apps: [
     {
       name: "Whilo",
@@ -159,6 +159,72 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       summary:
         "Meta's personal agent keeps working after you close the app. You reach it in its iPhone, Android and Mac apps, on the web, or in WhatsApp. It's only for adults (18+) in the US and Canada. Whilo runs Muse Code, Meta's coding agent, not this app.",
     },
+    {
+      name: "Lindy",
+      mark: "lindy",
+      comparisons: ["lindy"],
+      bestFor: "One general AI assistant for the whole team, in Slack and iMessage.",
+      runsOn: "Lindy's cloud computers, in the United States.",
+      models: "Lindy chooses and runs the models for you.",
+      price: "Free with $50 in credits for 7 days. Then $29.99 a month per active user.",
+      summary:
+        "Lindy is a generalist AI employee with more than 40 skills: inbox and calendar triage, meetings, research and admin routines. It works in Slack, iMessage, email and the browser, and every active user in a workspace is billed.",
+    },
+    {
+      name: "Sintra",
+      mark: "sintra",
+      comparisons: ["sintra"],
+      bestFor: "Twelve named AI helpers for marketing and admin, on one flat price.",
+      runsOn: "Sintra's cloud.",
+      models: "Model access is bundled into the subscription and billed in credits.",
+      price: "$48.50 a month monthly, $15.60 a month billed yearly, unlimited team members.",
+      summary:
+        "Sintra sells itself as a team of AI employees: twelve named helpers for marketing, content and admin work, plus more than 1,000 integrations. The roster is fixed, and you cannot bring your own AI plan.",
+    },
+    {
+      name: "Marblism",
+      mark: "marblism",
+      comparisons: ["marblism"],
+      bestFor: "Seven named AI employees for marketing and operations, on one flat price.",
+      runsOn: "Marblism's cloud.",
+      models: "Model access is bundled into the subscription.",
+      price: "$44 a month monthly, $24 a month billed yearly, unlimited team members.",
+      summary:
+        "Marblism gives you seven named AI employees — content, ads, SEO, email and more — that you give goals to. Every plan includes all seven and unlimited team members.",
+    },
+    {
+      name: "Relevance AI",
+      mark: "relevance-ai",
+      comparisons: ["relevance-ai"],
+      bestFor: "Technical teams that want to build a custom agent workforce.",
+      runsOn: "Relevance AI's vendor-managed cloud runtime.",
+      models: "Your choice of vendors; model costs pass through as vendor credits, and you can bring your own keys.",
+      price: "Pro $19 a month for 2,500 actions and $20 in vendor credits. Team $234.",
+      summary:
+        "Relevance AI is a workforce builder: you design actions, wire vendors and compose agents yourself, with more than 2,000 integrations. Its pricing separates actions from vendor credits, which is the most transparent in the category — and it is still a build project.",
+    },
+    {
+      name: "n8n",
+      mark: "n8n",
+      comparisons: ["n8n"],
+      bestFor: "Deterministic automation you build and own yourself.",
+      runsOn: "Your own server, or n8n Cloud.",
+      models: "Whatever model providers you configure with your own keys.",
+      price: "Self-hosted Community is free. Cloud Starter €20 a month for 2,500 executions.",
+      summary:
+        "n8n is a workflow automation platform with more than 500 integrations and an AI Agent node. You build every workflow yourself; each run — including each chatbot message — counts as an execution. Many teams keep it for plumbing next to Whilo.",
+    },
+    {
+      name: "Gumloop",
+      mark: "gumloop",
+      comparisons: ["gumloop"],
+      bestFor: "Agents designed as visual flows, with auditable steps.",
+      runsOn: "Gumloop's cloud runtime.",
+      models: "Model tokens billed at cost through credits, plus an 8% orchestration fee.",
+      price: "Free with 2,000 credits. Solo $37 a month, Team $244 a month.",
+      summary:
+        "Gumloop builds agents as visual flows of nodes: tokens and compute pass through at cost, agents can write reusable skills, and Company Brain gives shared memory. Compute sessions bill 5 credits a minute, and there are no ready-made marketing agents.",
+    },
   ],
   benchmark: {
     takeaway:
@@ -251,5 +317,5 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
     { label: "Whilo source code", url: WHILO },
     ...BENCHMARK_SOURCES,
   ],
-  checkedAt: "2026-10-03",
+  checkedAt: "2026-11-30",
 };

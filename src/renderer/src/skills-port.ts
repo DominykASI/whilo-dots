@@ -1,9 +1,9 @@
 import type {
   InstalledSkill,
   InstallSkillInput,
-  WhiloDesktopApi,
   SetEnabledSkillInput,
   UninstallSkillInput,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 
 /**

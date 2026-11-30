@@ -56,12 +56,7 @@
   cursor: grab;
   touch-action: none;
   user-select: none;
-  mask-image: linear-gradient(
-    transparent,
-    var(--whilo-text-primary) 30%,
-    var(--whilo-text-primary) 70%,
-    transparent
-  );
+  mask-image: linear-gradient(transparent, var(--whilo-text-primary) 30%, var(--whilo-text-primary) 70%, transparent);
 }
 
 .language-wheel[data-dragging] {

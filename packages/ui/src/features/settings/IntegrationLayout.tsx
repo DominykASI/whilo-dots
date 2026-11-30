@@ -4,6 +4,7 @@
  * The connectors and the Marketplace app pages use them.
  */
 
+import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@whilo/brand";
 import type { AppTextKey } from "@whilo/i18n";
 import {
@@ -32,7 +33,6 @@ import {
   TriangleAlert,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

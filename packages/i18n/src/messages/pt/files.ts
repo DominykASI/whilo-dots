@@ -108,8 +108,7 @@ export const messages = {
   "files.machine.saveFailed": "Não foi possível salvar as configurações de alerta.",
   "files.cleanup.title": "Limpar",
   "files.cleanup.canBeCleared": "{size} podem ser liberados",
-  "files.cleanup.description.caches":
-    "Cópias de arquivos do servidor. O Whilo as baixa novamente quando você as abre.",
+  "files.cleanup.description.caches": "Cópias de arquivos do servidor. O Whilo as baixa novamente quando você as abre.",
   "files.cleanup.description.logs": "Registros de diagnóstico. Novos registros começam imediatamente.",
   "files.cleanup.description.runtimes":
     "Versões anteriores da CLI dos provedores que nenhum agente usa. O Whilo mantém a versão em uso.",

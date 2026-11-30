@@ -12,6 +12,7 @@
  * them goes back to the host.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   isWorkflowStepKind,
   type WorkflowDetail,
@@ -55,7 +56,6 @@ import {
   Undo2,
   Zap,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

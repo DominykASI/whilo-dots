@@ -5,11 +5,11 @@
  * agent reads the file in each session and can change it, so the page reads it again after each turn.
  */
 
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { AgentInstructionsFile } from "@whilo/contracts/ipc";
 import { Button, FileText, FolderOpen, IconButton, Textarea } from "@whilo/ui";
 import { SettingsPanelContent, SettingsPanelHeader } from "@whilo/ui/components/SettingsPanel";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { InstructionsLimit, instructionsTooLong } from "../agents/InstructionsLimit";

@@ -6,10 +6,9 @@ import { createEffect, For, Match, onCleanup, onSettled, Show, Switch } from "so
 import { MarketplaceAgentPage } from "./MarketplaceAgentPage";
 import { AgentGroupPage } from "./MarketplaceAgents";
 import { MarketplaceAppPage } from "./MarketplaceAppPage";
-import { PluginPage } from "./MarketplacePlugins";
-import { bundledPlugin, listPlugins } from "./plugins-catalog";
 import { createBrowseLists, MarketplaceBrowse } from "./MarketplaceBrowse";
 import { MarketplaceNav } from "./MarketplaceNav";
+import { PluginPage } from "./MarketplacePlugins";
 import { MarketplaceLocalSkillPage, MarketplaceSkillPage } from "./MarketplaceSkillPage";
 import { SkillGroupPage } from "./MarketplaceSkills";
 import { CATEGORY_LABELS, createMarketplaceListing } from "./marketplace-listing";
@@ -22,6 +21,7 @@ import {
   type MarketplaceView,
   sourceVerified,
 } from "./marketplace-view";
+import { bundledPlugin, listPlugins } from "./plugins-catalog";
 
 export interface MarketplaceProps {
   model: MarketplaceModel;

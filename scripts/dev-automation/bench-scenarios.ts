@@ -526,9 +526,7 @@ export const SCENARIOS: Scenario[] = [
     description: "Showcase seed, Dynamic Island turned off, idle 2 min (compare with s12-island-on)",
     seed: SHOWCASE,
     act: async (context) => {
-      const preference = await context.evaluate<DynamicIslandPreference>(
-        "window.whilo.dynamicIsland.getPreference()",
-      );
+      const preference = await context.evaluate<DynamicIslandPreference>("window.whilo.dynamicIsland.getPreference()");
       await context.evaluate(
         `window.whilo.dynamicIsland.setPreference(${json({ ...preference, enabled: false })}).then(() => null)`,
       );

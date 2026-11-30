@@ -1,6 +1,6 @@
+import type { VirtualItem } from "@tanstack/virtual-core";
 import type { AgentMessage } from "@whilo/ui/data";
 import { preferredMessageScrollBehavior } from "@whilo/ui/features/conversation/MessageNavigation";
-import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, createSignal } from "solid-js";
 import type { ConversationProps } from "../conversation-types";
 

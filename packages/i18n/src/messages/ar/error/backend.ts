@@ -162,8 +162,7 @@ export const messages = {
   "error.backend.routineDeletionBusy": "يجري بالفعل حذف مهمة دورية أخرى لهذا الوكيل.",
   "error.backend.routineWaitForAgent": "انتظر حتى تنتهي عملية الوكيل قبل تشغيل مهمة دورية.",
   "error.backend.routineRunStarting": "لا يزال تشغيل هذه المهمة الدورية قيد البدء. حاول مرة أخرى بعد بدء دورها.",
-  "error.backend.routineRunNoSession":
-    "لا يمكن لـ Whilo مقاطعة تشغيل المهمة الدورية النشط لأن جلسة المزوّد غير متاحة.",
+  "error.backend.routineRunNoSession": "لا يمكن لـ Whilo مقاطعة تشغيل المهمة الدورية النشط لأن جلسة المزوّد غير متاحة.",
   "error.backend.interruptSelf": "لا يمكن للوكيل مقاطعة نفسه.",
   "error.backend.interruptOtherWork":
     "يعمل هذا الوكيل على مهمة لم تبدأها رسالتك. يمكن للمستخدم أو لمرسل تلك المهمة فقط إيقافها.",

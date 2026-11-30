@@ -351,8 +351,7 @@ function parseOptions(args: string[]): TemplateOptions {
   const authApiUrl = new URL(read("auth-api-url"));
   if (authApiUrl.protocol !== "https:") throw new Error("--auth-api-url must use HTTPS.");
   const name =
-    args.find((argument) => argument.startsWith("--name="))?.slice(7) ??
-    `whilo-server-${version.replaceAll(".", "-")}`;
+    args.find((argument) => argument.startsWith("--name="))?.slice(7) ?? `whilo-server-${version.replaceAll(".", "-")}`;
   if (!SNAPSHOT_NAME.test(name)) throw new Error("--name must be a boat snapshot name.");
   const keepArgument = args.find((argument) => argument.startsWith("--keep-releases="))?.slice(16);
   const keepReleases = keepArgument === undefined ? null : Number(keepArgument);

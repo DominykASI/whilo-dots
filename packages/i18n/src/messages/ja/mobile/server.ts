@@ -469,8 +469,7 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "プロファイルのサインイン、Cookie、サイトデータを削除します。開いているタブは閉じます。",
   "mobile.server.browserProfiles.deleteAgents": "これらのエージェントは共有プロファイルに変わります: {agents}。",
-  "mobile.server.browserProxies.unsupported":
-    "ここでプロキシを管理するには、このサーバーの Whilo を更新してください。",
+  "mobile.server.browserProxies.unsupported": "ここでプロキシを管理するには、このサーバーの Whilo を更新してください。",
   "mobile.server.browserProxies.loading": "プロキシを読み込んでいます…",
   "mobile.server.browserProxies.loadFailed": "Whilo はプロキシを読み込めませんでした。",
   "mobile.server.browserProxies.saveFailed": "Whilo はプロキシを変更できませんでした。",
@@ -673,8 +672,7 @@ export const messages = {
   "mobile.server.connectors.slack.add": "ワークスペースを追加",
   "mobile.server.connectors.slack.limit": { other: "接続できるワークスペースは最大 {count} 件です。" },
   "mobile.server.connectors.slack.workspaceTitle": "ワークスペース",
-  "mobile.server.connectors.slack.workspaceDescription":
-    "@Whilo をメンションするか、ダイレクトメッセージを送ります。",
+  "mobile.server.connectors.slack.workspaceDescription": "@Whilo をメンションするか、ダイレクトメッセージを送ります。",
   "mobile.server.connectors.slack.missingScopes":
     "Whilo には Slack で次の権限がありません: {scopes}。ワークスペースを切断してから、もう一度接続してください。",
   "mobile.server.connectors.slack.retryAt": "Slack から待機するよう求められました。{time} に再試行します。",
@@ -891,8 +889,7 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "このサーバーのダウンロードを読み込めませんでした。",
   "mobile.server.providers.unavailable":
     "プロバイダーを管理するには、オーナーまたは管理者としてこのサーバーに接続してください。",
-  "mobile.server.providers.unsupported":
-    "ここでプロバイダーを管理するには、このサーバーの Whilo を更新してください。",
+  "mobile.server.providers.unsupported": "ここでプロバイダーを管理するには、このサーバーの Whilo を更新してください。",
   "mobile.server.providers.signInUnsupported":
     "このサーバーでは、スマートフォンからこのプロバイダーにサインインできません。",
   "mobile.server.providers.actionFailed": "Whilo はこの操作を完了できませんでした。もう一度お試しください。",

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   AvatarColor,
   AvatarHue,
@@ -8,7 +9,6 @@ import type {
   SidebarLayoutSnapshot,
   TeamPresenceMember,
 } from "@whilo/contracts/ipc";
-import type { JSX } from "@solidjs/web";
 import type { AvatarMood } from "../../bloub-avatar";
 import type { AgentProfile } from "../../data";
 import type { ServerMenuProps } from "../servers/ServerMenu";

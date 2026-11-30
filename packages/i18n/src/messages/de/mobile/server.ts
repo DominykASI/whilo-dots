@@ -436,8 +436,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed":
     "Der Serverschlüssel konnte nicht geändert werden. Versuche es noch einmal.",
   "mobile.server.settings.keyOwnerOnly": "Nur der Eigentümer kann den Serverschlüssel ändern.",
-  "mobile.server.settings.keyUnsupported":
-    "Aktualisiere Whilo auf diesem Server, um seinen Schlüssel hier zu ändern.",
+  "mobile.server.settings.keyUnsupported": "Aktualisiere Whilo auf diesem Server, um seinen Schlüssel hier zu ändern.",
   "mobile.server.settings.memoryLimit": "Erinnerungen pro Agent",
   "mobile.server.settings.memoryLimitDescription":
     "Wie viele Erinnerungen jeder Agent auf diesem Server behalten kann.",
@@ -704,8 +703,7 @@ export const messages = {
     "Personen erwähnen @Whilo oder senden ihm eine Direktnachricht.",
   "mobile.server.connectors.slack.missingScopes":
     "Whilo hat diese Berechtigungen in Slack nicht: {scopes}. Trenne den Arbeitsbereich und verbinde ihn erneut.",
-  "mobile.server.connectors.slack.retryAt":
-    "Slack hat Whilo gebeten zu warten. Whilo versucht es um {time} erneut.",
+  "mobile.server.connectors.slack.retryAt": "Slack hat Whilo gebeten zu warten. Whilo versucht es um {time} erneut.",
   "mobile.server.connectors.slack.helpInvalidToken":
     "Slack akzeptiert Whilo in diesem Arbeitsbereich nicht mehr. Es wurde möglicherweise deinstalliert. Verbinde den Arbeitsbereich erneut.",
   "mobile.server.connectors.slack.helpSecretStorage":
@@ -1207,8 +1205,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} hat dieses Update angefordert.",
   "mobile.server.update.automatic": "{name} installiert Updates automatisch.",
   "mobile.server.update.autoDownloadTitle": "Updates automatisch herunterladen",
-  "mobile.server.update.autoDownloadDescription":
-    "{name} lädt jede neue Whilo-Version herunter, sobald sie erscheint.",
+  "mobile.server.update.autoDownloadDescription": "{name} lädt jede neue Whilo-Version herunter, sobald sie erscheint.",
   "mobile.server.update.autoInstallTitle": "Updates automatisch installieren",
   "mobile.server.update.autoInstallDescription":
     "{name} startet mit einem heruntergeladenen Update neu, sobald seine Agenten inaktiv sind. Mitglieder werden kurz getrennt und automatisch erneut verbunden.",

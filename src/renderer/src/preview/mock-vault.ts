@@ -1,10 +1,10 @@
 import {
   EMPTY_VAULT,
-  type WhiloDesktopApi,
   type VaultItemSummary,
   type VaultSaveInput,
   type VaultSecretField,
   type VaultState,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 
 function brandOf(number: string): "visa" | "mastercard" | "amex" | "discover" | null {

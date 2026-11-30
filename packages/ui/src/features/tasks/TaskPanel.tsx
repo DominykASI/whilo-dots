@@ -1,9 +1,9 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentTask } from "@whilo/contracts/ipc";
 import { isAgentTaskActive } from "@whilo/team-client/agent-tasks";
 import { Archive, ArchiveRestore, Badge, Button, MessageSquare, X } from "@whilo/ui";
 import { AgentTaskMark, type AgentTaskWait } from "@whilo/ui/features/conversation/AgentTasks";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
 interface TaskPanelProps {

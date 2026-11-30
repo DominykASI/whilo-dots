@@ -1,4 +1,4 @@
-import type { CustomProvidersDesktopApi, WhiloDesktopApi, ProviderAdminDesktopApi } from "@whilo/contracts/ipc";
+import type { CustomProvidersDesktopApi, ProviderAdminDesktopApi, WhiloDesktopApi } from "@whilo/contracts/ipc";
 
 /**
  * What the custom providers context reaches in main: the endpoints the user named.

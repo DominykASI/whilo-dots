@@ -1,8 +1,8 @@
+import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { attachmentFileExtension } from "@whilo/contracts/attachment-files";
 import type { AttachmentSummary } from "@whilo/contracts/ipc";
 import type { MobileTranslate } from "@whilo/i18n/mobile";
 import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@whilo/team-client/remote-peer";
-import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Directory, File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import * as Sharing from "expo-sharing";

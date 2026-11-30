@@ -90,17 +90,19 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Des serveurs plus grands, plus de {count} membres ou tout autre besoin. Avec un support entreprise.",
   "sitePage.pricing.enterprise.contact": "Contacter les ventes",
-  "sitePage.pricing.unavailable": "Les paiements ne sont pas encore disponibles. Cette page affichera de nouveau les prix lorsqu’ils le seront.",
+  "sitePage.pricing.unavailable":
+    "Les paiements ne sont pas encore disponibles. Cette page affichera de nouveau les prix lorsqu’ils le seront.",
   "sitePage.billing.pendingTitle": "Paiement en cours",
-  "sitePage.billing.pendingBody": "Nous confirmons votre paiement. Cela peut prendre un instant. Revenez à Whilo pour voir votre serveur, ou attendez et réessayez.",
+  "sitePage.billing.pendingBody":
+    "Nous confirmons votre paiement. Cela peut prendre un instant. Revenez à Whilo pour voir votre serveur, ou attendez et réessayez.",
   "sitePage.billing.unavailableTitle": "Les paiements ne sont pas disponibles",
-  "sitePage.billing.unavailableBody": "Le service de paiement n’est pas encore configuré, nous ne pouvons donc rien confirmer. Rien n’a été débité. Revenez à Whilo.",
+  "sitePage.billing.unavailableBody":
+    "Le service de paiement n’est pas encore configuré, nous ne pouvons donc rien confirmer. Rien n’a été débité. Revenez à Whilo.",
   "sitePage.marketplace.agents.title": "Agents — Whilo Marketplace",
   "sitePage.marketplace.agents.description":
     "Des agents créés par d’autres personnes dans Whilo. Ajoutez-en un à Whilo avec ses compétences et ses routines.",
   "sitePage.marketplace.skills.title": "Compétences — Whilo Marketplace",
-  "sitePage.marketplace.skills.description":
-    "Des compétences qu’un agent Whilo peut utiliser. Ajoutez-en une à Whilo.",
+  "sitePage.marketplace.skills.description": "Des compétences qu’un agent Whilo peut utiliser. Ajoutez-en une à Whilo.",
   "sitePage.marketplace.apps.title": "Apps — Whilo Marketplace",
   "sitePage.marketplace.apps.description":
     "Des apps et des outils qu’un agent Whilo peut utiliser. Ouvrez une app dans Whilo et choisissez-y ce à quoi elle se connecte.",
@@ -151,7 +153,6 @@ export const messages = {
   "sitePage.marketplace.skillVersion": "Version {version}",
   "sitePage.marketplace.routineOff": "Désactivée au départ",
   "sitePage.marketplace.missing.title": "Absent du Marketplace",
-  "sitePage.marketplace.missing.body":
-    "Son créateur l’a retiré, Whilo ne l’a pas approuvé, ou le lien est incorrect.",
+  "sitePage.marketplace.missing.body": "Son créateur l’a retiré, Whilo ne l’a pas approuvé, ou le lien est incorrect.",
   "sitePage.marketplace.missing.open": "Ouvrir le Marketplace",
 } as const satisfies PartialTranslation<typeof source>;

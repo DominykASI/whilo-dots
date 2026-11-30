@@ -1,9 +1,4 @@
-import {
-  APP_LOGO_COLOR_HEX,
-  APP_LOGO_EYE_HEX,
-  type AppLogoColor,
-  DEFAULT_APP_LOGO_COLOR,
-} from "@whilo/contracts/ipc";
+import { APP_LOGO_COLOR_HEX, APP_LOGO_EYE_HEX, type AppLogoColor, DEFAULT_APP_LOGO_COLOR } from "@whilo/contracts/ipc";
 import { createSignal, onSettled } from "solid-js";
 import { appPort } from "./app-port";
 

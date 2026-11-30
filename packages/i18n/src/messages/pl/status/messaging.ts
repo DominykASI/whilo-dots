@@ -26,8 +26,7 @@ export const messages = {
   "status.messaging.filesSkipped": "Niektóre pliki nie zostały wysłane: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Odpowiada w Slacku i pyta zespół",
-  "status.messaging.discordNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w Whilo.",
+  "status.messaging.discordNoAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w Whilo.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Odpowiada na Discordzie i pyta zespół",
   "status.messaging.integrationsSection": "Integracje",

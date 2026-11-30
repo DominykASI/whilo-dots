@@ -809,14 +809,14 @@ function sameUser(left: CentralAuthUser, right: CentralAuthUser): boolean {
 
 function apiErrorCode(value: unknown): string | null {
   if (!isDynamicRecord(value) || !isDynamicRecord(value.error)) return null;
-  const e = value.error as Record<string, unknown>;
+  const e = value.error;
   const code = e.code ?? e.type;
   return isString(code) && code.length <= 80 ? code : null;
 }
 
 function apiErrorMessage(value: unknown): string | null {
   if (!isDynamicRecord(value) || !isDynamicRecord(value.error)) return null;
-  const e = value.error as Record<string, unknown>;
+  const e = value.error;
   const code = isString(e.code) ? e.code : isString(e.type) ? e.type : "";
   if (code === "hosting_unavailable" || code === "hosting_not_ready") {
     return "Whilo hosting/Dots is unavailable right now (configuration pending).";

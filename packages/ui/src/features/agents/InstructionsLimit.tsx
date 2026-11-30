@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { JSX } from "@solidjs/web";
+import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 

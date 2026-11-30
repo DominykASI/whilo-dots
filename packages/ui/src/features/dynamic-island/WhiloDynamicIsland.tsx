@@ -1,3 +1,4 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { AppLogo } from "@whilo/brand";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type {
@@ -41,7 +42,6 @@ import {
 import { useText } from "@whilo/ui/text";
 import { prefersReducedMotion } from "@whilo/ui/utils";
 import type { UserErrorDetails } from "@whilo/user-errors";
-import { Dynamic, type JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

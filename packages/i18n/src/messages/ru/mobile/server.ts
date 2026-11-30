@@ -1293,8 +1293,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "Это обновление запросил(а) {member}.",
   "mobile.server.update.automatic": "{name} устанавливает обновления автоматически.",
   "mobile.server.update.autoDownloadTitle": "Скачивать обновления автоматически",
-  "mobile.server.update.autoDownloadDescription":
-    "{name} скачивает каждую новую версию Whilo, как только она выходит.",
+  "mobile.server.update.autoDownloadDescription": "{name} скачивает каждую новую версию Whilo, как только она выходит.",
   "mobile.server.update.autoInstallTitle": "Устанавливать обновления автоматически",
   "mobile.server.update.autoInstallDescription":
     "{name} перезапустится со скачанным обновлением, когда его агенты простаивают. Участники ненадолго отключатся и подключатся снова автоматически.",
@@ -1303,8 +1302,7 @@ export const messages = {
   "mobile.server.update.disabledDescription":
     "Пользователь {name} отключил обновления от участников сервера. Попросите его обновить Whilo или включить эту настройку.",
   "mobile.server.update.managedTitle": "Обновлениями управляет Host Manager",
-  "mobile.server.update.managedDescription":
-    "Whilo Host Manager обновляет {name}. Обратитесь к администратору хоста.",
+  "mobile.server.update.managedDescription": "Whilo Host Manager обновляет {name}. Обратитесь к администратору хоста.",
   "mobile.server.update.unsupportedTitle": "{name} не может обновляться сам",
   "mobile.server.update.unsupportedDescription":
     "В этой сборке Whilo нет средства обновления. Установите новую версию на {name}.",

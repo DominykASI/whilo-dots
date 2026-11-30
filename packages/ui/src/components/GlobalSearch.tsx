@@ -1,3 +1,4 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { expandChatTagReferences } from "@whilo/contracts/chat-tag-references";
 import type { AppTextKey } from "@whilo/i18n";
 import {
@@ -22,7 +23,6 @@ import {
 import type { AgentMessage, AgentProfile } from "@whilo/ui/data";
 import { AgentAvatar } from "@whilo/ui/features/agents/AgentAvatar";
 import { useText } from "@whilo/ui/text";
-import { Dynamic, type JSX } from "@solidjs/web";
 import {
   type Accessor,
   createEffect,

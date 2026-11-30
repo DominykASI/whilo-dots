@@ -1,7 +1,7 @@
+import { type QueryClient, replaceEqualDeep } from "@tanstack/react-query";
 import type { AgentEvent, TeamRealtimeEvent } from "@whilo/contracts/ipc";
 import { type PlanLimits, withUsageEvent } from "@whilo/team-client/plan-limits";
 import { reconcilePendingRequests } from "@whilo/team-client/runtime-attention";
-import { type QueryClient, replaceEqualDeep } from "@tanstack/react-query";
 import { decodeMobileBrowserTabs } from "@/features/browser/model/browser-tabs";
 import type { LiveWorkspaceStore } from "./live-workspace-store";
 import { AGENT_SETTINGS_PARTS, type QueryScope, queryKeys } from "./query-keys";

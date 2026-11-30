@@ -78,10 +78,7 @@ import { guardedListDecoder, optionalHistoryExtent, requiredString } from "@whil
 import { isDynamicRecord, isNumber, isString } from "@whilo/contracts/runtime-values";
 import { TEAM_API_ROUTES } from "@whilo/contracts/team-api-routes";
 import { AGENT_COLORS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-colors-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-notification-levels-v1";
 import {
   BROWSER_PAGE_STATE_CAPABILITY,
@@ -108,10 +105,7 @@ import {
 } from "@whilo/contracts/team-protocol/model-visibility-v1";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@whilo/contracts/team-protocol/provider-accounts-v1";
 import { ROUTINE_FLOWS_CAPABILITY } from "@whilo/contracts/team-protocol/routine-flows-v1";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@whilo/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@whilo/contracts/team-protocol/sidebar-folders-v1";
 import { type TeamProtocolSupportV1, teamProtocolUpdateDirection } from "@whilo/contracts/team-protocol/v1";
 import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES, type TeamProtocolV2Json } from "@whilo/contracts/team-protocol/v2";
 import { TEAM_PROTOCOL_V3 } from "@whilo/contracts/team-protocol/v3";

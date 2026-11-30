@@ -39,6 +39,7 @@
       "!!.agents",
       "!src/renderer/src/vendor",
       "!packages/whatsapp/vendor",
+      "!packages/whilo-swas-core",
       "!marketplace/production-catalog/bundles"
     ]
   },

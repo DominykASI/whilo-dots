@@ -24,8 +24,8 @@ import type {
   MessagingDriver,
   MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 import { parseSetMessagingEnabledInput } from "../src/main/ipc/messaging-inputs";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/messaging-pause-resume-e2e");

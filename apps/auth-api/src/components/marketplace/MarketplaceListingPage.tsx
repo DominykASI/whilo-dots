@@ -1,16 +1,16 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import type { MarketplaceAgentSkill, MarketplaceSkillSummary } from "@whilo/contracts/ipc";
 import type { SkillCategory } from "@whilo/contracts/ipc-skills";
 import {
-  createWhiloMarketplaceUrl,
   createWebAppMarketplacePath,
+  createWhiloMarketplaceUrl,
   type MarketplaceListingLink,
 } from "@whilo/contracts/marketplace-links";
 import type { AppTranslate, TranslatedLocale } from "@whilo/i18n";
 import { routineScheduleSummary } from "@whilo/ui/features/conversation/routine-schedule-ui";
 import { CATEGORY_LABELS } from "@whilo/ui/features/marketplace/marketplace-listing";
 import { type TextValue, useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import type { MarketplaceAgentListing, MarketplaceRoutineView, MarketplaceSkillView } from "../../lib/marketplace";

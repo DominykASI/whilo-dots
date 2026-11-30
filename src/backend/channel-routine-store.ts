@@ -5,7 +5,6 @@ import type {
   CreateChannelRoutineInput,
   UpdateChannelRoutineInput,
 } from "@whilo/contracts/ipc";
-import type { WhiloDatabase } from "./whilo-database";
 import {
   type DueRoutine,
   type OwnedRoutine,
@@ -16,6 +15,7 @@ import {
   type WebhookReceiveResult,
 } from "./routine-store";
 import { ROUTINE_TABLES } from "./routine-tables";
+import type { WhiloDatabase } from "./whilo-database";
 
 export interface DueChannelRoutine {
   routine: ChannelRoutine;

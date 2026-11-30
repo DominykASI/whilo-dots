@@ -354,8 +354,7 @@ export const messages = {
   "mobile.server.storage.clearCategory": "{category} wissen",
   "mobile.server.storage.clearTitle.caches": "Gecachete serverbestanden wissen?",
   "mobile.server.storage.clearTitle.logs": "Logs wissen?",
-  "mobile.server.storage.clearBody.caches":
-    "Kopieën van serverbestanden. Whilo downloadt ze opnieuw als je ze opent.",
+  "mobile.server.storage.clearBody.caches": "Kopieën van serverbestanden. Whilo downloadt ze opnieuw als je ze opent.",
   "mobile.server.storage.clearBody.logs": "Diagnostische logs. Nieuwe logs beginnen direct.",
   "mobile.server.storage.clearFailed": "Kan de gegevens niet wissen",
   "mobile.server.storage.clearFailedBody": "Whilo kan deze gegevens op de server niet wissen.",
@@ -435,8 +434,7 @@ export const messages = {
   "mobile.server.route.browserProfiles": "Browserprofielen",
   "mobile.server.browserProfiles.unavailable":
     "Alleen een eigenaar of beheerder van een online server kan de browserprofielen beheren.",
-  "mobile.server.browserProfiles.unsupported":
-    "Werk Whilo op deze server bij om de browserprofielen hier te beheren.",
+  "mobile.server.browserProfiles.unsupported": "Werk Whilo op deze server bij om de browserprofielen hier te beheren.",
   "mobile.server.browserProfiles.loading": "Browserprofielen laden…",
   "mobile.server.browserProfiles.loadFailed": "Whilo kon de browserprofielen niet laden.",
   "mobile.server.browserProfiles.saveFailed": "Whilo kon het browserprofiel niet wijzigen.",
@@ -565,8 +563,7 @@ export const messages = {
   "mobile.server.connectors.github.repositoriesTitle": "Repository’s",
   "mobile.server.connectors.github.repositoriesLoading": "Repository’s van GitHub lezen",
   "mobile.server.connectors.github.repositoriesFailed": "Whilo kan de repository’s van GitHub niet lezen.",
-  "mobile.server.connectors.github.noRepositories":
-    "De Whilo GitHub App is nog niet op een repository geïnstalleerd.",
+  "mobile.server.connectors.github.noRepositories": "De Whilo GitHub App is nog niet op een repository geïnstalleerd.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "En nog {count} repository",
     other: "En nog {count} repository’s",
@@ -767,8 +764,7 @@ export const messages = {
     "Voeg de Telegram Orchestrator toe, anders krijgt Telegram geen antwoord.",
   "mobile.server.connectors.telegram.addAgent": "Telegram Orchestrator toevoegen",
   "mobile.server.connectors.telegram.disconnectTitle": "{chat} ontkoppelen?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "De Whilo-bot verlaat {chat} en Whilo stopt daar met antwoorden.",
+  "mobile.server.connectors.telegram.disconnectBody": "De Whilo-bot verlaat {chat} en Whilo stopt daar met antwoorden.",
   "mobile.server.connectors.telegram.disconnectKept": "De gesprekken en de Telegram Orchestrator blijven in Whilo.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "Dit is de laatste chat, dus de Telegram Orchestrator en zijn gesprekken worden uit Whilo verwijderd.",

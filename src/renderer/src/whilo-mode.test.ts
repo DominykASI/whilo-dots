@@ -1,13 +1,13 @@
-import { describe, expect, it } from "vitest";
 import {
   DOTS_ONLY_TOOLS,
   DOTS_ONLY_VIEWS,
-  PETS_ALLOWED_TOOLS,
   isWhiloMode,
+  PETS_ALLOWED_TOOLS,
   toolAllowedInMode,
   viewAllowedInMode,
   WHILO_MODES,
 } from "@whilo/contracts/whilo-mode";
+import { describe, expect, it } from "vitest";
 
 // The mode is what separates the focused Pets surface from the full Dots workspace, so the
 // allow-lists are the contract both the web app and the desktop shell read. If one of these flips,

@@ -4,8 +4,7 @@ import type { messages as source } from "../../en/mobile/link";
 export const messages = {
   "mobile.link.connectFailed": "Whilo에서 연결하지 못했어요. 다시 시도해 주세요.",
   "mobile.link.invite.signInTitle": "로그인하여 이 서버에 참여",
-  "mobile.link.invite.signInDescription":
-    "컴퓨터의 Whilo에서 QR 코드를 스캔하세요. 그런 다음 초대를 확인할 수 있어요.",
+  "mobile.link.invite.signInDescription": "컴퓨터의 Whilo에서 QR 코드를 스캔하세요. 그런 다음 초대를 확인할 수 있어요.",
   "mobile.link.invite.cancel": "초대 취소",
   "mobile.link.pairing.title": "이 휴대폰 연결",
   "mobile.link.pairing.alreadySignedIn": "이미 로그인되어 있어요. 다른 계정을 연결하려면 설정에서 로그아웃하세요.",

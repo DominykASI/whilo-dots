@@ -1,5 +1,5 @@
-import { Badge, Heading, Text } from "@whilo/ui";
 import type { JSX } from "@solidjs/web";
+import { Badge, Heading, Text } from "@whilo/ui";
 import { createEffect, createSignal, For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

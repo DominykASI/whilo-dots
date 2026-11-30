@@ -45,10 +45,5 @@
     "computer-use",
     "world-legal-desk"
   ],
-  "featured": [
-    "aave",
-    "canva",
-    "notion",
-    "figma"
-  ]
+  "featured": ["aave", "canva", "notion", "figma"]
 }

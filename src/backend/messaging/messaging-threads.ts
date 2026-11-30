@@ -7,11 +7,7 @@ import type {
   MessagingPlatform,
   RoutineResultConnectionOption,
 } from "@whilo/contracts/ipc";
-import {
-  CONVERSATION_PLAN_ITEM_TYPE,
-  CONVERSATION_SUBAGENTS_ITEM_TYPE,
-  MESSAGING_LIMITS,
-} from "@whilo/contracts/ipc";
+import { CONVERSATION_PLAN_ITEM_TYPE, CONVERSATION_SUBAGENTS_ITEM_TYPE, MESSAGING_LIMITS } from "@whilo/contracts/ipc";
 import { sourceText } from "@whilo/i18n/source";
 import { Deferred, Effect, Result, Schema, type Scope } from "effect";
 import { type WhiloToolResponse, whiloToolFailure, whiloToolResult } from "../agent/routine-tools";
@@ -558,9 +554,7 @@ export class MessagingThreads {
     switch (call.tool) {
       case "messaging_remember": {
         if (link.isDirect)
-          return whiloToolFailure(
-            "A direct message is private. Facts from it are not saved for the whole workspace.",
-          );
+          return whiloToolFailure("A direct message is private. Facts from it are not saved for the whole workspace.");
         const saved = Result.try(() =>
           this.memories.saveFromTool(link.connectionId, {
             text: call.text,

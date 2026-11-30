@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { type WhiloDesktopApi, SPEECH_VOICES, type SpeechVoice } from "@whilo/contracts/ipc";
+import { SPEECH_VOICES, type SpeechVoice, type WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { translateFor } from "@whilo/i18n";
 import { createWhiloLogger } from "@whilo/logging";
 import type { Page } from "playwright-core";

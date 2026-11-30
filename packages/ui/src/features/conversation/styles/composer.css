@@ -341,8 +341,7 @@
   padding-block: 0;
   padding-inline: 12px 3px;
   color: var(--whilo-text-secondary);
-  animation: voice-morph-content-in var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-fast)
-    both;
+  animation: voice-morph-content-in var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-fast) both;
 }
 
 /* The last seconds before the time limit: the bar widens for the time left. */
@@ -417,8 +416,7 @@
 
 .voice-recording-finish {
   color: var(--whilo-bg-sidebar);
-  animation: voice-morph-content-in var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-overlay)
-    both;
+  animation: voice-morph-content-in var(--whilo-duration-slow) var(--whilo-ease-out) var(--whilo-duration-overlay) both;
 }
 
 /* Cancel sits on the bar itself, so its hover disc stays faint, like the bar. */

@@ -1,6 +1,6 @@
+import { createServerFn } from "@tanstack/solid-start";
 import type { MarketplaceAgentDetail, MarketplaceAgentRoutine, MarketplaceSkillSummary } from "@whilo/contracts/ipc";
 import { isMarketplaceAgentId, isMarketplaceSkillSlug } from "@whilo/contracts/marketplace-links";
-import { createServerFn } from "@tanstack/solid-start";
 import { runApiEffect } from "../server/effect-runtime";
 
 /** A routine as a listing page shows it. The instruction stays in the app, which shows it before Add. */

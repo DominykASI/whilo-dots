@@ -60,8 +60,7 @@ export const messages = {
   "error.remote.inviteIdentityChanged": "Tożsamość hosta zaproszenia zmieniła się podczas akceptacji.",
   "error.remote.localServerRemove": "Nie można usunąć lokalnego serwera.",
   "error.remote.desktopSetupHostUpdate": "Zaktualizuj Whilo na hoście, aby sprawdzić konfigurację zdalnego pulpitu.",
-  "error.remote.desktopTestHostUpdate":
-    "Zaktualizuj Whilo na hoście, aby przetestować konfigurację zdalnego pulpitu.",
+  "error.remote.desktopTestHostUpdate": "Zaktualizuj Whilo na hoście, aby przetestować konfigurację zdalnego pulpitu.",
   "error.remote.viewerProxyUnavailable": "Lokalny serwer proxy zdalnego podglądu jest niedostępny.",
   "error.remote.viewerTransportInvalid": "Transport zdalnego podglądu jest nieprawidłowy.",
   "error.remote.viewerProxyNoPort": "Lokalny serwer proxy zdalnego podglądu nie otrzymał portu.",

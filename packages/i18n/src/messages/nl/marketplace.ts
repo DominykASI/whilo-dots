@@ -51,7 +51,8 @@ export const messages = {
     one: "{name} verwijderd van {count} agent.",
     other: "{name} verwijderd van {count} agenten.",
   },
-  "marketplace.error.pluginsLocalOnly": "Deze plugins installeren alleen op deze computer, die de agentwerkruimtes behoudt. Schakel over naar de agenten van deze computer.",
+  "marketplace.error.pluginsLocalOnly":
+    "Deze plugins installeren alleen op deze computer, die de agentwerkruimtes behoudt. Schakel over naar de agenten van deze computer.",
   "marketplace.plugins.missing": "Deze plug-in staat niet in de Whilo-catalogus.",
   "marketplace.agents.loadingDetail": "Agentgegevens laden…",
   "marketplace.agents.skills": "Vaardigheden",

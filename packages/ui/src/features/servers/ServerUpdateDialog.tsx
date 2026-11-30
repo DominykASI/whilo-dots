@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { UpdateRestartMode } from "@whilo/contracts/ipc";
 import { Button, ConfirmDialog, Progress, Spinner, SwitchField } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import { CircleCheck, CircleDot, RotateCcw, TriangleAlert } from "../../icons";
 import { useText } from "../../text";

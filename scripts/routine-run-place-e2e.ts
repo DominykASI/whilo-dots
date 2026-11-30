@@ -11,8 +11,8 @@ import { resolve } from "node:path";
 import {
   type CreateRoutineInput,
   canAdministerServer,
-  type WhiloDesktopApi,
   type UpdateRoutineInput,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import type { SaveEventRoutineInput } from "@whilo/contracts/ipc-events";
 import { ROUTINE_RUN_PLACE_CAPABILITY } from "@whilo/contracts/team-protocol/routine-run-place-v1";
@@ -148,10 +148,10 @@ try {
       trigger: { kind: "schedule", schedule: { kind: "hourly", minute: 0 } },
       runIn: "thread",
     } satisfies SaveEventRoutineInput;
-    const saved = await page.evaluate(
-      async ([value, s]) => (await window.whilo.events.saveRoutine(value, s)).routine,
-      [event, serverId] as const,
-    );
+    const saved = await page.evaluate(async ([value, s]) => (await window.whilo.events.saveRoutine(value, s)).routine, [
+      event,
+      serverId,
+    ] as const);
     const listed = await page.evaluate(([o, s]) => window.whilo.events.listRoutines({ owner: o }, s), [
       owner,
       serverId,

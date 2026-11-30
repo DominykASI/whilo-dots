@@ -127,8 +127,7 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Publica a resposta na conversa do Slack",
   "connector.slack.orchestratorModel": "Modelo",
   "connector.slack.doneTitle": "O Whilo está em {workspace}",
-  "connector.slack.doneDescription":
-    "Mencione @Whilo em qualquer canal público ou envie uma mensagem direta para ele.",
+  "connector.slack.doneDescription": "Mencione @Whilo em qualquer canal público ou envie uma mensagem direta para ele.",
   "connector.slack.done": "Concluir",
   "connector.slack.disconnectTitle": "Desconectar {workspace}?",
   "connector.slack.disconnectDescription":

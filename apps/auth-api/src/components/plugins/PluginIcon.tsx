@@ -1,5 +1,5 @@
-import { cx } from "@whilo/ui/utils";
 import type { JSX } from "@solidjs/web";
+import { cx } from "@whilo/ui/utils";
 import { createSignal, Show } from "solid-js";
 import { pluginIconPath } from "../../lib/plugins";
 

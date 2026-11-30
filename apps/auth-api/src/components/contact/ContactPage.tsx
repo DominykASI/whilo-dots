@@ -1,5 +1,5 @@
-import { normalizeEmailAddress } from "@whilo/contracts/validation";
 import type { JSX } from "@solidjs/web";
+import { normalizeEmailAddress } from "@whilo/contracts/validation";
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_ROUTE, CONTACT_TOPICS } from "../../lib/contact";

@@ -1,5 +1,5 @@
-import { AppLogo } from "@whilo/brand";
 import type { JSX } from "@solidjs/web";
+import { AppLogo } from "@whilo/brand";
 import { createSignal, For, onSettled } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import {

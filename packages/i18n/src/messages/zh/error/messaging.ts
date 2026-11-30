@@ -9,8 +9,7 @@ export const messages = {
   // Errors of a Discord server connection, which the host sends.
   "error.messaging.discordNotConnected": "该 Discord 服务器未连接。",
   "error.messaging.discordUnsupported": "这台电脑无法连接 Discord。",
-  "error.messaging.discordRelayUnavailable":
-    "Whilo 无法在这台电脑上接收 Discord 事件。请登录，为这台电脑命名后重试。",
+  "error.messaging.discordRelayUnavailable": "Whilo 无法在这台电脑上接收 Discord 事件。请登录，为这台电脑命名后重试。",
   "error.messaging.discordRolesUnsupported": "Whilo 暂时无法列出 Discord 角色，请稍后重试。",
   // Errors of a Telegram chat connection, which the host sends.
   "error.messaging.telegramNotConnected": "该 Telegram 聊天未连接。",

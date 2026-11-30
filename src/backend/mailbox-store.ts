@@ -52,9 +52,9 @@ import { isEmptyStoredFile, parseStoredJson } from "./atomic-json-file";
 import { routineNameInLimit } from "./database/legacy-conversation-message";
 import { mailboxReactionRowKey } from "./database/mailbox-projection";
 import { MailboxDeliveryGate } from "./mailbox-delivery-gate";
-import { WhiloDatabase } from "./whilo-database";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
+import { WhiloDatabase } from "./whilo-database";
 
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;
 /** How much of a delivery's error the note for a failed request quotes. */

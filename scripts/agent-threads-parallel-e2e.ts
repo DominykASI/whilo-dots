@@ -220,9 +220,7 @@ try {
 } finally {
   if (taskId) {
     const id = taskId;
-    await page
-      .evaluate((input) => window.whilo.agent.stopTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.whilo.agent.stopTask(input), { agentId, taskId: id }).catch(() => undefined);
     await waitFor(page, "the cleanup stop", readTask, (latest) => latest?.state !== "running").catch(() => undefined);
     await page
       .evaluate((input) => window.whilo.agent.deleteTask(input), { agentId, taskId: id })

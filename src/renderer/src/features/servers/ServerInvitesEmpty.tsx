@@ -5,11 +5,11 @@
  * is still and full.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { TeamInviteSummary } from "@whilo/contracts/ipc";
 import { Button, Heading } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
 import { prefersReducedMotion } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
 
 /** A new sample row lands on each step. */

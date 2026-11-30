@@ -1,5 +1,5 @@
 import { AppLogo } from "@whilo/brand";
-import { createWebAppInvitePath, WHILO_INVITE_ORIGIN, toWhiloInviteUrl } from "@whilo/contracts/invite-links";
+import { createWebAppInvitePath, toWhiloInviteUrl, WHILO_INVITE_ORIGIN } from "@whilo/contracts/invite-links";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { detectDownloadPlatform } from "../../lib/download-platforms";

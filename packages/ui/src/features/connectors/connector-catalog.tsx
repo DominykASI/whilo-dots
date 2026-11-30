@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import type { SkillCategory } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { Lock } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import {
   DiscordMark,
   GitHubMark,

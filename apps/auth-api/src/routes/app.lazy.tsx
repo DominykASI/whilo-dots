@@ -1,6 +1,6 @@
-import { AppLoadingShell } from "@whilo/ui/features/account/AppLoadingShell";
 import { Dynamic } from "@solidjs/web";
 import { createLazyFileRoute } from "@tanstack/solid-router";
+import { AppLoadingShell } from "@whilo/ui/features/account/AppLoadingShell";
 import { type Component, createSignal, flush, lazy, onSettled, Show } from "solid-js";
 import { showSavedAppearance } from "../../../../src/renderer/src/features/web-client/web-appearance-preference";
 import "../../../../src/renderer/src/features/web-client/web-client.css";

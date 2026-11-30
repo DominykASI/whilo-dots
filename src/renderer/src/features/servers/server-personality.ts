@@ -1,4 +1,4 @@
-import type { HostPersonality, WhiloDesktopApi, ResponseStyle } from "@whilo/contracts/ipc";
+import type { HostPersonality, ResponseStyle, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { createSignal } from "solid-js";
 
 /** The personality calls of one server's host. The desktop reaches them through main. */

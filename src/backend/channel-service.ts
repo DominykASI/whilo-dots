@@ -59,8 +59,8 @@ import { CHANNEL_REPLY_ID_PREFIX, channelReplyExpectedResult, checkChannelReply,
 import { type ChannelAssignment, type ChannelContext, ChannelStore } from "./channel-store";
 import type { DeliveryContext, MailboxStore } from "./mailbox-store";
 import { type MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
-import type { WhiloDatabase } from "./whilo-database";
 import { extractJsonObject, StructuredOutputError } from "./structured-output";
+import type { WhiloDatabase } from "./whilo-database";
 
 const logger = createWhiloLogger("channel-service");
 

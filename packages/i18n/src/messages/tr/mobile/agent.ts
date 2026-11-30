@@ -144,8 +144,7 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Duraklatıldı",
   "mobile.agent.info.noRoutines": "Henüz rutin yok.",
   "mobile.agent.info.addRoutine": "Rutin ekle",
-  "mobile.agent.info.skillsUnsupported":
-    "Bu ana makine becerileri desteklemiyor. Ana makinedeki Whilo'u güncelleyin.",
+  "mobile.agent.info.skillsUnsupported": "Bu ana makine becerileri desteklemiyor. Ana makinedeki Whilo'u güncelleyin.",
   "mobile.agent.info.noSkills": "Henüz beceri yok.",
   "mobile.agent.info.skillsManaged": "Bu ajanın becerileri ana makinede yönetilir.",
   "mobile.agent.info.skillsAddOnComputer":
@@ -170,8 +169,7 @@ export const messages = {
   "mobile.agent.skill.uninstallFailed": "{name} kaldırılamadı.",
   "mobile.agent.skill.enableFailed": "{name} açılamadı.",
   "mobile.agent.skill.disableFailed": "{name} kapatılamadı.",
-  "mobile.agent.skill.manageUnsupported":
-    "Bu ana makine becerileri değiştiremez. Ana makinedeki Whilo'u güncelleyin.",
+  "mobile.agent.skill.manageUnsupported": "Bu ana makine becerileri değiştiremez. Ana makinedeki Whilo'u güncelleyin.",
   "mobile.agent.discard.title": "Değişiklikler atılsın mı?",
   "mobile.agent.discard.body": "Değişiklikleriniz kaydedilmedi.",
   "mobile.agent.discard.keepEditing": "Düzenlemeye devam et",

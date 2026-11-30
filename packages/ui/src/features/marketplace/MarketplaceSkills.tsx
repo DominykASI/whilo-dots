@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type InstalledSkill,
   type MarketplaceSkillSort,
@@ -24,7 +25,6 @@ import {
 } from "@whilo/ui";
 import { SkillGradient } from "@whilo/ui/skill-gradient";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { DialogAgents, type DialogSkill } from "./MarketplaceAgentsDialog";
 import { useInstalls } from "./MarketplaceCards";

@@ -1,7 +1,7 @@
+import { Dynamic } from "@solidjs/web";
 import type { AppTextKey } from "@whilo/i18n";
 import { Button, Globe2, MessageCircle, Workflow } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
-import { Dynamic } from "@solidjs/web";
 import { For } from "solid-js";
 
 export type WebMobilePane = "conversation" | "workspace";

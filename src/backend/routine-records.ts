@@ -4,7 +4,6 @@ import { ROUTINE_RECOVERY_RUN_ERROR_LIMIT } from "@whilo/contracts/team-protocol
 import { Effect, Schema } from "effect";
 import type { RoutineScheduler } from "./agent/routine-scheduler";
 import type { ChannelRoutineScheduler } from "./channel-routine-scheduler";
-import type { WhiloDatabase } from "./whilo-database";
 import type {
   OwnedRoutineRecord,
   ReceivedWebhookEvent,
@@ -12,6 +11,7 @@ import type {
   WebhookReceiveResult,
 } from "./routine-store";
 import { WebhookRouteStore } from "./webhook-route-store";
+import type { WhiloDatabase } from "./whilo-database";
 
 export class RoutineRecordFailed extends Schema.TaggedError<RoutineRecordFailed>()("RoutineRecordFailed", {
   operation: Schema.String,

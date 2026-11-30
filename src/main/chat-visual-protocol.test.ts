@@ -27,9 +27,7 @@ describe("visual reply pages", () => {
 describe("attachment scheme headers", () => {
   it("lets only the app read an attachment across origins", () => {
     expect(attachmentCorsHeaders(developmentUrl, developmentUrl)["Access-Control-Allow-Origin"]).toBe(developmentUrl);
-    expect(attachmentCorsHeaders("whilo-app://app", undefined)["Access-Control-Allow-Origin"]).toBe(
-      "whilo-app://app",
-    );
+    expect(attachmentCorsHeaders("whilo-app://app", undefined)["Access-Control-Allow-Origin"]).toBe("whilo-app://app");
     for (const origin of ["null", "whilo-visual://file", "https://example.com", null]) {
       expect(attachmentCorsHeaders(origin, developmentUrl)).not.toHaveProperty("Access-Control-Allow-Origin");
     }

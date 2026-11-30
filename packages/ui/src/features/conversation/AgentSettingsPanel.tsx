@@ -1,4 +1,5 @@
 import type { ExpressionId } from "@norbert_bodziony/bloub";
+import type { JSX } from "@solidjs/web";
 import { agentProviderDescriptor, agentProviderName, foreignProvider } from "@whilo/contracts/agent-providers";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import {
@@ -99,7 +100,6 @@ import {
   type BrowserProfileSelectProfile,
 } from "@whilo/ui/features/browser/BrowserProfileSelect";
 import { errorReference } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

@@ -95,6 +95,11 @@ export const WHILO_TEXT = {
   /** The Whilo side of the "How agents work as a team" section. */
   teamSection:
     "In Whilo, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job and workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+  /** Whilo's ready-made marketing employees, as the marketing pages describe them. */
+  pets: "Whilo Pets are ready-made marketing employees. Each pet keeps your brand's voice, data and past campaigns as memory. It creates content, publishes to the social networks you connect, replies to comments and runs tests. You see the estimated cost before each action, and public actions wait for your approval by default.",
+  /** The price lines that are the same on the pages about AI employee platforms. */
+  price:
+    "Whilo is free for noncommercial use; commercial use needs a license. Paid plans and credit packs start at $10.",
   /** The answer to "Can I use my … subscription with Whilo?". */
   plansFaq:
     "Yes. Whilo signs in to each provider tool with your own account: your ChatGPT plan for Codex, your Claude plan for Claude Code, and a Google AI Pro or Ultra plan for Gemini. Grok CLI uses your Grok account or an xAI API key, Cursor CLI your Cursor plan, Cline your Cline account, and Muse Code your Meta account. When a plan reaches its limit, an agent can move to a backup model on another provider. Whilo adds no charge of its own.",

@@ -1,5 +1,5 @@
-import SharedFilePreviewPanel from "@whilo/ui/features/conversation/FilePreviewPanel";
 import type { ComponentProps } from "@solidjs/web";
+import SharedFilePreviewPanel from "@whilo/ui/features/conversation/FilePreviewPanel";
 import { readPanelWidth, savePanelWidth } from "../../components/panel-width-storage";
 
 const PANEL_STORAGE_KEY = "whilo:browser-panel-width";

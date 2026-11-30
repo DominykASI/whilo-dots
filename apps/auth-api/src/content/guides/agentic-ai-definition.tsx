@@ -21,10 +21,10 @@ export function AgenticAIDefinition() {
         into your document. Next week you may need to explain the job again.
       </p>
       <p>
-        In Whilo, you could give a research agent one clear assignment: “Read these release notes, check each
-        important claim against its source, and save a short brief with links. Flag anything you cannot confirm.” The
-        agent can open pages in Whilo&apos;s built-in browser and work with files. You can then pass the brief to a
-        writing agent, or ask the same agent to draft the article.
+        In Whilo, you could give a research agent one clear assignment: “Read these release notes, check each important
+        claim against its source, and save a short brief with links. Flag anything you cannot confirm.” The agent can
+        open pages in Whilo&apos;s built-in browser and work with files. You can then pass the brief to a writing agent,
+        or ask the same agent to draft the article.
       </p>
       <p>
         You still read the result and decide whether it is ready to publish. The difference is that the agent can carry
@@ -33,14 +33,14 @@ export function AgenticAIDefinition() {
 
       <h2>What Makes the Whilo Agent Useful?</h2>
       <p>
-        <strong>It keeps a place for ongoing work.</strong> Each Whilo agent has its own instructions, conversation,
-        and workspace. If you return to a task later, the conversation and files remain on the computer running Whilo.
-        You do not have to recreate the same agent every time.
+        <strong>It keeps a place for ongoing work.</strong> Each Whilo agent has its own instructions, conversation, and
+        workspace. If you return to a task later, the conversation and files remain on the computer running Whilo. You
+        do not have to recreate the same agent every time.
       </p>
       <p>
         <strong>It can leave you a real deliverable.</strong> An answer in chat can be helpful, but a saved brief or
-        draft is easier to review, edit, and pass along. An Whilo agent can use files and a built-in browser as part
-        of the job.
+        draft is easier to review, edit, and pass along. An Whilo agent can use files and a built-in browser as part of
+        the job.
       </p>
       <p>
         <strong>It can work with another agent.</strong> A research agent can share its notes with a writing agent. A

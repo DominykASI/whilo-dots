@@ -9,10 +9,10 @@
 // The numbers below are the prototype's CSS lengths, in pixels of the 1200-wide card.
 
 import { BloubBot } from "@norbert_bodziony/bloub";
+import { render } from "@solidjs/web";
 import { APP_LOGO_CORNER, APP_LOGO_SIZE, APP_LOGO_SPARKLES, APP_LOGO_W_PATH } from "@whilo/brand/app-logo-shape";
 import { bloubAvatarProfile } from "@whilo/brand/bloub-avatar";
 import type { AvatarHue } from "@whilo/contracts/ipc";
-import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 
 export interface MarketplaceCardJob {

@@ -1,10 +1,10 @@
+import type { UseQueryResult } from "@tanstack/react-query";
 import type { BitwardenConnectorStatus } from "@whilo/contracts/ipc";
 import {
   BITWARDEN_CONNECTOR_KEY_LIMIT,
   BITWARDEN_CONNECTOR_PASSWORD_LIMIT,
   BITWARDEN_CONNECTOR_URL_LIMIT,
 } from "@whilo/contracts/team-protocol/bitwarden-connector-v1";
-import type { UseQueryResult } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { useState } from "react";
 import { Alert } from "react-native";

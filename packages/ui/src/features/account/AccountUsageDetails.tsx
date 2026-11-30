@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import { Button, Gauge, RefreshCw } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, onCleanup, Show } from "solid-js";
 import { useText } from "../../text";
 import {

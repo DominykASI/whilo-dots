@@ -21,10 +21,7 @@ import {
   type TelegramCallParams,
   type TelegramCallResult,
 } from "@whilo/contracts/signal-protocol/telegram-route";
-import {
-  STANDARD_WEBHOOKS_FORMAT,
-  type WebhookSignatureFormat,
-} from "@whilo/contracts/signal-protocol/webhook-route";
+import { STANDARD_WEBHOOKS_FORMAT, type WebhookSignatureFormat } from "@whilo/contracts/signal-protocol/webhook-route";
 import { createWhiloLogger } from "@whilo/logging";
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime, Option, Result, Scope, Semaphore } from "effect";
 import WebSocket from "ws";

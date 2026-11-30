@@ -7,19 +7,7 @@ import type {
   LocalBrowserSecretResponse,
 } from "@whilo/contracts/ipc";
 import { classifyFailure } from "@whilo/telemetry";
-import {
-  Badge,
-  Button,
-  Check,
-  Input,
-  LoaderCircle,
-  LogIn,
-  Maximize2,
-  Monitor,
-  RadioGroup,
-  toast,
-  X,
-} from "@whilo/ui";
+import { Badge, Button, Check, Input, LoaderCircle, LogIn, Maximize2, Monitor, RadioGroup, toast, X } from "@whilo/ui";
 import { StandingApprovalConfirmation } from "@whilo/ui/components/StandingApprovalConfirmation";
 import { BrowserSecretCard, type BrowserSecretVault } from "@whilo/ui/features/conversation/BrowserSecretCard";
 import { BrowserTakeoverPreview } from "@whilo/ui/features/conversation/BrowserTakeoverPreview";

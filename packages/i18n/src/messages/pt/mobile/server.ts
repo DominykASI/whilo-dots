@@ -526,8 +526,7 @@ export const messages = {
   "mobile.server.browserProxies.change": "Alterar proxy",
   "mobile.server.browserProxies.choiceHint":
     "“Automático” usa as configurações de proxy do computador que executa o servidor. Uma alteração fecha as abas abertas do perfil.",
-  "mobile.server.browserProxies.shareHint":
-    "Para usar seu computador, compartilhe-o no app do Whilo para computador.",
+  "mobile.server.browserProxies.shareHint": "Para usar seu computador, compartilhe-o no app do Whilo para computador.",
   "mobile.server.route.connectors": "Conectores",
   "mobile.server.connectors.unavailable":
     "Conecte-se a este servidor como proprietário ou administrador para gerenciar os conectores dele.",
@@ -737,8 +736,7 @@ export const messages = {
     "Mencione @Whilo em um canal. Responda ao Whilo para continuar.",
   "mobile.server.connectors.discord.missingScopes":
     "O Whilo não tem estas permissões no Discord: {scopes}. Desconecte o servidor do Discord e conecte-o novamente.",
-  "mobile.server.connectors.discord.retryAt":
-    "O Discord pediu para o Whilo aguardar. Ele tentará novamente às {time}.",
+  "mobile.server.connectors.discord.retryAt": "O Discord pediu para o Whilo aguardar. Ele tentará novamente às {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
     "O Discord não aceita mais o Whilo neste servidor do Discord. Ele pode ter sido removido. Conecte o servidor do Discord novamente.",
   "mobile.server.connectors.discord.helpSecretStorage":
@@ -799,8 +797,7 @@ export const messages = {
     "Adicione o Orquestrador do Telegram para que o Telegram receba respostas.",
   "mobile.server.connectors.telegram.addAgent": "Adicionar Orquestrador do Telegram",
   "mobile.server.connectors.telegram.disconnectTitle": "Desconectar {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "O bot do Whilo sai de {chat} e o Whilo para de responder lá.",
+  "mobile.server.connectors.telegram.disconnectBody": "O bot do Whilo sai de {chat} e o Whilo para de responder lá.",
   "mobile.server.connectors.telegram.disconnectKept": "As conversas e o Orquestrador do Telegram continuam no Whilo.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "Este é o último chat, então o Orquestrador do Telegram e as conversas dele são excluídos do Whilo.",
@@ -877,8 +874,7 @@ export const messages = {
     "O Whilo sai do WhatsApp em {number}. Se o Whilo estava desligado, remova também o dispositivo em WhatsApp > Dispositivos conectados.",
   "mobile.server.connectors.whatsapp.disconnectEffect":
     "Ninguém poderá mais acessar seus agentes por meio de {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept":
-    "As conversas e o Orquestrador do WhatsApp continuam no Whilo.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "As conversas e o Orquestrador do WhatsApp continuam no Whilo.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
     "Este é o último número, então o Orquestrador do WhatsApp e as conversas dele são excluídos do Whilo.",
   "mobile.server.connectors.whatsapp.keep": "Manter vinculado",

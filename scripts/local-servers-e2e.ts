@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { LOCAL_SERVER_LIMIT, type WhiloDesktopApi, type ServerSummary } from "@whilo/contracts/ipc";
+import { LOCAL_SERVER_LIMIT, type ServerSummary, type WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { en } from "@whilo/i18n";
 import { createWhiloLogger } from "@whilo/logging";
 import type { Page } from "playwright-core";

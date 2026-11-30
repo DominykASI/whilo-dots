@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   VaultCardBrand,
   VaultCardSummary,
@@ -69,7 +70,6 @@ import {
   X,
 } from "@whilo/ui";
 import type { UserErrorDetails } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createStore, For, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";
 import { VaultLinkAccount, type VaultLinkAccountProps } from "./VaultLinkAccount";

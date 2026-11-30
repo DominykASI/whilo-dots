@@ -1,5 +1,5 @@
-import { isAgentProvider, providerDisplayName } from "@whilo/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { isAgentProvider, providerDisplayName } from "@whilo/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import Plus from "lucide-react-native/icons/plus";

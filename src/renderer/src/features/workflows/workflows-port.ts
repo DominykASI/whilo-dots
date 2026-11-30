@@ -1,8 +1,8 @@
 import {
   type AgentAccessLevels,
   MESSAGING_LIMITS,
-  type WhiloDesktopApi,
   type ServerSummary,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import type {
   WorkflowDiscordServer,

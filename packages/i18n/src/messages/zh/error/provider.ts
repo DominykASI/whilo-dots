@@ -12,8 +12,7 @@ export const messages = {
   "error.provider.acpSignInLost": "{provider} 的登录已失效，Whilo 已结束其进程。请重新发送消息。",
   "error.provider.acpMcpNotLoaded":
     "{provider} 没有加载 Whilo 的工具，因此此智能体无法使用这些工具，也无法联系队友。{provider} 的团队策略可能会阻止本地 MCP 服务器。请让团队管理员允许它们，然后重试。",
-  "error.provider.endpointsReadOnly":
-    "已保存的端点由更新版本的 Whilo 写入，或文件无法读取。请更新 Whilo 后再修改。",
+  "error.provider.endpointsReadOnly": "已保存的端点由更新版本的 Whilo 写入，或文件无法读取。请更新 Whilo 后再修改。",
   "error.provider.endpointNoSecureStorage":
     "该电脑没有安全存储，无法保存 API 密钥或请求头。请移除它们，或改用无需凭据的端点。",
   "error.provider.endpointDuplicate": "已存在使用该服务商 ID 的端点。请先移除它，或改用其他 ID。",
@@ -189,8 +188,7 @@ export const messages = {
     "OpenCode 免费模型已达到使用上限。所有免费模型共用这一上限。要继续，请在 OpenCode 设置中粘贴 OpenCode Go 密钥，或选择其他提供商的模型。",
   "error.provider.opencodeProviderFailed":
     "模型服务商一侧发生故障，不是你的网络问题。请稍后重试或改用其他模型。\n{detail}",
-  "error.provider.opencodeNetwork":
-    "OpenCode 无法连接模型服务商。请检查运行 Whilo 的电脑的网络连接后重试。\n{detail}",
+  "error.provider.opencodeNetwork": "OpenCode 无法连接模型服务商。请检查运行 Whilo 的电脑的网络连接后重试。\n{detail}",
   "error.provider.codexStateBusy": "ChatGPT 仍在为上一次启动准备本地历史记录。请等几分钟，然后重试。",
   "error.provider.realtimeLimitZero":
     "由于 Whilo 的实时 CPU 限制为 0，Linux 停止了该提供方。此限制来自你的系统。请安装并启动 rtkit（`rtkit-daemon`），运行 `systemctl --user restart xdg-desktop-portal`，然后重新启动 Whilo。缺少 rtkit 时，仅重启 xdg-desktop-portal 没有作用。",

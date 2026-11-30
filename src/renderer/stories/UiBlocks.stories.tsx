@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   UiBlockResponse,
   UiBlockSpec,
@@ -12,7 +13,6 @@ import { UiChoiceBlock } from "@whilo/ui/features/conversation/ui-blocks/UiChoic
 import { UiConfirmBlock } from "@whilo/ui/features/conversation/ui-blocks/UiConfirmBlock";
 import { UiFormBlock } from "@whilo/ui/features/conversation/ui-blocks/UiFormBlock";
 import { UiQuickReplies } from "@whilo/ui/features/conversation/ui-blocks/UiQuickReplies";
-import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

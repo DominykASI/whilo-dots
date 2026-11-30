@@ -78,11 +78,11 @@ import {
   IPC_ENDPOINTS,
   type IpcEndpointGroup,
   LOCAL_SERVER_ID,
-  type WhiloDesktopApi,
   type RequestEndpoint,
   type ServerScope,
   type ServerSummary,
   type Untyped,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import {
   decodeEventActivity,

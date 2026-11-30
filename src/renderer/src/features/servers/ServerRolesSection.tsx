@@ -1,14 +1,9 @@
-import type {
-  AgentAccessChange,
-  AgentAccessRole,
-  AgentAccessSnapshot,
-  WhiloDesktopApi,
-} from "@whilo/contracts/ipc";
+import type { JSX } from "@solidjs/web";
+import type { AgentAccessChange, AgentAccessRole, AgentAccessSnapshot, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { AGENT_ACCESS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-access-v1";
 import { Alert, AlertContent, AlertDescription } from "@whilo/ui";
 import { type RoleAgent, type ServerRolePage, ServerRolesPanel } from "@whilo/ui/features/servers/ServerRoles";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";

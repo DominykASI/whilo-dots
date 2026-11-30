@@ -1,5 +1,5 @@
-import { type MobilePlatformLogoVariant, PlatformLogo, type PlatformLogoVariant } from "@whilo/brand";
 import { Link } from "@tanstack/solid-router";
+import { type MobilePlatformLogoVariant, PlatformLogo, type PlatformLogoVariant } from "@whilo/brand";
 import { For, Show } from "solid-js";
 import { DOWNLOAD_PLATFORM_ORDER, DOWNLOAD_PLATFORMS } from "../../lib/download-platforms";
 import { EXTERNAL_LINK_REL } from "../../lib/landing-links";

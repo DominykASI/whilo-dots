@@ -4,8 +4,7 @@ import type { messages as source } from "../../en/error/import";
 export const messages = {
   "error.import.manifestNotJson": "{manifest}이(가) 올바른 JSON이 아니에요.",
   "error.import.notAgentExport": "{manifest}은(는) Whilo 에이전트 내보내기 파일이 아니에요.",
-  "error.import.newerExportSkill":
-    "더 최신 내보내기 스킬로 만든 파일이에요. Whilo을 업데이트한 후 다시 시도해 주세요.",
+  "error.import.newerExportSkill": "더 최신 내보내기 스킬로 만든 파일이에요. Whilo을 업데이트한 후 다시 시도해 주세요.",
   "error.import.noAgents": "내보내기 파일에 에이전트가 없어요.",
   "error.import.tooManyAgents": "내보내기 파일에 에이전트가 {limit}개를 넘게 들어 있어요.",
   "error.import.tooManyChannels": "내보내기 파일에 채널이 {limit}개를 넘게 들어 있어요.",
@@ -55,8 +54,7 @@ export const messages = {
   "error.import.transferRemoteTooLarge":
     "참여 중인 서버용 이전 파일은 100 MB 이하여야 해요. 워크스페이스 파일을 끄거나 에이전트를 더 적게 내보내 주세요.",
   "error.import.transferNotFile": "이 파일은 Whilo 이전 파일이 아니에요.",
-  "error.import.transferNewer":
-    "더 최신 버전의 Whilo으로 만든 파일이에요. Whilo을 업데이트한 후 다시 시도해 주세요.",
+  "error.import.transferNewer": "더 최신 버전의 Whilo으로 만든 파일이에요. Whilo을 업데이트한 후 다시 시도해 주세요.",
   "error.import.transferEmpty": "파일에 에이전트도 설정도 없어요.",
   "error.import.transferTooLarge":
     "이전 파일은 2 GB 이하, 파일 50,000개 이하여야 해요. 워크스페이스 파일을 끄거나 에이전트를 더 적게 내보내 주세요.",

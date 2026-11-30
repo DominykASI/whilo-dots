@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { EventFilterDraft } from "@whilo/contracts/event-filter-value";
 import type { WebhookTestResult } from "@whilo/contracts/ipc-events";
 import type { AppTextKey } from "@whilo/i18n";
 import { Button, Check, ChevronDown, ChevronRight, Text, Webhook } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show } from "solid-js";
 import { useText } from "../../text";
 import { CodeBlock } from "./CodeBlock";

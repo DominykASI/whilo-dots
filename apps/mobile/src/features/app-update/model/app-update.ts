@@ -1,11 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   isNewerMobileVersion,
   MOBILE_CHANGELOG_PATH,
   type MobileReleaseNotes,
   parseMobileReleaseNotes,
 } from "@whilo/contracts/mobile-features";
-import { useQuery } from "@tanstack/react-query";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import * as Updates from "expo-updates";
 import { useEffect } from "react";
 import { AppState, Linking } from "react-native";
@@ -14,6 +13,7 @@ import { useMobileSession } from "@/features/auth/context/mobile-session-context
 import { devLatestAppVersion } from "@/shared/lib/dev-feature-overrides";
 import { currentAppVersion, refreshMobileFeatures, useLatestAppVersion } from "@/shared/lib/mobile-features";
 import { isIOS } from "@/shared/lib/platform";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /**
  * An update the app can offer. `ready` is an over-the-air bundle that `expo-updates` has already

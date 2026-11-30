@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   BROWSER_PROXY_ADDRESS_MAX,
   type BrowserProxyComputer,
@@ -35,7 +36,6 @@ import {
   Trash2,
   Waypoints,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createStore, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

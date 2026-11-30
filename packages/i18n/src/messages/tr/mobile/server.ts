@@ -362,8 +362,7 @@ export const messages = {
   "mobile.server.storage.clearCategory": "Temizle: {category}",
   "mobile.server.storage.clearTitle.caches": "Önbelleğe alınan sunucu dosyaları temizlensin mi?",
   "mobile.server.storage.clearTitle.logs": "Günlükler temizlensin mi?",
-  "mobile.server.storage.clearBody.caches":
-    "Sunucu dosyalarının kopyaları. Whilo açtığınızda bunları tekrar indirir.",
+  "mobile.server.storage.clearBody.caches": "Sunucu dosyalarının kopyaları. Whilo açtığınızda bunları tekrar indirir.",
   "mobile.server.storage.clearBody.logs": "Tanılama günlükleri. Yeni günlükler hemen başlar.",
   "mobile.server.storage.clearFailed": "Veriler temizlenemedi",
   "mobile.server.storage.clearFailedBody": "Whilo sunucudaki bu verileri temizleyemedi.",
@@ -528,8 +527,7 @@ export const messages = {
   "mobile.server.browserProxies.change": "Proxy'yi değiştir",
   "mobile.server.browserProxies.choiceHint":
     "“Otomatik”, sunucuyu çalıştıran bilgisayarın proxy ayarlarını kullanır. Bir değişiklik profilin açık sekmelerini kapatır.",
-  "mobile.server.browserProxies.shareHint":
-    "Bilgisayarınızı kullanmak için onu Whilo masaüstü uygulamasında paylaşın.",
+  "mobile.server.browserProxies.shareHint": "Bilgisayarınızı kullanmak için onu Whilo masaüstü uygulamasında paylaşın.",
   "mobile.server.route.connectors": "Bağlayıcılar",
   "mobile.server.connectors.unavailable":
     "Bağlayıcılarını yönetmek için bu sunucuya sahip veya yönetici olarak bağlanın.",
@@ -736,8 +734,7 @@ export const messages = {
     "Bir kanalda @Whilo'tan bahsedin. Devam etmek için Whilo'a yanıt verin.",
   "mobile.server.connectors.discord.missingScopes":
     "Whilo Discord'da şu izinlere sahip değil: {scopes}. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
-  "mobile.server.connectors.discord.retryAt":
-    "Discord Whilo'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
+  "mobile.server.connectors.discord.retryAt": "Discord Whilo'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
   "mobile.server.connectors.discord.helpInvalidToken":
     "Discord artık bu Discord sunucusunda Whilo'u kabul etmiyor. Kaldırılmış olabilir. Discord sunucusunu tekrar bağlayın.",
   "mobile.server.connectors.discord.helpSecretStorage":

@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { type AgentProviderId, agentProviderName } from "@whilo/contracts/agent-providers";
 import type { AppFormat } from "@whilo/i18n";
 import { Button, ErrorReference, TriangleAlert } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show } from "solid-js";
 import { createCodeSignInFallback } from "../../components/createCodeSignInFallback";
 import { useText } from "../../text";

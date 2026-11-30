@@ -1,9 +1,4 @@
-import {
-  localizeSourceText,
-  type SourceMessages,
-  sourceTranslateFor,
-  type TranslatedLocale,
-} from "@whilo/i18n/source";
+import { localizeSourceText, type SourceMessages, sourceTranslateFor, type TranslatedLocale } from "@whilo/i18n/source";
 import { redactText } from "@whilo/logging";
 import { errnoCode, errorReference, NETWORK_MESSAGE, normalizeMessage } from "./reference";
 

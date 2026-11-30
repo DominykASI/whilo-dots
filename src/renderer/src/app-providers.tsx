@@ -1,5 +1,5 @@
-import type { ChatWindowTarget } from "@whilo/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { ChatWindowTarget } from "@whilo/contracts/ipc";
 import { type ParentProps, Show } from "solid-js";
 import { AnsweredPromptsProvider } from "./answered-prompts";
 import { AppBootstrap } from "./app-bootstrap";

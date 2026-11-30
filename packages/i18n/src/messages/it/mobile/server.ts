@@ -278,8 +278,7 @@ export const messages = {
   "mobile.server.settings.identitySaveFailed": "Impossibile salvare il nome e il logo del server. Riprova.",
   "mobile.server.settings.identityNotAllowed":
     "Solo un proprietario o un amministratore può cambiare il nome e il logo del server.",
-  "mobile.server.settings.identityUnsupported":
-    "Aggiorna Whilo su questo server per cambiarne qui il nome e il logo.",
+  "mobile.server.settings.identityUnsupported": "Aggiorna Whilo su questo server per cambiarne qui il nome e il logo.",
   "mobile.server.settings.identityOffline": "Connettiti a questo server per cambiarne il nome e il logo.",
   "mobile.server.route.cropLogo": "Ritaglia logo",
   "mobile.server.members.remove": "Rimuovi membro",
@@ -771,8 +770,7 @@ export const messages = {
     "Whilo su {host} non può ricevere i messaggi di Telegram. Su {host}, accedi, dai un nome al server nelle impostazioni del server e tieni Whilo aperto.",
   "mobile.server.connectors.telegram.helpError":
     "Whilo non riesce a raggiungere questa chat. Riconnettiti, oppure disconnetti la chat.",
-  "mobile.server.connectors.telegram.retryAt":
-    "Telegram ha chiesto a Whilo di aspettare. Nuovo tentativo alle {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram ha chiesto a Whilo di aspettare. Nuovo tentativo alle {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Collega una chat",
   "mobile.server.connectors.telegram.linkAnother": "Collega un'altra chat",
   "mobile.server.connectors.telegram.linkFooter":
@@ -790,8 +788,7 @@ export const messages = {
     "Aggiungi il Telegram Orchestrator, altrimenti Telegram non riceve risposta.",
   "mobile.server.connectors.telegram.addAgent": "Aggiungi il Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Disconnettere {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "Il bot Whilo esce da {chat} e Whilo smette di rispondere lì.",
+  "mobile.server.connectors.telegram.disconnectBody": "Il bot Whilo esce da {chat} e Whilo smette di rispondere lì.",
   "mobile.server.connectors.telegram.disconnectKept": "Le conversazioni e il Telegram Orchestrator restano in Whilo.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "È l’ultima chat, quindi il Telegram Orchestrator e le sue conversazioni vengono eliminati da Whilo.",
@@ -812,8 +809,7 @@ export const messages = {
     "WhatsApp ha rimosso questo server dai dispositivi collegati. Collega di nuovo il numero.",
   "mobile.server.connectors.whatsapp.helpError":
     "Whilo non riesce a raggiungere WhatsApp su questo numero. Riconnettiti, oppure disconnetti il numero.",
-  "mobile.server.connectors.whatsapp.retryAt":
-    "WhatsApp ha chiesto a Whilo di aspettare. Nuovo tentativo alle {time}.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp ha chiesto a Whilo di aspettare. Nuovo tentativo alle {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Ricollega",
   "mobile.server.connectors.whatsapp.ownNumber": "Numero personale",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
@@ -866,8 +862,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.disconnectBody":
     "Whilo esce da WhatsApp su {number}. Se Whilo era spento, rimuovi anche il dispositivo in WhatsApp > Dispositivi collegati.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "Nessuno può più raggiungere i tuoi agenti tramite {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept":
-    "Le conversazioni e il WhatsApp Orchestrator restano in Whilo.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "Le conversazioni e il WhatsApp Orchestrator restano in Whilo.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
     "È l'ultimo numero, quindi il WhatsApp Orchestrator e le sue conversazioni vengono eliminati da Whilo.",
   "mobile.server.connectors.whatsapp.keep": "Resta collegato",
@@ -1188,8 +1183,7 @@ export const messages = {
   "mobile.server.update.disabledDescription":
     "L'utente di {name} ha disattivato gli aggiornamenti dai membri del server. Chiedigli di aggiornare Whilo o di riattivare l'impostazione.",
   "mobile.server.update.managedTitle": "Gli aggiornamenti sono controllati da un Host Manager",
-  "mobile.server.update.managedDescription":
-    "Whilo Host Manager aggiorna {name}. Contatta l'amministratore dell'host.",
+  "mobile.server.update.managedDescription": "Whilo Host Manager aggiorna {name}. Contatta l'amministratore dell'host.",
   "mobile.server.update.unsupportedTitle": "{name} non può aggiornarsi da solo",
   "mobile.server.update.unsupportedDescription":
     "Questa build di Whilo non ha un sistema di aggiornamento. Installa una nuova versione su {name}.",

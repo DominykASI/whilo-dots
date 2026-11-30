@@ -17,8 +17,7 @@ export const messages = {
     "Der Aktualisierungsdienst hat nicht geantwortet. Whilo versucht es in einigen Minuten automatisch erneut.",
   "error.update.checkNoRelease":
     "Für diese Plattform wurde keine veröffentlichte Aktualisierung gefunden. Whilo versucht es in einigen Minuten automatisch erneut.",
-  "error.update.managedByNix":
-    "Nix installiert Aktualisierungen für diese Kopie von Whilo. Aktualisiere sie mit Nix.",
+  "error.update.managedByNix": "Nix installiert Aktualisierungen für diese Kopie von Whilo. Aktualisiere sie mit Nix.",
   "error.update.managedByHost":
     "Aktualisierungen auf diesem Mac werden vom Host installiert. Die Aktualisierung bleibt bereit, bis die Host-Wartung ausgeführt wird.",
   "error.update.siblingSession":

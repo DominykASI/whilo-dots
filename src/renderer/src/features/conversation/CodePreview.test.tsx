@@ -1,13 +1,11 @@
+import { render, screen } from "@solidjs/testing-library";
 import { CHAT_HTML_PREVIEW_POLICY } from "@whilo/contracts/chat-preview";
 import { MarkdownMessageText } from "@whilo/ui/features/conversation/MarkdownMessageText";
-import { render, screen } from "@solidjs/testing-library";
 import { expect, it, vi } from "vitest";
 
 // Agent HTML, also from a teammate's host, renders inside the renderer that holds the IPC bridge.
 it("shows agent HTML in a frame that runs no scripts and loads nothing from a server", async () => {
-  const body = ["```html", '<img src="https://example.com/pixel.png"><script>parent.whilo</script>', "```"].join(
-    "\n",
-  );
+  const body = ["```html", '<img src="https://example.com/pixel.png"><script>parent.whilo</script>', "```"].join("\n");
   render(() => <MarkdownMessageText body={body} agents={[]} onSelectAgent={vi.fn()} onOpenLink={vi.fn()} />);
 
   const frame = await screen.findByTitle("HTML preview");

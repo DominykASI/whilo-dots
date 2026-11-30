@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentDockDisplay, AgentDockDisplayInfo, AgentDockEdge } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import {
@@ -19,7 +20,6 @@ import {
 } from "@whilo/ui";
 import type { ComposerAgent } from "@whilo/ui/data";
 import { AgentAvatar } from "@whilo/ui/features/agents/AgentAvatar";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { useI18n } from "../../i18n-context";
 import { agentDockPort } from "../agent-dock/agent-dock-port";

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import type {
   AccountUsage,
@@ -50,14 +51,15 @@ import {
 } from "@whilo/ui";
 import { ContentExitMotion } from "@whilo/ui/menu-motion";
 import { cx } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { formatUsageReset, usageWindowLabel } from "../features/account/account-usage-view";
 import { type TextValue, useText } from "../text";
 import { createScrollFades } from "./createScrollFades";
 import { EffortTrack } from "./EffortTrack";
 import { REASONING_LABEL, reasoningLabel } from "./model-effort";
+
 export { REASONING_LABEL, reasoningLabel };
+
 import { findModelOption, providerAccountName } from "./provider-accounts";
 import {
   customProviderIds,
@@ -1135,8 +1137,13 @@ export function ProviderModelPicker(props: ProviderModelPickerProps) {
                           when={effortModel()?.variants.length}
                           fallback={
                             <EffortTrack
-                              levels={effortOptions().map((option) => option.id) as AgentReasoningEffort[]}
-                              value={() => effortValue() as AgentReasoningEffort | undefined}
+                              levels={effortOptions()
+                                .map((option) => option.id)
+                                .filter(isReasoningEffort)}
+                              value={() => {
+                                const effort = effortValue();
+                                return isReasoningEffort(effort) ? effort : undefined;
+                              }}
                               onPick={(level) => chooseEffort(level)}
                               disabled={props.disabled || effortLocked()}
                               t={t}
@@ -1152,7 +1159,9 @@ export function ProviderModelPicker(props: ProviderModelPickerProps) {
                             optionTextValue="name"
                             value={effortOptions().find((option) => option.id === effortValue())}
                             onChange={(option) => option && chooseEffort(option.id)}
-                            itemComponent={(item) => <SelectItem item={item.item}>{item.item.rawValue.name}</SelectItem>}
+                            itemComponent={(item) => (
+                              <SelectItem item={item.item}>{item.item.rawValue.name}</SelectItem>
+                            )}
                           >
                             <SelectTrigger
                               size="sm"

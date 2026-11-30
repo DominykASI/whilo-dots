@@ -137,16 +137,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Veröffentlicht die Antwort im Slack-Thread",
   "connector.slack.orchestratorModel": "Modell",
   "connector.slack.doneTitle": "Whilo ist in {workspace}",
-  "connector.slack.doneDescription":
-    "Erwähne @Whilo in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
+  "connector.slack.doneDescription": "Erwähne @Whilo in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
   "connector.slack.done": "Fertig",
   "connector.slack.disconnectTitle": "{workspace} trennen?",
   "connector.slack.disconnectDescription":
     "Whilo antwortet nicht mehr in {workspace} und entfernt sein Slack-Token von diesem Computer.",
   "connector.slack.disconnectDescriptionHost":
     "Whilo antwortet nicht mehr in {workspace} und entfernt sein Slack-Token von {host}.",
-  "connector.slack.disconnectEffect":
-    "Personen in {workspace} können deine Agenten nicht mehr über @Whilo erreichen.",
+  "connector.slack.disconnectEffect": "Personen in {workspace} können deine Agenten nicht mehr über @Whilo erreichen.",
   "connector.slack.removeEffectKept": "Die Unterhaltungen und der Slack Orchestrator bleiben in Whilo erhalten.",
   "connector.slack.removeEffectDeleted": "Der Slack Orchestrator und seine Unterhaltungen werden aus Whilo gelöscht.",
   "connector.slack.keep": "Verbunden lassen",

@@ -1,3 +1,4 @@
+import { render, screen, waitFor } from "@solidjs/testing-library";
 import {
   CHAT_VISUAL_CONTEXT_LIMIT,
   CHAT_VISUAL_FRAME_SANDBOX,
@@ -6,7 +7,6 @@ import {
 } from "@whilo/contracts/chat-visual";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import { ChatVisual } from "@whilo/ui/features/conversation/ChatVisual";
-import { render, screen, waitFor } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // The browser client shows an agent's page from its HTML. The page runs scripts next to the app

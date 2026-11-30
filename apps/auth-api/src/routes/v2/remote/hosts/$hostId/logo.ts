@@ -1,5 +1,5 @@
-import { isUuidV4 } from "@whilo/contracts/validation";
 import { createFileRoute } from "@tanstack/solid-router";
+import { isUuidV4 } from "@whilo/contracts/validation";
 import { Effect } from "effect";
 import { AvatarUploadError, readAvatarUpload } from "../../../../../server/avatar-storage";
 import { runApiResponse } from "../../../../../server/effect-runtime";

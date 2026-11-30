@@ -265,11 +265,7 @@
   );
 }
 
-:root[data-whilo-window-glass]
-  .app-window
-  .message-entry-user
-  .ui-bubble.message-bubble-colored
-  > .ui-bubble-content {
+:root[data-whilo-window-glass] .app-window .message-entry-user .ui-bubble.message-bubble-colored > .ui-bubble-content {
   background: color-mix(
     in srgb,
     color-mix(in srgb, var(--message-chat-color) var(--message-bubble-tint-amount), var(--window-solid-surface-raised))

@@ -1,5 +1,5 @@
-import * as SecureStore from "./persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "./persistent-storage";
 
 /** How the pane of a wide window shows: the full list, or its avatars only. */
 export type SplitPaneMode = "list" | "rail";

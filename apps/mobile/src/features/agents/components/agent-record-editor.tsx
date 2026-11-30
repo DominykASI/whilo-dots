@@ -1,4 +1,5 @@
 import { Host, Switch } from "@expo/ui";
+import { type QueryKey, useQueryClient } from "@tanstack/react-query";
 import { eventFilterDraftsValid, eventFiltersFromDrafts } from "@whilo/contracts/event-filter-value";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import {
@@ -23,7 +24,6 @@ import {
   routineScheduleToDraft,
   switchDraftKind,
 } from "@whilo/team-client/routine-schedule-draft";
-import { type QueryKey, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";
 import { Typography } from "heroui-native";

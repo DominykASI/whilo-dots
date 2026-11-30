@@ -1,3 +1,5 @@
+import type { JSX } from "@solidjs/web";
+import type { BundledPlugin } from "@whilo/contracts/ipc";
 import {
   Button,
   ExternalLink,
@@ -14,15 +16,13 @@ import {
 } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
 import { createMemo, For, Show } from "solid-js";
-import type { BundledPlugin } from "@whilo/contracts/ipc";
-import type { JSX } from "@solidjs/web";
+import { IntegrationPage } from "../settings/IntegrationLayout";
 import { DialogAgents, type DialogSkill } from "./MarketplaceAgentsDialog";
-import { MarketplaceSearch } from "./MarketplaceSkills";
 import { ListingPanel, MissingNotice } from "./MarketplaceParts";
+import { MarketplaceSearch } from "./MarketplaceSkills";
+import type { MarketplaceScope } from "./marketplace-view";
 import { PluginArt } from "./PluginArt";
 import { bundledPlugin, pluginGroupsOf } from "./plugins-catalog";
-import type { MarketplaceScope } from "./marketplace-view";
-import { IntegrationPage } from "../settings/IntegrationLayout";
 
 function pluginRef(plugin: BundledPlugin): DialogSkill {
   return { id: `plugin:${plugin.id}`, name: plugin.name };
@@ -136,7 +136,7 @@ export function PluginPage(props: { scope: MarketplaceScope; pluginId: string })
           subtitle={
             <>
               <Text as="span" variant="body-sm" tone="muted">
-                {entry().creatorName} · v{entry().version}
+                {entry().creatorName} · {t("skill.version", { version: entry().version })}
               </Text>
               <br />
               <Text as="span" variant="body-sm" class="marketplace-app-page-tagline">

@@ -67,11 +67,7 @@
    to a radius of 0.45 of the art, so the ball is opaque past the clip 0.25px inside the felt box, on
    a raspberry fill, as on the pill. The mark sits 2px further in than the count, closer to the face. */
 .agent-row-agent-status.agent-row-agent-status-routine-failed {
-  --sidebar-felt-under: linear-gradient(
-    to bottom,
-    var(--whilo-felt-raspberry-top),
-    var(--whilo-felt-raspberry-bottom)
-  );
+  --sidebar-felt-under: linear-gradient(to bottom, var(--whilo-felt-raspberry-top), var(--whilo-felt-raspberry-bottom));
 
   inset-inline-end: calc(-1px - var(--sidebar-felt-ring-border));
   bottom: calc(1px - var(--sidebar-felt-ring-border));

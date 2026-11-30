@@ -1,6 +1,6 @@
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { analyticsRange, canAdministerServer } from "@whilo/contracts/ipc";
 import type { MobileTextKey } from "@whilo/i18n/mobile";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { type PropsWithChildren, useEffect, useRef, useState } from "react";

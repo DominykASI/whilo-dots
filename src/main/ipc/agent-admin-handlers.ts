@@ -45,20 +45,14 @@ import {
   AGENT_BACKUP_MODELS_CAPABILITY,
   AGENT_BACKUP_MODELS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-backup-models-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
 import {
   AGENT_HOST_SETTINGS_CAPABILITY,
   AGENT_HOST_SETTINGS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-host-settings-v1";
 import { AGENT_INSTALL_CAPABILITY, AGENT_INSTALL_ROUTES } from "@whilo/contracts/team-protocol/agent-install-v1";
 import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@whilo/contracts/team-protocol/agent-new-chat-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@whilo/contracts/team-protocol/agent-plan-card-v1";
 import {
   AGENT_PUBLISH_CAPABILITY,
   AGENT_PUBLISH_IMAGE_BYTES,
@@ -73,10 +67,7 @@ import {
   BROWSER_PROFILES_CAPABILITY,
   BROWSER_PROFILES_ROUTES,
 } from "@whilo/contracts/team-protocol/browser-profiles-v1";
-import {
-  BROWSER_PROXIES_CAPABILITY,
-  BROWSER_PROXIES_ROUTES,
-} from "@whilo/contracts/team-protocol/browser-proxies-v1";
+import { BROWSER_PROXIES_CAPABILITY, BROWSER_PROXIES_ROUTES } from "@whilo/contracts/team-protocol/browser-proxies-v1";
 import type { TeamCurrentCapability } from "@whilo/contracts/team-protocol/current";
 import { SKILLS_ADMIN_CAPABILITY, SKILLS_ADMIN_ROUTES } from "@whilo/contracts/team-protocol/skills-admin-v1";
 import { sourceText } from "@whilo/i18n/source";

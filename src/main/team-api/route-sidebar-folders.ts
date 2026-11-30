@@ -1,7 +1,4 @@
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@whilo/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@whilo/contracts/team-protocol/sidebar-folders-v1";
 import { sourceText } from "@whilo/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseSidebarFolderAction } from "../ipc/agent-inputs";

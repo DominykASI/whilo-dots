@@ -52,7 +52,8 @@ export const messages = {
     one: "{name} を {count} 体のエージェントから削除しました。",
     other: "{name} を {count} 体のエージェントから削除しました。",
   },
-  "marketplace.error.pluginsLocalOnly": "これらのプラグインは、エージェントのワークスペースを保持するこのコンピューターにのみインストールされます。このコンピューターのエージェントに切り替えてください。",
+  "marketplace.error.pluginsLocalOnly":
+    "これらのプラグインは、エージェントのワークスペースを保持するこのコンピューターにのみインストールされます。このコンピューターのエージェントに切り替えてください。",
 
   "marketplace.plugins.missing": "このプラグインは Whilo のカタログにありません。",
 

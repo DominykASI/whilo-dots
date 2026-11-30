@@ -1,6 +1,6 @@
+import type { ComponentProps, JSX } from "@solidjs/web";
 import { classifyFailure, type FailureProperties, type NotificationMetadata } from "@whilo/telemetry";
 import { errorReference } from "@whilo/user-errors";
-import type { ComponentProps, JSX } from "@solidjs/web";
 import { createEffect, createSignal, omit, onSettled } from "solid-js";
 import {
   Toaster as Sonner,

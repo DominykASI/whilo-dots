@@ -1,3 +1,4 @@
+import type { UseQueryResult } from "@tanstack/react-query";
 import {
   MESSAGING_LIMITS,
   type MessagingConnection,
@@ -6,7 +7,6 @@ import {
   type WhatsAppPairingRequest,
   type WhatsAppSender,
 } from "@whilo/contracts/ipc";
-import type { UseQueryResult } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import UserRound from "lucide-react-native/icons/user-round";

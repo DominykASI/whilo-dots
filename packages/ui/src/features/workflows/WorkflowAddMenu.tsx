@@ -4,6 +4,7 @@
  * only the kinds that the host allows.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { WorkflowNodeKind } from "@whilo/contracts/ipc";
 import type { AppTextKey, AppTranslate } from "@whilo/i18n";
 import {
@@ -27,7 +28,6 @@ import {
   UserCheck,
   Zap,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { PickerActions, type PickerGroup, PickerHeading, type PickerOption, PickerRow } from "./WorkflowPicker";

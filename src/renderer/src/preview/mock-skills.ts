@@ -4,8 +4,8 @@ import type {
   MarketplaceSkillPage,
   MarketplaceSkillQuery,
   MarketplaceSkillSummary,
-  WhiloDesktopApi,
   SkillSubmission,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { BUNDLED_PLUGINS } from "@whilo/contracts/ipc";
 import {

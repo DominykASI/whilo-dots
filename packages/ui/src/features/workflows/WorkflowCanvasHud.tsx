@@ -3,6 +3,7 @@
  * the run status, the run history and the Run button.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { WorkflowRunStatus } from "@whilo/contracts/ipc";
 import type { AppFormat, AppTranslate } from "@whilo/i18n";
 import {
@@ -22,7 +23,6 @@ import {
   UserCheck,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { Hint, MOD_KEY } from "./workflow-board";

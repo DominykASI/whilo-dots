@@ -21,8 +21,7 @@ export const messages = {
   "mobile.auth.camera.title": "Cameratoegang nodig",
   "mobile.auth.camera.pairingReason":
     "Whilo gebruikt de camera alleen om de eenmalige QR-code uit de desktop-app te scannen.",
-  "mobile.auth.camera.invitationReason":
-    "Whilo gebruikt de camera alleen om de QR-code van de uitnodiging te scannen.",
+  "mobile.auth.camera.invitationReason": "Whilo gebruikt de camera alleen om de QR-code van de uitnodiging te scannen.",
   "mobile.auth.camera.blocked":
     "Cameratoegang is geblokkeerd. Zet deze aan voor Whilo in de instellingen van je apparaat en kom dan terug om de code te scannen.",
   "mobile.auth.camera.allow": "Sta cameratoegang toe",

@@ -691,11 +691,7 @@ function testClientInstances(): DevInstanceRecord[] {
 
 function testClientInstance(): DevInstanceRecord {
   const instances = testClientInstances();
-  assert.equal(
-    instances.length,
-    1,
-    "Start `WHILO_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.",
-  );
+  assert.equal(instances.length, 1, "Start `WHILO_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.");
   const [instance] = instances;
   assert.ok(instance);
   return instance;

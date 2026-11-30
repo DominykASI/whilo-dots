@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   ConversationSubagent,
   ConversationSubagentStatus,
@@ -25,7 +26,6 @@ import {
 } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
 import { prefersReducedMotion } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, Match, Show, Switch } from "solid-js";
 
 const STATE_LABEL = {

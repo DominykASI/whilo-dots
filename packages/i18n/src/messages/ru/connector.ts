@@ -133,8 +133,7 @@ export const messages = {
   "connector.slack.connectInSlack": "Подключить в Slack",
   "connector.slack.connectWaiting": "Ожидание Slack. Завершите установку в браузере.",
   "connector.slack.agentStepTitle": "Добавьте Оркестратора Slack",
-  "connector.slack.agentStepDescription":
-    "Этот новый агент отвечает на всё, что люди отправляют @Whilo в {workspace}.",
+  "connector.slack.agentStepDescription": "Этот новый агент отвечает на всё, что люди отправляют @Whilo в {workspace}.",
   "connector.slack.orchestratorName": "Оркестратор Slack",
   "connector.slack.orchestratorRole": "Отвечает в Slack и обращается к команде",
   "connector.slack.orchestratorDoesReceive": "Первым получает каждый запрос из Slack",
@@ -232,8 +231,7 @@ export const messages = {
     "Whilo перестанет отвечать в {workspace} и удалит подключение к Discord с этого компьютера.",
   "connector.discord.disconnectDescriptionHost":
     "Whilo перестанет отвечать в {workspace} и удалит подключение к Discord с {host}.",
-  "connector.discord.disconnectEffect":
-    "Люди из {workspace} больше не смогут обращаться к вашим агентам через @Whilo.",
+  "connector.discord.disconnectEffect": "Люди из {workspace} больше не смогут обращаться к вашим агентам через @Whilo.",
   "connector.discord.removeEffectKept": "Диалоги и Оркестратор Discord останутся в Whilo.",
   "connector.discord.removeEffectDeleted": "Оркестратор Discord и его диалоги будут удалены из Whilo.",
   "connector.discord.keep": "Оставить подключённым",
@@ -345,8 +343,7 @@ export const messages = {
   "connector.telegram.done": "Готово",
   "connector.telegram.disconnectTitle": "Отключить {chat}?",
   "connector.telegram.leaveDescription": "Бот Whilo покинет {chat}, и Whilo перестанет там отвечать.",
-  "connector.telegram.disconnectEffect":
-    "Люди из {chat} больше не смогут обращаться к вашим агентам через бота Whilo.",
+  "connector.telegram.disconnectEffect": "Люди из {chat} больше не смогут обращаться к вашим агентам через бота Whilo.",
   "connector.telegram.removeEffectKept": "Диалоги и Оркестратор Telegram останутся в Whilo.",
   "connector.telegram.removeEffectDeleted":
     "Это последний чат, поэтому Оркестратор Telegram и его диалоги будут удалены из Whilo.",

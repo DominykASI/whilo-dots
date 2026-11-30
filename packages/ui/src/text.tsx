@@ -1,4 +1,5 @@
 import { I18nProvider as ControlLocaleProvider } from "@kobalte/core/i18n";
+import type { JSX } from "@solidjs/web";
 import {
   type AppFormat,
   type AppTranslate,
@@ -8,7 +9,6 @@ import {
   translateFor,
 } from "@whilo/i18n";
 import { type UserErrorDetails, userErrorDetails, userErrorMessage } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createContext, createEffect, createSignal, type ParentProps, useContext } from "solid-js";
 
 /**

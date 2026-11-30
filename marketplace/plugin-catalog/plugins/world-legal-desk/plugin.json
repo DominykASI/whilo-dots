@@ -8,9 +8,15 @@
   "iconUrl": "https://github.com/legalize-dev.png",
   "version": "1.0.0",
   "prompts": [
-    { "id": "prompt-article", "text": "Quote article 1 of the German Basic Law from my legal library, with its citation." },
+    {
+      "id": "prompt-article",
+      "text": "Quote article 1 of the German Basic Law from my legal library, with its citation."
+    },
     { "id": "prompt-compare", "text": "Compare how France and Japan define a legal person in their civil codes." },
-    { "id": "prompt-list-countries", "text": "Which countries does my legal library cover, and how many files does each one hold?" }
+    {
+      "id": "prompt-list-countries",
+      "text": "Which countries does my legal library cover, and how many files does each one hold?"
+    }
   ],
   "apps": [
     {

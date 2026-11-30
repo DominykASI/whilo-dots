@@ -1,7 +1,7 @@
 // The routine flow group of the preview: links and positions in memory, over the mock's routines.
 // It runs no flow, so a step only exists when a story seeds one.
 
-import type { WhiloDesktopApi, Routine, RoutineFlowLink, RoutineFlowStep, RoutineRun } from "@whilo/contracts/ipc";
+import type { Routine, RoutineFlowLink, RoutineFlowStep, RoutineRun, WhiloDesktopApi } from "@whilo/contracts/ipc";
 
 interface MockRoutineFlowsSource {
   routines: Map<string, Routine[]>;

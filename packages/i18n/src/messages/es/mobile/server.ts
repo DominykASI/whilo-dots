@@ -101,8 +101,7 @@ export const messages = {
   "mobile.server.hosted.planFacts": "{members} · {storage} · {sites} · {speed}",
   "mobile.server.hosted.computer.title": "En tu equipo",
   "mobile.server.hosted.computer.add": "Añadir un servidor en la nube",
-  "mobile.server.hosted.computer.addHint":
-    "En Whilo, abre Ajustes → Servidores alojados y selecciona Añadir servidor.",
+  "mobile.server.hosted.computer.addHint": "En Whilo, abre Ajustes → Servidores alojados y selecciona Añadir servidor.",
   "mobile.server.hosted.computer.change": "Cambiar de plan",
   "mobile.server.hosted.computer.changeHint": "En Whilo, abre Ajustes → Facturación.",
   "mobile.server.hosted.yourServers": "Tus servidores",
@@ -715,8 +714,7 @@ export const messages = {
   "mobile.server.connectors.slack.disconnectTitle": "¿Desconectar {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
     "Whilo deja de responder en {workspace} y elimina su token de Slack de {host}.",
-  "mobile.server.connectors.slack.disconnectKept":
-    "Las conversaciones y el Orquestador de Slack permanecen en Whilo.",
+  "mobile.server.connectors.slack.disconnectKept": "Las conversaciones y el Orquestador de Slack permanecen en Whilo.",
   "mobile.server.connectors.slack.disconnectDeleted":
     "El Orquestador de Slack y sus conversaciones se eliminan de Whilo.",
   "mobile.server.connectors.slack.agentPromptTitle": "¿Añadir el Orquestador de Slack?",
@@ -743,8 +741,7 @@ export const messages = {
     "Menciona a @Whilo en un canal. Responde a Whilo para continuar.",
   "mobile.server.connectors.discord.missingScopes":
     "Whilo no tiene estos permisos en Discord: {scopes}. Desconecta el servidor de Discord y vuelve a conectarlo.",
-  "mobile.server.connectors.discord.retryAt":
-    "Discord pidió a Whilo que esperara. Lo intentará de nuevo a las {time}.",
+  "mobile.server.connectors.discord.retryAt": "Discord pidió a Whilo que esperara. Lo intentará de nuevo a las {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
     "Discord ya no acepta Whilo en este servidor de Discord. Puede que se haya eliminado. Conecta el servidor de Discord de nuevo.",
   "mobile.server.connectors.discord.helpSecretStorage":
@@ -805,8 +802,7 @@ export const messages = {
     "Añade el Orquestador de Telegram o Telegram no recibirá respuesta.",
   "mobile.server.connectors.telegram.addAgent": "Añadir Orquestador de Telegram",
   "mobile.server.connectors.telegram.disconnectTitle": "¿Desconectar {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "El bot de Whilo sale de {chat} y Whilo deja de responder allí.",
+  "mobile.server.connectors.telegram.disconnectBody": "El bot de Whilo sale de {chat} y Whilo deja de responder allí.",
   "mobile.server.connectors.telegram.disconnectKept":
     "Las conversaciones y el Orquestador de Telegram permanecen en Whilo.",
   "mobile.server.connectors.telegram.disconnectDeleted":

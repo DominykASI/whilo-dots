@@ -248,9 +248,7 @@ const runMcpServerTool = Effect.fn("McpServerTools.handle")(function* (
       // needs a sign-in or a key is saved: the sign-in and the key belong to a saved row.
       const outcome = yield* servers.inspect(config);
       if (outcome.error !== null && outcome.needs === null)
-        return whiloToolFailure(
-          servers.redact(sourceText("error.agent.mcpServerNotSaved", { error: outcome.error })),
-        );
+        return whiloToolFailure(servers.redact(sourceText("error.agent.mcpServerNotSaved", { error: outcome.error })));
       yield* servers.save(config);
       return yield* report(servers, call, config, outcome, true);
     }

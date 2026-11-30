@@ -40,8 +40,8 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT, MailboxStore } from "../src/backend/mailbox-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/conversation-mailbox-rewrite-e2e");
 /** More than `CONVERSATION_SNAPSHOT_MESSAGE_LIMIT`, so the runtime keeps only part of the chat. */

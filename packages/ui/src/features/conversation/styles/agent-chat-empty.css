@@ -63,8 +63,8 @@
   line-height: 1;
   transform: rotate(-2deg);
   clip-path: inset(-0.4em 100% -0.4em -0.2em);
-  animation: agent-chat-empty-write calc(var(--whilo-duration-slow) * 2.8) linear
-    calc(var(--whilo-duration-slow) * 2.5) forwards;
+  animation: agent-chat-empty-write calc(var(--whilo-duration-slow) * 2.8) linear calc(var(--whilo-duration-slow) * 2.5)
+    forwards;
 }
 
 @keyframes agent-chat-empty-write {

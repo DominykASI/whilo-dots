@@ -60,10 +60,7 @@ import {
   AGENT_BACKUP_MODELS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-backup-models-v1";
 import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@whilo/contracts/team-protocol/agent-colors-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_FOLDERS_CAPABILITY, AGENT_FOLDERS_ROUTES } from "@whilo/contracts/team-protocol/agent-folders-v1";
 import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@whilo/contracts/team-protocol/agent-hidden-v1";
 import {
@@ -75,10 +72,7 @@ import {
   AGENT_NOTIFICATION_LEVELS_CAPABILITY,
   AGENT_NOTIFICATION_LEVELS_ROUTES,
 } from "@whilo/contracts/team-protocol/agent-notification-levels-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@whilo/contracts/team-protocol/agent-plan-card-v1";
 import {
   AGENT_TASK_LIMIT_CAPABILITY,
   AGENT_TASK_LIMIT_ROUTES,
@@ -154,10 +148,7 @@ import { PROVIDERS_ADMIN_CAPABILITY, PROVIDERS_ADMIN_ROUTES } from "@whilo/contr
 import { PROVIDERS_V5_CAPABILITY, PROVIDERS_V5_ROUTES } from "@whilo/contracts/team-protocol/providers-v5";
 import { PROVIDERS_V8_CAPABILITY, PROVIDERS_V8_ROUTES } from "@whilo/contracts/team-protocol/providers-v8";
 import { QueueEditRejectedError, TEAM_QUEUE_EDIT_CAPABILITY } from "@whilo/contracts/team-protocol/queue-edit-v1";
-import {
-  ROUTINE_RESULTS_CAPABILITY,
-  ROUTINE_RESULTS_ROUTES,
-} from "@whilo/contracts/team-protocol/routine-results-v1";
+import { ROUTINE_RESULTS_CAPABILITY, ROUTINE_RESULTS_ROUTES } from "@whilo/contracts/team-protocol/routine-results-v1";
 import {
   ROUTINE_RUN_PLACE_CAPABILITY,
   ROUTINE_RUN_PLACE_ROUTES,
@@ -189,10 +180,10 @@ import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy
 import type { BrowserTabSession } from "../src/backend/browser-state";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MessageDeleteRefused } from "../src/backend/message-delete";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
 import { TeamChatStore } from "../src/backend/team-chat-store";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { createAgentFolders } from "../src/main/agent-folders";
 import { createAgentHostSettings } from "../src/main/agent-host-settings";
@@ -904,8 +895,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
     login: { username: "ada", password: BW_LOGIN_PASSWORD, uris: [{ uri: "https://example.com/login", match: null }] },
   };
   if (command === "sync") return "Syncing complete.";
-  if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with Whilo" }]);
+  if (command === "list" && target === "folders") return JSON.stringify([{ id: "shared", name: "Shared with Whilo" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);

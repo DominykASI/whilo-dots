@@ -1,5 +1,5 @@
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 const key = "whilo.mobile.agent-color-messages.v1";
 /** When enabled, the user's messages in an agent chat use that agent's color. */

@@ -36,9 +36,9 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "./database/database-rows";
-import type { WhiloDatabase } from "./whilo-database";
 import { hasWebhookReceipt, insertWebhookReceipt, revokeRoutineWebhooks } from "./webhook-route-store";
 import { parseEventFilters, validateWebhookTrigger, webhookMismatch, webhookRunInstruction } from "./webhook-trigger";
+import type { WhiloDatabase } from "./whilo-database";
 
 /**
  * Three table names, one owner column and one handle column are the whole difference between an

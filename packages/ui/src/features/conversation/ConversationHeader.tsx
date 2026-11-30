@@ -1,3 +1,4 @@
+import type { ComponentProps, JSX } from "@solidjs/web";
 import { Badge, Button, Clock3, Lock } from "@whilo/ui";
 import { ProviderModelPicker } from "@whilo/ui/components/ProviderModelPicker";
 import type { AgentProfile } from "@whilo/ui/data";
@@ -6,7 +7,6 @@ import { agentAccessLockLabel } from "@whilo/ui/features/agents/agent-access";
 import { RemoteDesktopIcon } from "@whilo/ui/features/conversation/ConversationIcons";
 import { SidePanelToggle, type SidePanelToggleProps } from "@whilo/ui/features/conversation/SidePanel";
 import { useText } from "@whilo/ui/text";
-import type { ComponentProps, JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
 export interface ConversationHeaderProps {

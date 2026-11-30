@@ -1,8 +1,4 @@
-import {
-  REMOTE_CONTROL_ACCESS_LEVELS,
-  type RemoteControlAccess,
-  type RemoteControlPolicy,
-} from "@whilo/contracts/ipc";
+import { REMOTE_CONTROL_ACCESS_LEVELS, type RemoteControlAccess, type RemoteControlPolicy } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import {
   Alert,

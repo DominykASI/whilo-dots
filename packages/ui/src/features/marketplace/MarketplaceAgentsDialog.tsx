@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import { assignedSkillCount } from "@whilo/contracts/ipc";
 import { Button, Checkbox, Dialog, IconButton, Input, Plus, Search, Text, X } from "@whilo/ui";
 import { createScrollFades } from "@whilo/ui/components/createScrollFades";
 import { AgentAvatar } from "@whilo/ui/features/agents/AgentAvatar";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { SkillMark } from "./MarketplaceParts";
 import type { MarketplaceAgent, MarketplaceModel, MarketplaceSkillRef } from "./marketplace-model";

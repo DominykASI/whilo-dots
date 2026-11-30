@@ -203,9 +203,7 @@ try {
     const id = taskId;
     await host.page.evaluate((value) => window.whilo.agent.stopTask(value), { agentId, taskId: id }).catch(() => {});
     await waitFor(host.page, "the cleanup stop", hostTask, (current) => current?.state !== "running").catch(() => {});
-    await host.page
-      .evaluate((value) => window.whilo.agent.deleteTask(value), { agentId, taskId: id })
-      .catch(() => {});
+    await host.page.evaluate((value) => window.whilo.agent.deleteTask(value), { agentId, taskId: id }).catch(() => {});
   }
   writeReport("web-client-threads-e2e", report);
   await browser.close();

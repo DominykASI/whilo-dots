@@ -4,6 +4,7 @@
  * output makes one change on the issue or the pull request of the event, as Whilo's bot.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_GITHUB_ACTIONS,
   WORKFLOW_GITHUB_CLOSE_REASONS,
@@ -56,7 +57,6 @@ import {
   WifiOff,
   Zap,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { GitHubMark } from "../settings/brand-marks";

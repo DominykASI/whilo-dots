@@ -26,10 +26,7 @@ export const Single: Story = {};
 export const Gallery: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (
-    <main
-      class="min-h-screen p-8"
-      style={{ background: "var(--whilo-bg-canvas)", color: "var(--whilo-text-primary)" }}
-    >
+    <main class="min-h-screen p-8" style={{ background: "var(--whilo-bg-canvas)", color: "var(--whilo-text-primary)" }}>
       <div class="mx-auto grid max-w-5xl gap-6">
         <header class="grid gap-2">
           <Heading as="h1" size="lg">

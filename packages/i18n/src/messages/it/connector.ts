@@ -216,8 +216,7 @@ export const messages = {
   "connector.discord.disconnectEffect":
     "Le persone in {workspace} non possono più raggiungere i tuoi agenti tramite @Whilo.",
   "connector.discord.removeEffectKept": "Le conversazioni e il Discord Orchestrator restano in Whilo.",
-  "connector.discord.removeEffectDeleted":
-    "Il Discord Orchestrator e le sue conversazioni vengono eliminati da Whilo.",
+  "connector.discord.removeEffectDeleted": "Il Discord Orchestrator e le sue conversazioni vengono eliminati da Whilo.",
   "connector.discord.keep": "Resta connesso",
   "connector.discord.close": "Chiudi",
   "connector.discord.addWorkspace": "Aggiungi server Discord",
@@ -232,8 +231,7 @@ export const messages = {
   "connector.discord.accessTitle": "Chi può usare Whilo",
   "connector.discord.accessDescription": "Whilo risponde solo a queste persone. Ignora le menzioni degli altri.",
   "connector.discord.accessEveryone": "Tutti nel server",
-  "connector.discord.accessEveryoneDescription":
-    "Chiunque possa scrivere in un canale che Whilo vede può menzionarlo.",
+  "connector.discord.accessEveryoneDescription": "Chiunque possa scrivere in un canale che Whilo vede può menzionarlo.",
   "connector.discord.accessRoles": "Membri con {roles}",
   "connector.discord.accessChoose": "Scegli ruoli",
   "connector.discord.accessDialogTitle": "Chi può usare Whilo in {workspace}?",

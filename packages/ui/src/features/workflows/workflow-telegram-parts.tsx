@@ -4,6 +4,7 @@
  * adds a reaction to it, or posts in a chat.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_TELEGRAM_ACTIONS,
   WORKFLOW_TELEGRAM_EMOJI,
@@ -16,7 +17,6 @@ import {
 } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { AtSign, CirclePlus, Megaphone, MessageSquare, MessageSquareReply, Zap } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { TelegramMark } from "../settings/brand-marks";

@@ -756,8 +756,7 @@ export const messages = {
   "mobile.server.connectors.discord.disconnectTitle": "Déconnecter {workspace} ?",
   "mobile.server.connectors.discord.disconnectBody":
     "Whilo cesse de répondre dans {workspace} et supprime la connexion Discord de {host}.",
-  "mobile.server.connectors.discord.disconnectKept":
-    "Les conversations et le Discord Orchestrator restent dans Whilo.",
+  "mobile.server.connectors.discord.disconnectKept": "Les conversations et le Discord Orchestrator restent dans Whilo.",
   "mobile.server.connectors.discord.disconnectDeleted":
     "Le Discord Orchestrator et ses conversations sont supprimés d’Whilo.",
   "mobile.server.connectors.discord.agentPromptTitle": "Ajouter le Discord Orchestrator ?",

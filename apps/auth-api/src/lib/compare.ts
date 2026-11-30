@@ -25,6 +25,60 @@ export const COMPARE_COLLECTION: ContentCollection<"compare"> = {
   imageEyebrow: "WHILO · COMPARE",
   articles: publishedFirst([
     {
+      slug: "lindy",
+      title: "Whilo vs Lindy: A Generalist Assistant or a Marketing Employee",
+      description:
+        "Whilo vs Lindy: a general AI assistant billed per seat, or ready-made marketing employees and an agent workspace that use the AI plans you already pay for.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "sintra",
+      title: "Whilo vs Sintra: A Fixed Roster or Employees You Direct",
+      description:
+        "Whilo vs Sintra: twelve named AI helpers on a flat cloud subscription, or marketing employees and an agent workspace on your own computer with your own AI plans.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "marblism",
+      title: "Whilo vs Marblism: A Fixed Roster or Employees You Direct",
+      description:
+        "Whilo vs Marblism: seven named AI employees on one flat subscription, or marketing employees and an agent workspace on your own computer with your own AI plans.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "relevance-ai",
+      title: "Whilo vs Relevance AI: Hire Agents or Build Them",
+      description:
+        "Whilo vs Relevance AI: a composable agent workforce builder billed in actions and credits, or ready-made marketing employees and an agent workspace with computers included.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "n8n",
+      title: "Whilo vs n8n: AI Agents Without Building 500 Workflows",
+      description:
+        "Whilo vs n8n: a workflow platform you build yourself, billed per execution, or ready-made marketing employees and a persistent agent team with approvals.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
+      slug: "gumloop",
+      title: "Whilo vs Gumloop: Agent Builder vs Agent Employees",
+      description:
+        "Whilo vs Gumloop: agents designed as visual flows billed per compute minute, or marketing employees and a persistent agent workspace with computers included.",
+      publishedAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      author: NEWS_AUTHOR,
+    },
+    {
       slug: "paperclip",
       title: "Whilo vs Paperclip: An App, Not a Server to Set Up",
       description:
@@ -53,11 +107,11 @@ export const COMPARE_COLLECTION: ContentCollection<"compare"> = {
     },
     {
       slug: "best-ai-agent-apps",
-      title: "Best AI Agent Apps in 2026: 13 Apps Compared",
+      title: "Best AI Agent Apps in 2026: 19 Apps Compared",
       description:
-        "13 AI agent apps compared: Whilo, Claude Code, Codex, Cursor, Antigravity, Devin, Manus and more. Where they run, models, price and benchmark scores.",
+        "19 AI agent apps compared: Whilo, Claude Code, Codex, Cursor, Antigravity, Devin, Manus, Lindy, Sintra and more. Where they run, models, price and benchmark scores.",
       publishedAt: "2026-10-03",
-      updatedAt: "2026-10-24",
+      updatedAt: "2026-11-30",
       author: NEWS_AUTHOR,
     },
     {

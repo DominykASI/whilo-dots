@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ServerSummary } from "@whilo/contracts/ipc";
 import { RemoteCompatibilityScreen } from "@whilo/ui/features/remote-desktop/RemoteCompatibilityScreen";
-import type { JSX } from "@solidjs/web";
 import { omit, type ParentProps, Show } from "solid-js";
 import { type WindowPage, windowPageKind } from "./features/window/window-page-context";
 import { useLayout } from "./layout";

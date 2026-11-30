@@ -31,10 +31,7 @@ export function InstallPromptBanner() {
           >
             {t("mobile.settings.install.action")}
           </Button>
-          <Button
-            variant="secondary"
-            onPress={() => setDismissed(true)}
-          >
+          <Button variant="secondary" onPress={() => setDismissed(true)}>
             {t("mobile.settings.install.dismiss")}
           </Button>
         </View>

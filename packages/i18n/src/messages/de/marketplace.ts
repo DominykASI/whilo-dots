@@ -51,7 +51,8 @@ export const messages = {
     one: "{name} von {count} Agenten entfernt.",
     other: "{name} von {count} Agenten entfernt.",
   },
-  "marketplace.error.pluginsLocalOnly": "Diese Plugins werden nur auf diesem Computer installiert, der die Agenten-Arbeitsbereiche behält. Wechsle zu den Agenten dieses Computers.",
+  "marketplace.error.pluginsLocalOnly":
+    "Diese Plugins werden nur auf diesem Computer installiert, der die Agenten-Arbeitsbereiche behält. Wechsle zu den Agenten dieses Computers.",
   "marketplace.plugins.missing": "Dieses Plugin ist nicht im Whilo-Katalog.",
   "marketplace.agents.loadingDetail": "Agentendetails werden geladen…",
   "marketplace.agents.skills": "Fähigkeiten",

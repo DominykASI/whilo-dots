@@ -55,7 +55,6 @@ import {
   isRoutineRun,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
-  type WhiloDesktopApi,
   type QueuedMessageReceipt,
   type ReadAgentTaskPageInput,
   type RemoteAgentImportResult,
@@ -71,6 +70,7 @@ import {
   type StartAgentTaskInput,
   type SteerQueuedMessageInput,
   type UpdateQueuedMessageInput,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { guardedDecoder, guardedListDecoder } from "@whilo/contracts/ipc-decoding";
 import { isDynamicRecord, isString } from "@whilo/contracts/runtime-values";

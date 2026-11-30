@@ -127,8 +127,7 @@ export const messages = {
     "La clave del proveedor contiene un espacio o un carácter que una clave no puede contener.",
   "error.provider.noModel": "El proveedor seleccionado no tiene ningún modelo disponible.",
   "error.provider.noModelNamed": "{provider} no tiene ningún modelo disponible.",
-  "error.provider.acpNoModels":
-    "La CLI de ACP no anunció ningún modelo ACP. Whilo no adivinará un modelo alternativo.",
+  "error.provider.acpNoModels": "La CLI de ACP no anunció ningún modelo ACP. Whilo no adivinará un modelo alternativo.",
   "error.provider.endpointRemoveBusy":
     "Espera a que terminen el turno activo y la cola antes de eliminar este endpoint.",
   "error.provider.codexOutdated": "Codex CLI {version} es demasiado antiguo. Whilo requiere 0.156.0 o posterior.",

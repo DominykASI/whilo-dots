@@ -4,6 +4,7 @@
  * message, adds a reaction to it, or posts in a channel.
  */
 
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_DISCORD_ACTIONS,
   WORKFLOW_DISCORD_EMOJI,
@@ -16,7 +17,6 @@ import {
 } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { AtSign, CirclePlus, Hash, Megaphone, MessageSquare, MessageSquareReply, Zap } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { DiscordMark } from "../settings/brand-marks";

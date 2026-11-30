@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   AgentAccessLevel,
   ServerAuditChange,
@@ -32,7 +33,6 @@ import {
   Trash2,
   UserRoundPlus,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { AgentAvatar } from "../agents/AgentAvatar";

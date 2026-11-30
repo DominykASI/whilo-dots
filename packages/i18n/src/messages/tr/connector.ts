@@ -192,8 +192,7 @@ export const messages = {
   "connector.discord.addAgent": "Ajan ekle",
   "connector.discord.actionFailed": "Discord değişikliği kabul etmedi",
   "connector.discord.workspaceTitle": "Discord sunucuları",
-  "connector.discord.workspaceDescription":
-    "Bir kanalda @Whilo'tan bahsedin. Devam etmek için Whilo'a yanıt verin.",
+  "connector.discord.workspaceDescription": "Bir kanalda @Whilo'tan bahsedin. Devam etmek için Whilo'a yanıt verin.",
   "connector.discord.disconnectWorkspace": "Bağlantıyı kes",
   "connector.discord.disconnectAllTitle": "Discord bağlantısını kes",
   "connector.discord.disconnectAllSummary":
@@ -242,8 +241,7 @@ export const messages = {
     "Whilo {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını bu bilgisayardan kaldırır.",
   "connector.discord.disconnectDescriptionHost":
     "Whilo {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını {host} sunucusundan kaldırır.",
-  "connector.discord.disconnectEffect":
-    "{workspace} içindeki kişiler artık @Whilo aracılığıyla ajanlarınıza ulaşamaz.",
+  "connector.discord.disconnectEffect": "{workspace} içindeki kişiler artık @Whilo aracılığıyla ajanlarınıza ulaşamaz.",
   "connector.discord.removeEffectKept": "Konuşmalar ve Discord Düzenleyicisi Whilo'ta kalır.",
   "connector.discord.removeEffectDeleted": "Discord Düzenleyicisi ve konuşmaları Whilo'tan silinir.",
   "connector.discord.keep": "Bağlı tut",
@@ -352,10 +350,8 @@ export const messages = {
   "connector.telegram.doneTitle": "Whilo {chat} içinde",
   "connector.telegram.done": "Bitti",
   "connector.telegram.disconnectTitle": "{chat} bağlantısı kesilsin mi?",
-  "connector.telegram.leaveDescription":
-    "Whilo botu {chat} sohbetinden ayrılır ve Whilo orada yanıt vermeyi bırakır.",
-  "connector.telegram.disconnectEffect":
-    "{chat} içindeki kişiler artık Whilo botu aracılığıyla ajanlarınıza ulaşamaz.",
+  "connector.telegram.leaveDescription": "Whilo botu {chat} sohbetinden ayrılır ve Whilo orada yanıt vermeyi bırakır.",
+  "connector.telegram.disconnectEffect": "{chat} içindeki kişiler artık Whilo botu aracılığıyla ajanlarınıza ulaşamaz.",
   "connector.telegram.removeEffectKept": "Konuşmalar ve Telegram Düzenleyicisi Whilo'ta kalır.",
   "connector.telegram.removeEffectDeleted":
     "Bu son sohbet olduğundan Telegram Düzenleyicisi ve konuşmaları Whilo'tan silinir.",

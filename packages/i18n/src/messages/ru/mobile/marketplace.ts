@@ -66,8 +66,7 @@ export const messages = {
   "mobile.marketplace.permission.unavailable":
     "Этот сервер не в сети, или его версия Whilo слишком старая для этого. Обновите Whilo на компьютере, где он работает.",
   "mobile.marketplace.error.agentUnsupported": "Обновите Whilo на сервере, чтобы добавлять агентов из каталога.",
-  "mobile.marketplace.error.agentUpdateUnsupported":
-    "Обновите Whilo на сервере, чтобы обновлять агентов из каталога.",
+  "mobile.marketplace.error.agentUpdateUnsupported": "Обновите Whilo на сервере, чтобы обновлять агентов из каталога.",
   "mobile.marketplace.error.signInUnsupported": "Обновите Whilo на сервере, чтобы входить в приложения с телефона.",
   "mobile.marketplace.agent.add": "Добавить агента",
   "mobile.marketplace.agent.adding": "Добавление агента",

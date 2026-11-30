@@ -19,8 +19,7 @@ export const messages = {
   "mobile.auth.scanner.connectFallback": "Whilo이 이 휴대폰을 연결할 수 없어요.",
   "mobile.auth.scanner.cameraFailed": "카메라를 시작할 수 없어요. 다시 시도해 주세요.",
   "mobile.auth.camera.title": "카메라 접근 권한이 필요해요",
-  "mobile.auth.camera.pairingReason":
-    "Whilo은 데스크톱 앱에 표시된 일회용 QR 코드를 스캔하는 데만 카메라를 사용해요.",
+  "mobile.auth.camera.pairingReason": "Whilo은 데스크톱 앱에 표시된 일회용 QR 코드를 스캔하는 데만 카메라를 사용해요.",
   "mobile.auth.camera.invitationReason": "Whilo은 초대 QR 코드를 스캔하는 데만 카메라를 사용해요.",
   "mobile.auth.camera.blocked":
     "카메라 접근이 차단되어 있어요. 기기 설정에서 Whilo의 카메라 접근을 허용한 다음 여기로 돌아와 코드를 스캔해 주세요.",

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   Badge,
   Bot,
@@ -12,7 +13,6 @@ import {
   Text,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import type { CustomProviderPresetId, LocalServerProbe } from "./custom-provider-presets";

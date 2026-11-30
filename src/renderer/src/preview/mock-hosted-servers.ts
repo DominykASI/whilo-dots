@@ -1,9 +1,4 @@
-import {
-  BILLING_PLANS,
-  type BillingPlanId,
-  type BillingServerPlan,
-  billingListPrices,
-} from "@whilo/contracts/billing";
+import { BILLING_PLANS, type BillingPlanId, type BillingServerPlan, billingListPrices } from "@whilo/contracts/billing";
 import {
   HOSTED_PLAN_SIZE,
   type HostedServerCatalog,

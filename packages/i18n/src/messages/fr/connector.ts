@@ -232,8 +232,7 @@ export const messages = {
     other: "{count} serveurs Discord · Le Discord Orchestrator répond",
   },
   "connector.discord.accessTitle": "Qui peut utiliser Whilo",
-  "connector.discord.accessDescription":
-    "Whilo répond uniquement à ces personnes. Il ignore les mentions des autres.",
+  "connector.discord.accessDescription": "Whilo répond uniquement à ces personnes. Il ignore les mentions des autres.",
   "connector.discord.accessEveryone": "Tout le monde sur le serveur",
   "connector.discord.accessEveryoneDescription":
     "Toute personne qui peut publier dans un canal visible par Whilo peut le mentionner.",
@@ -362,8 +361,7 @@ export const messages = {
     "WhatsApp a retiré cet ordinateur des appareils connectés. Associez à nouveau le numéro.",
   "connector.whatsapp.helpLoggedOutHost":
     "WhatsApp a retiré ce serveur des appareils connectés. Associez à nouveau le numéro.",
-  "connector.whatsapp.helpError":
-    "Whilo ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
+  "connector.whatsapp.helpError": "Whilo ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
   "connector.whatsapp.retryAt": "WhatsApp a demandé à Whilo de patienter. Nouvel essai à {time}.",
   "connector.whatsapp.pause": "Mettre en pause",
   "connector.whatsapp.resume": "Reprendre",
@@ -510,8 +508,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "Approuvez la demande dans l’app 1Password",
   "connector.onePassword.cancel": "Annuler",
   "connector.onePassword.chooseAccountTitle": "Choisir un compte",
-  "connector.onePassword.chooseAccountDescription":
-    "Whilo crée le coffre partagé dans le compte que vous choisissez.",
+  "connector.onePassword.chooseAccountDescription": "Whilo crée le coffre partagé dans le compte que vous choisissez.",
   "connector.onePassword.useAccount": "Utiliser ce compte",
   "connector.onePassword.vaultTitle": "Coffre partagé",
   "connector.onePassword.vaultDescription":

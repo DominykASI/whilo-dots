@@ -14,9 +14,9 @@ import type {
   ChannelPage,
   ChannelSummary,
   ClientAgentSummary,
-  WhiloDesktopApi,
   QueueSnapshot,
   UpdateAgentInput,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { TEAM_PROTOCOL_V8, TEAM_PROTOCOL_VERSION_HEADER } from "@whilo/contracts/team-protocol";
 import { createWhiloLogger } from "@whilo/logging";

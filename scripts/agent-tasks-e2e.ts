@@ -192,10 +192,11 @@ try {
     assert.equal(outcome.provider, before.provider, "The running provider stays until the task ends.");
     assert.equal(outcome.pendingProvider, target.provider);
     assert.equal(outcome.pendingModel, target.id);
-    await page.evaluate(
-      ({ id, provider, model }) => window.whilo.agent.updateAgent({ agentId: id, provider, model }),
-      { id: agentId, provider: before.provider, model: before.model },
-    );
+    await page.evaluate(({ id, provider, model }) => window.whilo.agent.updateAgent({ agentId: id, provider, model }), {
+      id: agentId,
+      provider: before.provider,
+      model: before.model,
+    });
   } else {
     report.providerSwitch = { refused: false, target: null };
   }

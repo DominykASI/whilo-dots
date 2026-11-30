@@ -172,8 +172,7 @@ export const messages = {
   "error.remote.dataChannelFailed": "Kanaal {kind} is mislukt.",
   "error.remote.hostBusy": "De host is bezig met een andere verbinding. Probeer het zo opnieuw.",
   "error.remote.signalPermissionDenied": "Je account heeft geen toegang tot deze host. Vraag de eigenaar om toegang.",
-  "error.remote.signalRateLimited":
-    "Te veel verbindingspogingen. Whilo probeert het over {seconds} seconden opnieuw.",
+  "error.remote.signalRateLimited": "Te veel verbindingspogingen. Whilo probeert het over {seconds} seconden opnieuw.",
   "error.remote.signalProtocolError":
     "Signal en deze app zijn het niet eens over het verbindingsprotocol. Werk Whilo bij en probeer het opnieuw.",
   "error.remote.signalRefused": "Signal heeft de verbinding geweigerd.",

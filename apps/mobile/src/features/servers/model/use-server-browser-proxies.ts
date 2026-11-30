@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   type BrowserProxyComputer,
   type BrowserProxyFailure,
@@ -6,7 +7,6 @@ import {
   browserProxyName,
   type SaveBrowserProxyInput,
 } from "@whilo/contracts/ipc";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {
   useMobileWorkspaceActions,

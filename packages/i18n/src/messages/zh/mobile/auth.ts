@@ -63,8 +63,7 @@ export const messages = {
   "mobile.auth.email.developmentCode": "开发验证码：{code}",
   "mobile.auth.email.error.invalidEmail": "请输入有效的邮箱地址。",
   "mobile.auth.email.error.wait": "请稍后再请求新的验证码。",
-  "mobile.auth.email.error.deliveryUnconfirmed":
-    "Whilo 无法确认验证码是否已发送。请先检查发送状态，再发送新的验证码。",
+  "mobile.auth.email.error.deliveryUnconfirmed": "Whilo 无法确认验证码是否已发送。请先检查发送状态，再发送新的验证码。",
   "mobile.auth.email.error.sendFailed": "Whilo 无法发送验证码，请重试。",
   "mobile.auth.email.error.codeIncorrect": "验证码不正确，请重试。",
   "mobile.auth.email.error.codeExpired": "该验证码已过期，请发送新的验证码。",

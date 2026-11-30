@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { APP_CORNER_RADII, type AppCornerRadius } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { useText } from "../../text";
 
 /** Kobalte takes a mutable array. The contract list stays read-only, so copy it once here. */

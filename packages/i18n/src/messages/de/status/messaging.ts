@@ -32,8 +32,7 @@ export const messages = {
   "status.messaging.discordOrchestratorTitle": "Antwortet in Discord und fragt das Team",
   "status.messaging.integrationsSection": "Integrationen",
   "status.messaging.signInReceived": "Whilo hat die Slack-Installation empfangen. Du kannst diesen Tab schließen.",
-  "status.messaging.signInUnknown":
-    "Whilo hat diese Slack-Installation nicht gestartet. Starte sie erneut in Whilo.",
+  "status.messaging.signInUnknown": "Whilo hat diese Slack-Installation nicht gestartet. Starte sie erneut in Whilo.",
   "status.messaging.telegramNoAgent":
     "Hier kann noch kein Agent antworten. Füge den Telegram-Orchestrator in Whilo hinzu.",
   "status.messaging.telegramLinked":

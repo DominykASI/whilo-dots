@@ -1,6 +1,6 @@
-import { avatarHeadColor } from "@whilo/brand/bloub-avatar";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { useQuery } from "@tanstack/react-query";
+import { avatarHeadColor } from "@whilo/brand/bloub-avatar";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import Monitor from "lucide-react-native/icons/monitor";

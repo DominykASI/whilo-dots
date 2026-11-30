@@ -1,7 +1,7 @@
 import { isSpeechSpeed, isSpeechVoice, type SpeechSpeed, type SpeechVoice } from "@whilo/contracts/ipc";
 import { isDynamicRecord, isString } from "@whilo/contracts/runtime-values";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /**
  * The voice that reads replies. Supertonic 3 runs on the phone, as on desktop; ElevenLabs reads

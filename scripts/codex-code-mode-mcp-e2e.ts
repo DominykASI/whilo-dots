@@ -369,10 +369,7 @@ async function run(test: Case): Promise<Outcome> {
     const whilo = VISIBLE_DYNAMIC_TOOLS.map((namespace) => namespace.name);
     const current = [...whilo, ...codexDirectMcpNamespaces(servers)];
     // The list from #2897 to #4468: Codex's name for each server key.
-    const everyServer = [
-      ...whilo,
-      ...Object.keys(servers).map((key) => `mcp__${key.replace(/[^A-Za-z0-9_]/gu, "_")}`),
-    ];
+    const everyServer = [...whilo, ...Object.keys(servers).map((key) => `mcp__${key.replace(/[^A-Za-z0-9_]/gu, "_")}`)];
     const params = (directOnly: string[]) => ({
       cwd: home,
       approvalPolicy: "never",

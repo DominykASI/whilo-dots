@@ -32,11 +32,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((key) => !PRECACHE.includes(key)).map((key) => caches.delete(key)),
-        ),
-      )
+      .then((keys) => Promise.all(keys.filter((key) => !PRECACHE.includes(key)).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -72,11 +68,9 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request, { ignoreSearch: true }).then(
-            (cached) =>
-              cached ??
-              caches.match(SHELL).then((shell) => shell ?? caches.match(OFFLINE)),
-          ),
+          caches
+            .match(request, { ignoreSearch: true })
+            .then((cached) => cached ?? caches.match(SHELL).then((shell) => shell ?? caches.match(OFFLINE))),
         ),
     );
     return;

@@ -7,9 +7,9 @@
  * There it does not drag, and it has the same badge, chip and tooltip as the agent row.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { ChannelSummary } from "@whilo/contracts/ipc";
 import { Badge, buttonVariants, ContextMenu } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { ChannelAvatar } from "../channels/ChannelAvatar";

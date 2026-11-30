@@ -279,8 +279,7 @@ export const messages = {
   "mobile.chat.video.retry": "Riprova a caricare il video",
   "mobile.chat.video.share": "Condividi {name}",
   "mobile.chat.video.save": "Salva {name} in Foto",
-  "mobile.chat.video.photosPermission":
-    "Consenti a Whilo di aggiungere foto in Impostazioni per salvare questo video.",
+  "mobile.chat.video.photosPermission": "Consenti a Whilo di aggiungere foto in Impostazioni per salvare questo video.",
   "mobile.chat.video.saveFailed": "Impossibile salvare il video",
   "mobile.chat.audio.play": "Riproduci {name}",
   "mobile.chat.audio.pause": "Metti in pausa {name}",

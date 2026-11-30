@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   APP_LANGUAGE_OPTIONS,
   type AppLanguage,
@@ -5,7 +6,6 @@ import {
   appLanguageOption,
 } from "@whilo/i18n/languages";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { useText } from "../../text";
 
 /** Kobalte takes a mutable array. The exported catalog stays read-only, so copy it once here. */

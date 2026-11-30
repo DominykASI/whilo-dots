@@ -43,8 +43,8 @@ import { whatsAppInbound } from "../src/backend/messaging/whatsapp/whatsapp-even
 import { WHATSAPP_TEXT_LIMIT, whatsAppChunks } from "../src/backend/messaging/whatsapp/whatsapp-render";
 import { WhatsAppRuntime } from "../src/backend/messaging/whatsapp/whatsapp-runtime";
 import { backoffDelay, closeDecision, type WhatsAppSocket } from "../src/backend/messaging/whatsapp/whatsapp-session";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 import { parseStartWhatsAppLinkInput, parseWhatsAppSenderInput } from "../src/main/ipc/messaging-inputs";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/messaging-whatsapp-e2e");

@@ -13,8 +13,7 @@ export const messages = {
   "error.update.checkStalled": "Sprawdzanie aktualizacji przestało odpowiadać. Spróbuj ponownie.",
   "error.update.checkOffline":
     "Nie udało się połączyć z usługą aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie.",
-  "error.update.checkUnavailable":
-    "Usługa aktualizacji nie odpowiedziała. Whilo sam spróbuje ponownie za kilka minut.",
+  "error.update.checkUnavailable": "Usługa aktualizacji nie odpowiedziała. Whilo sam spróbuje ponownie za kilka minut.",
   "error.update.checkNoRelease":
     "Nie znaleziono opublikowanej aktualizacji dla tej platformy. Whilo sam spróbuje ponownie za kilka minut.",
   "error.update.managedByNix": "Aktualizacje tej kopii Whilo instaluje Nix. Zaktualizuj ją przez Nix.",

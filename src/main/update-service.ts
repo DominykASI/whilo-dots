@@ -16,7 +16,7 @@ import { Cause, Deferred, Effect, Result, Schema, Scope, Semaphore } from "effec
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import type { HostUpdateState } from "../../packages/contracts/src/host-manager";
 import { causeHelpers } from "../backend/effect-boundary";
-import type { WhiloSiblingInstance, SiblingScanFailed } from "./update-sibling-instances";
+import type { SiblingScanFailed, WhiloSiblingInstance } from "./update-sibling-instances";
 
 const logger = createWhiloLogger("update");
 

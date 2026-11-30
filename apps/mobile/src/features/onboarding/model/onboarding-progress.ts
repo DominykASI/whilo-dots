@@ -1,5 +1,5 @@
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 const key = "whilo.mobile.onboarding.v1";
 // The newest accounts that finished, so the stored value stays small.

@@ -107,11 +107,7 @@ export const BUNDLED_PLUGINS: readonly BundledPlugin[] = [
     category: "productivity",
     icon: "chrome",
     group: "computer-use",
-    prompts: [
-      "File my expenses for me",
-      "Review my messages on social media",
-      "Put in a PTO request in Workday",
-    ],
+    prompts: ["File my expenses for me", "Review my messages on social media", "Put in a PTO request in Workday"],
     links: [
       { label: "OpenAI", url: "https://github.com/openai/openai/tree/master/lib/oai_browser_use/plugin" },
       { label: "Chrome DevTools", url: "https://github.com/ChromeDevTools/chrome-devtools-mcp" },

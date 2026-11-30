@@ -1,5 +1,5 @@
-import { PlatformLogo } from "@whilo/brand";
 import { Link } from "@tanstack/solid-router";
+import { PlatformLogo } from "@whilo/brand";
 import { For, onSettled } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { DOWNLOAD_HUB, DOWNLOAD_PAGES, type DownloadPagePlatform, downloadPagePath } from "../../lib/download-pages";

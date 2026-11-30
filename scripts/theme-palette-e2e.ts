@@ -152,8 +152,7 @@ function shownColors(page: Page) {
 
 async function waitForCanvas(page: Page, canvas: string) {
   await page.waitForFunction(
-    (expected) =>
-      getComputedStyle(document.documentElement).getPropertyValue("--whilo-bg-canvas").trim() === expected,
+    (expected) => getComputedStyle(document.documentElement).getPropertyValue("--whilo-bg-canvas").trim() === expected,
     canvas,
   );
   return shownColors(page);

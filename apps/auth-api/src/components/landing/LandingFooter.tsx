@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import { AppLogo } from "@whilo/brand";
 import { SocialNetworkMark } from "@whilo/ui/features/social-follow/social-marks";
 import { SOCIAL_NETWORKS, type SocialNetworkId } from "@whilo/ui/features/social-follow/social-networks";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import { EXTERNAL_LINK_REL, FOOTER_COLUMNS, type FooterLink, OPENBOT_LINKS } from "../../lib/landing-links";
 import { localizedPath } from "../../lib/site-paths";

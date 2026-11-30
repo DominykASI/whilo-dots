@@ -150,8 +150,7 @@ export const messages = {
   "error.provider.grokMissing": "Grok wurde nicht heruntergeladen. Lade es in Whilo herunter, um fortzufahren.",
   "error.provider.opencodeNotStarted":
     "OpenCode konnte nicht starten. Führe `opencode --version` in einem Terminal aus.",
-  "error.provider.opencodeMissing":
-    "OpenCode wurde nicht heruntergeladen. Lade es in Whilo herunter, um fortzufahren.",
+  "error.provider.opencodeMissing": "OpenCode wurde nicht heruntergeladen. Lade es in Whilo herunter, um fortzufahren.",
   "error.provider.codexVersionUnreadable": "Die Version von Codex CLI konnte nicht gelesen werden.",
   "error.provider.claudeVersionUnreadable": "Die Version von Claude CLI konnte nicht gelesen werden.",
   "error.provider.grokVersionUnreadable": "Die Version von Grok CLI konnte nicht gelesen werden.",
@@ -344,8 +343,7 @@ export const messages = {
     "Whilo kann {command} nicht finden. Gib den vollständigen Pfad des Befehls ein.",
   "error.provider.customAgentCheckTimedOut": "Der Agent hat innerhalb von 20 Sekunden nicht geantwortet.",
   "error.provider.customAgentCheckStopped": "Der Agent wurde gestoppt, bevor er geantwortet hat.",
-  "error.provider.customAgentProtocolVersion":
-    "Der Agent verwendet ACP-Version {version}. Whilo verwendet Version 1.",
+  "error.provider.customAgentProtocolVersion": "Der Agent verwendet ACP-Version {version}. Whilo verwendet Version 1.",
   "error.provider.customAgentCheckFailed": "Der Agent hat nicht als ACP-Agent geantwortet.",
   "error.provider.customAgentRemoveBusy":
     "Warte, bis der aktive Durchlauf und die Warteschlange abgeschlossen sind, bevor du diesen benutzerdefinierten Agenten entfernst.",

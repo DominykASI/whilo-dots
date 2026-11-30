@@ -1,6 +1,6 @@
 import { isString } from "@whilo/contracts/runtime-values";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { create } from "zustand";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /** The tools of the drawer that the user can move and unpin. Server settings stays last and always shows. */
 /** `remoteDesktop` shows only for a host that shares its screen. */

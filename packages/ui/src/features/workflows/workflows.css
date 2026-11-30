@@ -19,10 +19,7 @@
   min-height: 100vh;
   padding: 120px var(--whilo-space-8);
   background-color: var(--whilo-bg-frame);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--whilo-text-primary) 9%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(color-mix(in srgb, var(--whilo-text-primary) 9%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--whilo-text-primary);
   font-family: var(--whilo-font-sans);

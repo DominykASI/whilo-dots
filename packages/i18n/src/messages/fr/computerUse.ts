@@ -22,8 +22,7 @@ export const messages = {
     "Whilo peut voir les apps de cet ordinateur et interagir avec elles. Ce système ne demande aucune autorisation supplémentaire.",
   "computerUse.openSettingsFailed.title": "Impossible d’ouvrir Réglages Système",
   "computerUse.compact.title": "Activer Computer Use",
-  "computerUse.compact.description":
-    "Permettez à Whilo de voir les apps de cet ordinateur et d’interagir avec elles.",
+  "computerUse.compact.description": "Permettez à Whilo de voir les apps de cet ordinateur et d’interagir avec elles.",
   "computerUse.granted": "Accordée",
   "computerUse.opening": "Ouverture…",
   "computerUse.manage": "Gérer",

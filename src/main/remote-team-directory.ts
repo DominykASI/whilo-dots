@@ -12,12 +12,7 @@ import type { CentralAuthOperationError } from "./central-auth-effects";
 // the next reader an hour the first time an invitation goes missing from the wrong server.
 
 import { createInviteUrl, selfHostedApiOrigin } from "@whilo/contracts/invite-links";
-import type {
-  InviteSummary,
-  TeamInviteSummary,
-  TeamMemberSummary,
-  UpdateTeamMemberInput,
-} from "@whilo/contracts/ipc";
+import type { InviteSummary, TeamInviteSummary, TeamMemberSummary, UpdateTeamMemberInput } from "@whilo/contracts/ipc";
 import { TEAM_API_ROUTES } from "@whilo/contracts/team-api-routes";
 import { sourceText } from "@whilo/i18n/source";
 import { Effect } from "effect";

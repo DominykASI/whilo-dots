@@ -1,7 +1,6 @@
-import { Blocks, BookOpen, Bot, Button, TriangleAlert } from "@whilo/ui";
-import { PluginsMark } from "./PluginArt";
-import { useText } from "@whilo/ui/text";
 import { Dynamic } from "@solidjs/web";
+import { Blocks, BookOpen, Bot, Button, TriangleAlert } from "@whilo/ui";
+import { useText } from "@whilo/ui/text";
 import { For, Show } from "solid-js";
 import type { BrowseLists } from "./MarketplaceBrowse";
 import { AppMark } from "./MarketplaceParts";
@@ -12,6 +11,7 @@ import {
   type MarketplaceTab,
   ownedApps,
 } from "./marketplace-view";
+import { PluginsMark } from "./PluginArt";
 
 const TAB_ICON = { apps: Blocks, agents: Bot, plugins: PluginsMark, skills: BookOpen } as const;
 

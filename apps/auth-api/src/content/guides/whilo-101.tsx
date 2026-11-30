@@ -10,9 +10,9 @@ export function OpenBot101() {
   return (
     <>
       <p>
-        I built Whilo because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder it
-        works in, the history of what it did, and a name you can call it by. Tomorrow morning it is still those things,
-        on a different model, after a restart.
+        I built Whilo because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder it works
+        in, the history of what it did, and a name you can call it by. Tomorrow morning it is still those things, on a
+        different model, after a restart.
       </p>
       <p>
         This is the page I would send someone who has never opened the app. It covers what Whilo is, what an agent
@@ -21,8 +21,8 @@ export function OpenBot101() {
 
       <h2>What Whilo is</h2>
       <p>
-        Whilo is a desktop workspace for AI teammates that live on your computer. It runs the coding command-line
-        tools you already use as processes on that machine:{" "}
+        Whilo is a desktop workspace for AI teammates that live on your computer. It runs the coding command-line tools
+        you already use as processes on that machine:{" "}
         <a href={OPENBOT_LINKS.codex} target="_blank" rel={EXTERNAL_LINK_REL}>
           the Codex App Server
         </a>
@@ -76,8 +76,8 @@ export function OpenBot101() {
 
       <h2>Install it, then connect a provider</h2>
       <p>
-        Whilo runs on macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64, and x64 or arm64 Linux
-        as an AppImage. Grab the installer from{" "}
+        Whilo runs on macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64, and x64 or arm64 Linux as
+        an AppImage. Grab the installer from{" "}
         <a href={OPENBOT_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>
           GitHub Releases
         </a>

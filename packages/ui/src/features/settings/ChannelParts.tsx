@@ -4,6 +4,7 @@
  * one orchestrator agent answers there. The pages differ only in how a place connects and in their own extra sections.
  */
 
+import type { JSX } from "@solidjs/web";
 import type {
   AgentModelId,
   AgentProviderId,
@@ -38,7 +39,6 @@ import {
   Trash2,
   TriangleAlert,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
 import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import { useText } from "../../text";

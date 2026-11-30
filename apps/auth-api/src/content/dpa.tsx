@@ -17,8 +17,8 @@ export function Dpa() {
         provision of the Services, particularly Whilo Hosted Server Services.
       </p>
       <p>
-        This DPA does not govern Personal Data processed by Whilo as an independent Data Controller, including
-        Personal Data processed for account administration, authentication, subscriptions, payments, billing, and other
+        This DPA does not govern Personal Data processed by Whilo as an independent Data Controller, including Personal
+        Data processed for account administration, authentication, subscriptions, payments, billing, and other
         independent purposes described in the <Link to="/privacy-policy">Whilo Privacy Policy</Link>.
       </p>
       <p>
@@ -87,8 +87,8 @@ export function Dpa() {
           otherwise Processed, as defined in Article 4(12) GDPR.
         </li>
         <li>
-          <strong>"Sub-processor"</strong> means any third-party Processor engaged by Whilo to Process Personal Data
-          on behalf of the Controller in connection with the provision of the Services.
+          <strong>"Sub-processor"</strong> means any third-party Processor engaged by Whilo to Process Personal Data on
+          behalf of the Controller in connection with the provision of the Services.
         </li>
       </ul>
 
@@ -128,8 +128,8 @@ export function Dpa() {
       <h2>§ 4</h2>
       <ol>
         <li>
-          The categories of Personal Data Processed by Whilo on behalf of the Controller depend on the Controller's
-          use of the Services, particularly Hosted Server Services, and the information submitted, created, uploaded,
+          The categories of Personal Data Processed by Whilo on behalf of the Controller depend on the Controller's use
+          of the Services, particularly Hosted Server Services, and the information submitted, created, uploaded,
           imported, connected, or otherwise made available by the Controller or its authorised users.
         </li>
         <li>

@@ -247,8 +247,7 @@ export const messages = {
   "mobile.chat.video.retry": "Laad video opnieuw",
   "mobile.chat.video.share": "Deel {name}",
   "mobile.chat.video.save": "Bewaar {name} in Foto’s",
-  "mobile.chat.video.photosPermission":
-    "Sta Whilo in Instellingen toe foto’s toe te voegen om deze video te bewaren.",
+  "mobile.chat.video.photosPermission": "Sta Whilo in Instellingen toe foto’s toe te voegen om deze video te bewaren.",
   "mobile.chat.video.saveFailed": "Kan video niet bewaren",
   "mobile.chat.audio.play": "Speel {name} af",
   "mobile.chat.audio.pause": "Pauzeer {name}",
@@ -464,8 +463,7 @@ export const messages = {
     "Whilo verwijdert de thread, de berichten en de bestanden ervan voorgoed. De hoofdchat verandert niet.",
   "mobile.chat.threads.filesUnsupported":
     "Deze host kan geen bestanden in een thread ontvangen. Werk Whilo op de host bij.",
-  "mobile.chat.threads.unsupported":
-    "Deze host kan threads niet hernoemen of verwijderen. Werk Whilo op de host bij.",
+  "mobile.chat.threads.unsupported": "Deze host kan threads niet hernoemen of verwijderen. Werk Whilo op de host bij.",
   "mobile.chat.threads.error.rename": "Kon de thread niet hernoemen.",
   "mobile.chat.threads.error.delete": "Kon de thread niet verwijderen.",
   "mobile.chat.channelWork.working": "Bezig in {channel}",

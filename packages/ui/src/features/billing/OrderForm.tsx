@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   BILLING_CURRENCIES,
   BILLING_INTERVALS,
@@ -22,7 +23,6 @@ import {
 import type { AppTextKey } from "@whilo/i18n";
 import { Button } from "@whilo/ui/button";
 import { RadioGroup } from "@whilo/ui/complex";
-import type { JSX } from "@solidjs/web";
 import { type Accessor, createEffect, createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";
 import { useText } from "../../text";

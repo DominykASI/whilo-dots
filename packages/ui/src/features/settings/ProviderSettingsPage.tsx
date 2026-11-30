@@ -4,6 +4,7 @@
  * its key, its runtime, its use and its deletion, each as a settings card with at most one button on a row.
  */
 
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import { isManagedRuntimeProvider } from "@whilo/contracts/agent-providers";
 import {
@@ -69,7 +70,6 @@ import {
   UserRoundPlus,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show } from "solid-js";
 import { ProviderAccountRenameField } from "../../components/ProviderAccountList";
 import type { ProviderPickerOption } from "../../components/ProviderPicker";

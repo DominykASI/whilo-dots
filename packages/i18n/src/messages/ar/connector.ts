@@ -133,8 +133,7 @@ export const messages = {
   "connector.slack.stepWorkspace": "مساحة العمل",
   "connector.slack.stepAgent": "الوكيل",
   "connector.slack.connectTitle": "ربط مساحة عمل Slack",
-  "connector.slack.connectDescription":
-    "يثبّت Whilo تطبيقًا واحدًا باسم Whilo في مساحة العمل، وينضم إلى كل قناة عامة.",
+  "connector.slack.connectDescription": "يثبّت Whilo تطبيقًا واحدًا باسم Whilo في مساحة العمل، وينضم إلى كل قناة عامة.",
   "connector.slack.connectStepBrowser": "يُفتح Slack في المتصفح",
   "connector.slack.connectStepAllow": "اختر مساحة العمل في الزاوية العلوية، ثم Allow",
   "connector.slack.connectStepReturn": "يتابع مربع الحوار هذا عندما ينتهي Slack",
@@ -227,8 +226,7 @@ export const messages = {
   "connector.discord.connectInDiscord": "الربط في Discord",
   "connector.discord.connectWaiting": "في انتظار Discord. أكمل التفويض في المتصفح.",
   "connector.discord.agentStepTitle": "إضافة Discord Orchestrator",
-  "connector.discord.agentStepDescription":
-    "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Whilo في {workspace}.",
+  "connector.discord.agentStepDescription": "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Whilo في {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "يجيب في Discord ويسأل الفريق",
   "connector.discord.orchestratorDoesReceive": "يستقبل كل طلب من Discord أولًا",
@@ -241,8 +239,7 @@ export const messages = {
   "connector.discord.disconnectTitle": "هل تريد قطع اتصال {workspace}؟",
   "connector.discord.disconnectDescription":
     "يتوقف Whilo عن الإجابة في {workspace} ويزيل اتصال Discord من هذا الحاسوب.",
-  "connector.discord.disconnectDescriptionHost":
-    "يتوقف Whilo عن الإجابة في {workspace} ويزيل اتصال Discord من {host}.",
+  "connector.discord.disconnectDescriptionHost": "يتوقف Whilo عن الإجابة في {workspace} ويزيل اتصال Discord من {host}.",
   "connector.discord.disconnectEffect": "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @Whilo.",
   "connector.discord.removeEffectKept": "تبقى المحادثات وDiscord Orchestrator في Whilo.",
   "connector.discord.removeEffectDeleted": "يُحذف Discord Orchestrator ومحادثاته من Whilo.",
@@ -410,8 +407,7 @@ export const messages = {
   "connector.whatsapp.dedicatedNote": "يصل الأشخاص الذين تسمح لهم إلى Whilo. يحصل الآخرون على رمز ليعطوه لك.",
   "connector.whatsapp.helpLoggedOut": "أزال WhatsApp هذا الحاسوب من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
   "connector.whatsapp.helpLoggedOutHost": "أزال WhatsApp هذا الخادم من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
-  "connector.whatsapp.helpError":
-    "لا يستطيع Whilo الوصول إلى WhatsApp على هذا الرقم. أعد الربط، أو اقطع اتصال الرقم.",
+  "connector.whatsapp.helpError": "لا يستطيع Whilo الوصول إلى WhatsApp على هذا الرقم. أعد الربط، أو اقطع اتصال الرقم.",
   "connector.whatsapp.retryAt": "طلب WhatsApp من Whilo الانتظار. سيحاول مرة أخرى في {time}.",
   "connector.whatsapp.pause": "إيقاف مؤقت",
   "connector.whatsapp.resume": "استئناف",

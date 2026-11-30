@@ -64,10 +64,7 @@ class ControlPlane extends Context.Service<
     validateTelegramRoute(
       hostId: string,
       chats: import("@whilo/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
-    ): Effect.Effect<
-      import("@whilo/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
-      ControlPlaneError
-    >;
+    ): Effect.Effect<import("@whilo/contracts/signal-protocol/telegram-route").TelegramRouteChat[], ControlPlaneError>;
     // `null` when the code is not valid (404) or the chat is linked to another host (409).
     linkTelegramChat(
       botId: string,

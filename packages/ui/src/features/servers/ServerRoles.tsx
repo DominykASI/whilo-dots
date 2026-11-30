@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   AGENT_ACCESS_LEVELS,
   AGENT_ACCESS_ROLE_NAME_LIMIT,
@@ -32,7 +33,6 @@ import {
   Text,
   UsersRound,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

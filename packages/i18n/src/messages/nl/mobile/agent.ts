@@ -203,8 +203,7 @@ export const messages = {
     "Zet tekst tussen aanhalingstekens als die eruitziet als een getal, true, false of null.",
   "mobile.agent.record.addEventFilter": "Filter toevoegen",
   "mobile.agent.record.removeEventFilter": "Filter verwijderen",
-  "mobile.agent.record.eventsUnsupported":
-    "Deze host ondersteunt geen gebeurtenisroutines. Werk Whilo bij op de host.",
+  "mobile.agent.record.eventsUnsupported": "Deze host ondersteunt geen gebeurtenisroutines. Werk Whilo bij op de host.",
   "mobile.agent.webhook.url": "Endpoint",
   "mobile.agent.webhook.urlNew": "Sla de routine op om het endpoint en het ondertekeningsgeheim te krijgen.",
   "mobile.agent.webhook.urlPending": "De host heeft het endpoint nog niet gemaakt. Open deze routine later opnieuw.",

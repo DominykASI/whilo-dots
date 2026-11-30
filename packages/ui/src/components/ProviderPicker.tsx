@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@whilo/brand";
 import { agentProviderDescriptor } from "@whilo/contracts/agent-providers";
 import type {
@@ -27,7 +28,6 @@ import {
   UserRoundPlus,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, createUniqueId, For, Show } from "solid-js";
 import { useText } from "../text";
 import { MoreProvidersDialog } from "./MoreProvidersDialog";

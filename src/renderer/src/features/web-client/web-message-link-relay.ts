@@ -5,8 +5,8 @@
 import {
   type McpSignInRelayPage,
   type McpTestResult,
-  type WhiloDesktopApi,
   relayableSignInLink,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { sourceText } from "@whilo/i18n/source";
 import type { TeamApiRequest } from "@whilo/team-client/team-api-requests";

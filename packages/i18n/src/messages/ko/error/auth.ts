@@ -14,8 +14,7 @@ export const messages = {
   "error.auth.hostCredentialUnavailable": "원격 호스트 자격 증명을 사용할 수 없어요. 호스트를 다시 등록해 주세요.",
   "error.auth.codeNotVerified": "로그인 코드를 확인할 수 없었어요.",
   "error.auth.serviceError": "계정 서비스에서 오류가 발생했어요.",
-  "error.auth.serviceUnreachable":
-    "Whilo이 계정 서비스에 연결하지 못했어요. 연결 상태를 확인한 후 다시 시도해 주세요.",
+  "error.auth.serviceUnreachable": "Whilo이 계정 서비스에 연결하지 못했어요. 연결 상태를 확인한 후 다시 시도해 주세요.",
   "error.auth.serviceTimeout": "계정 서비스가 제때 응답하지 않았어요. 다시 시도해 주세요.",
   "error.auth.serviceStatus": "계정 서비스에서 오류({status})가 발생했어요. 나중에 다시 시도해 주세요.",
   "error.auth.invalidHostedServer": "계정 서비스가 올바르지 않은 호스팅 서버를 반환했어요.",

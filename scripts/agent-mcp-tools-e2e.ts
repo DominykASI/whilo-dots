@@ -21,8 +21,8 @@ import {
 } from "../src/backend/agent/mcp-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const OUT = resolve(import.meta.dirname, "../.whilo-build/agent-mcp-tools-e2e");
 const URL_SECRET = "url-secret-7f3a91";

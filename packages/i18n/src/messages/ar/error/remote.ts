@@ -198,6 +198,5 @@ export const messages = {
   "error.remote.localServerAccountRemovalFailed":
     "حُذف الخادم على حاسوبه، لكن الحساب لا يزال يُدرجه. احذفه مرة أخرى لإزالته من الحساب.",
   "error.remote.localServerLimit": "يمكنك امتلاك {limit} خادم كحد أقصى على هذا الحاسوب. احذف واحدًا لإنشاء آخر.",
-  "error.remote.localServersReadOnly":
-    "لا يستطيع هذا الإصدار من Whilo قراءة قائمة الخوادم على هذا الحاسوب. حدّث Whilo.",
+  "error.remote.localServersReadOnly": "لا يستطيع هذا الإصدار من Whilo قراءة قائمة الخوادم على هذا الحاسوب. حدّث Whilo.",
 } as const satisfies PartialTranslation<typeof source>;

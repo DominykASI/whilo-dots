@@ -1,5 +1,5 @@
-import { Button } from "@whilo/ui";
 import type { JSX } from "@solidjs/web";
+import { Button } from "@whilo/ui";
 import { createSignal, onSettled, Show } from "solid-js";
 
 interface SplashPlaygroundProps {

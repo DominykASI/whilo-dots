@@ -1,3 +1,4 @@
+import { Dynamic, Portal } from "@solidjs/web";
 import { rankAgentMentions } from "@whilo/contracts/agent-mention-rank";
 import { attachmentReferenceIds } from "@whilo/contracts/attachment-references";
 import { EVERYONE_MENTION, serializeChatTagReference } from "@whilo/contracts/chat-tag-references";
@@ -5,7 +6,6 @@ import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { DraftAttachment } from "@whilo/contracts/ipc";
 import { AppWindow, Badge, Blocks, Listbox, Puzzle, Split, UsersRound } from "@whilo/ui";
 import { usesTouchLayout } from "@whilo/ui/utils";
-import { Dynamic, Portal } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

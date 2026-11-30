@@ -25,11 +25,7 @@ import { join, resolve } from "node:path";
 import { decodeHostKeyHandover, type HostKeyHandover } from "@whilo/contracts/host-key-handover";
 import { decodeRecord, requiredString } from "@whilo/contracts/ipc-decoding";
 import { verifyEd25519Base64Url } from "@whilo/team-client/ed25519";
-import {
-  followHostKeyHandovers,
-  hostKeyChangedAt,
-  remoteHostFingerprint,
-} from "@whilo/team-client/host-key-handover";
+import { followHostKeyHandovers, hostKeyChangedAt, remoteHostFingerprint } from "@whilo/team-client/host-key-handover";
 import { Effect } from "effect";
 import { verifyHostKeySignature } from "../src/main/remote-server-host-directory";
 

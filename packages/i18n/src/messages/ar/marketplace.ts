@@ -52,7 +52,8 @@ export const messages = {
     one: "تمت إزالة {name} من {count} وكيل.",
     other: "تمت إزالة {name} من {count} وكلاء.",
   },
-  "marketplace.error.pluginsLocalOnly": "تُثبَّت هذه الإضافات على هذا الكمبيوتر فقط، وهو الذي يحتفظ بمساحات عمل الوكلاء. انتقل إلى وكلاء هذا الكمبيوتر.",
+  "marketplace.error.pluginsLocalOnly":
+    "تُثبَّت هذه الإضافات على هذا الكمبيوتر فقط، وهو الذي يحتفظ بمساحات عمل الوكلاء. انتقل إلى وكلاء هذا الكمبيوتر.",
 
   "marketplace.plugins.missing": "هذه الإضافة ليست في كتالوج Whilo.",
 

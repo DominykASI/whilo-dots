@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { limitedQuoteText } from "@whilo/contracts/chat-tag-references";
 import type {
   AgentApproval,
@@ -12,19 +13,9 @@ import type { AppTextKey } from "@whilo/i18n";
 import { isAgentTaskActive } from "@whilo/team-client/agent-tasks";
 import { Button } from "@whilo/ui";
 import { createScrollFades } from "@whilo/ui/components/createScrollFades";
-import type {
-  AgentMessage,
-  AgentProfile,
-  ComposerBrowserTab,
-  ComposerMcpServer,
-  ComposerThread,
-} from "@whilo/ui/data";
+import type { AgentMessage, AgentProfile, ComposerBrowserTab, ComposerMcpServer, ComposerThread } from "@whilo/ui/data";
 import { AgentActivityIndicator, nextAgentActivityLabel } from "@whilo/ui/features/conversation/AgentActivity";
-import {
-  type AgentStep,
-  AgentStepsDisclosure,
-  type AgentStepsFacts,
-} from "@whilo/ui/features/conversation/AgentSteps";
+import { type AgentStep, AgentStepsDisclosure, type AgentStepsFacts } from "@whilo/ui/features/conversation/AgentSteps";
 import type { AttachmentDownloads, AttachmentMediaSource } from "@whilo/ui/features/conversation/AttachmentCards";
 import { agentActivityExitDuration } from "@whilo/ui/features/conversation/activity-timing";
 import { branchPointIds } from "@whilo/ui/features/conversation/branch-points";
@@ -53,14 +44,10 @@ import {
   type MessageMenuItemsProps,
 } from "@whilo/ui/features/conversation/MessageRendering";
 import { QueuePanel } from "@whilo/ui/features/conversation/QueuePanel";
-import {
-  MessageSelectionActions,
-  type QuoteShortcutModifier,
-} from "@whilo/ui/features/conversation/SelectionActions";
+import { MessageSelectionActions, type QuoteShortcutModifier } from "@whilo/ui/features/conversation/SelectionActions";
 import type { SendShortcut } from "@whilo/ui/features/conversation/send-shortcut";
 import { ComposerVoiceControls, type VoicePhase } from "@whilo/ui/features/conversation/VoiceRecordingMorph";
 import { type TextValue, useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { children, createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { type AgentThreadBranchSource, BranchDivider } from "./BranchDivider";
 

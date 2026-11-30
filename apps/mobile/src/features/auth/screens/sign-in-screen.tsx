@@ -1,5 +1,5 @@
-import { useIsFocused } from "expo-router/react-navigation";
 import * as Linking from "expo-linking";
+import { useIsFocused } from "expo-router/react-navigation";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import type { LucideIcon } from "lucide-react-native";

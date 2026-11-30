@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { SERVER_NOTIFICATION_LEVELS, type ServerNotificationLevel } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { classifyFailure } from "@whilo/telemetry";
@@ -20,7 +21,6 @@ import {
   toast,
   X,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

@@ -1,4 +1,4 @@
-import type { WhiloDesktopApi, VoiceLiveEvent } from "@whilo/contracts/ipc";
+import type { VoiceLiveEvent, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import type { VoicePanelPhase } from "@whilo/ui/features/conversation/VoicePanel";
 import { currentText } from "@whilo/ui/text";
 import { createStore, onCleanup } from "solid-js";

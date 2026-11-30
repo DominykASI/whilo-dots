@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { APP_ACCENT_COLORS, APP_ACCENTS, type AppAccent } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import { Button } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import { useText } from "../../text";
 
@@ -37,10 +37,7 @@ export function AccentPicker(props: AccentPickerProps): JSX.Element {
             data-cuelume-tap="select"
             onClick={() => props.onChange(accent)}
           >
-            <span
-              class="accent-choice-swatch"
-              style={{ background: APP_ACCENT_COLORS[accent].swatch }}
-            />
+            <span class="accent-choice-swatch" style={{ background: APP_ACCENT_COLORS[accent].swatch }} />
           </Button>
         )}
       </For>

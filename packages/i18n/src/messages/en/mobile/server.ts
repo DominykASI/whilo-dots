@@ -631,8 +631,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.vault.loadFailed": "Could not read the Vault of this server.",
   "mobile.server.vault.retry": "Try again",
   "mobile.server.vault.statusUnavailable": "{host} has no secret storage, so its Vault cannot save items.",
-  "mobile.server.vault.statusUnreadable":
-    "The Vault file on {host} is unreadable. Reset the Vault in Whilo on {host}.",
+  "mobile.server.vault.statusUnreadable": "The Vault file on {host} is unreadable. Reset the Vault in Whilo on {host}.",
   "mobile.server.vault.description":
     "Agents on {host} use these items to sign in, pay and fill in forms. Passwords, card numbers and security codes stay on {host}. This phone cannot show them.",
   "mobile.server.vault.logins": "Logins",
@@ -952,8 +951,7 @@ export const messages = defineMessages("mobile.server", {
     other: "You can connect a maximum of {count} Discord servers.",
   },
   "mobile.server.connectors.discord.workspaceTitle": "Discord server",
-  "mobile.server.connectors.discord.workspaceDescription":
-    "Mention @Whilo in a channel. Reply to Whilo to continue.",
+  "mobile.server.connectors.discord.workspaceDescription": "Mention @Whilo in a channel. Reply to Whilo to continue.",
   // {scopes} lists Discord permissions.
   "mobile.server.connectors.discord.missingScopes":
     "Whilo does not have these permissions in Discord: {scopes}. Disconnect the Discord server, then connect it again.",
@@ -1019,10 +1017,8 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.telegram.orchestratorNone": "Add the Telegram Orchestrator, or Telegram gets no answer.",
   "mobile.server.connectors.telegram.addAgent": "Add Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Disconnect {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "The Whilo bot leaves {chat}, and Whilo stops answering there.",
-  "mobile.server.connectors.telegram.disconnectKept":
-    "The conversations and the Telegram Orchestrator stay in Whilo.",
+  "mobile.server.connectors.telegram.disconnectBody": "The Whilo bot leaves {chat}, and Whilo stops answering there.",
+  "mobile.server.connectors.telegram.disconnectKept": "The conversations and the Telegram Orchestrator stay in Whilo.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "This is the last chat, so the Telegram Orchestrator and its conversations are deleted from Whilo.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
@@ -1082,8 +1078,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.whatsapp.failedTimeout": "The code expired before the phone used it.",
   "mobile.server.connectors.whatsapp.failedRefused": "WhatsApp refused the link. Wait a few minutes, then try again.",
   "mobile.server.connectors.whatsapp.failedBusy": "Another link is running. Wait for it to end, then try again.",
-  "mobile.server.connectors.whatsapp.failedUnavailable":
-    "Whilo cannot reach WhatsApp. Check the internet connection.",
+  "mobile.server.connectors.whatsapp.failedUnavailable": "Whilo cannot reach WhatsApp. Check the internet connection.",
   "mobile.server.connectors.whatsapp.tryAgain": "Try again",
   "mobile.server.connectors.whatsapp.agentStepDescription":
     "This new agent answers the messages for Whilo on {number} and on each number that you link later.",
@@ -1327,8 +1322,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.customAgents.removeBody": "The server removes this agent and its saved variables.",
   "mobile.server.customAgents.removeFailed": "Whilo could not remove this agent.",
   // The ACP registry: agents that the host downloads and runs. Owners and admins install them from the phone.
-  "mobile.server.acpRegistry.unsupported":
-    "Update Whilo on this server to install agents from the ACP registry here.",
+  "mobile.server.acpRegistry.unsupported": "Update Whilo on this server to install agents from the ACP registry here.",
   "mobile.server.acpRegistry.rowDescription": "Install agents on this server, such as Cursor or Goose.",
   "mobile.server.acpRegistry.description":
     "The server downloads and runs each agent that you install. Remove runtime keeps agent settings, credentials and conversations.",

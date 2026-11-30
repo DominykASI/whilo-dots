@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { agentProviderName, decodeHostProviderAccounts, isAccountUsage } from "@whilo/contracts/ipc";
 import { CLAUDE_API_KEY_ACCOUNT_ID } from "@whilo/contracts/team-protocol/claude-api-key-v1";
 import {
@@ -7,7 +8,6 @@ import {
   planLimitRows,
   planLimitWindowKind,
 } from "@whilo/team-client/plan-limits";
-import { useQuery } from "@tanstack/react-query";
 import { File, Paths } from "expo-file-system";
 import { useEffect, useMemo } from "react";
 import { useMobileSession, useQueryScope } from "@/features/auth/context/mobile-session-context";

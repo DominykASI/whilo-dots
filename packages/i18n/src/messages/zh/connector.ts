@@ -155,8 +155,7 @@ export const messages = {
   // the Discord Orchestrator agent receives each request, asks the team and answers. Always write
   // "Discord server": "server" alone is an Whilo server.
   "connector.discord.title": "Discord",
-  "connector.discord.description":
-    "人们在 Discord 服务器的频道中提及 @Whilo，Discord 调度助手会找到合适的助手来回答。",
+  "connector.discord.description": "人们在 Discord 服务器的频道中提及 @Whilo，Discord 调度助手会找到合适的助手来回答。",
   "connector.discord.statusConnected": "已连接",
   "connector.discord.statusAttention": "需要关注",
   // {workspace} is the Discord server name.
@@ -301,16 +300,14 @@ export const messages = {
   "connector.telegram.stepChat": "聊天",
   "connector.telegram.stepAgent": "助手",
   "connector.telegram.connectTitle": "关联 Telegram 聊天",
-  "connector.telegram.connectDescription":
-    "把 Whilo 机器人加入群组，或与它开启私聊。一个机器人即可服务你的所有聊天。",
+  "connector.telegram.connectDescription": "把 Whilo 机器人加入群组，或与它开启私聊。一个机器人即可服务你的所有聊天。",
   "connector.telegram.connectStepBrowser": "Telegram 会在浏览器中打开",
   "connector.telegram.connectStepPick": "选择群组，或在私聊中点击“开始”",
   "connector.telegram.connectStepReturn": "聊天关联完成后该对话框会继续",
   "connector.telegram.connectWaiting": "正在等待 Telegram，请在 Telegram 中选择聊天。",
   "connector.telegram.agentStepTitle": "添加 Telegram 调度助手",
   // {chat} is the Telegram chat name.
-  "connector.telegram.agentStepDescription":
-    "这个新助手会回答 {chat} 中以及你之后关联的每个聊天中发给 Whilo 的消息。",
+  "connector.telegram.agentStepDescription": "这个新助手会回答 {chat} 中以及你之后关联的每个聊天中发给 Whilo 的消息。",
   "connector.telegram.orchestratorName": "Telegram 调度助手",
   "connector.telegram.orchestratorRole": "在 Telegram 中回答并调度团队",
   "connector.telegram.orchestratorDoesReceive": "优先接收所有发给 Whilo 的 Telegram 消息",
@@ -417,8 +414,7 @@ export const messages = {
   "connector.whatsapp.tryAgain": "重试",
   "connector.whatsapp.agentStepTitle": "添加 WhatsApp 调度助手",
   // {number} is the WhatsApp number or its name.
-  "connector.whatsapp.agentStepDescription":
-    "这个新助手会回答 {number} 以及你之后关联的每个号码上发给 Whilo 的消息。",
+  "connector.whatsapp.agentStepDescription": "这个新助手会回答 {number} 以及你之后关联的每个号码上发给 Whilo 的消息。",
   "connector.whatsapp.orchestratorName": "WhatsApp 调度助手",
   "connector.whatsapp.orchestratorRole": "在 WhatsApp 中回答并调度团队",
   "connector.whatsapp.orchestratorDoesReceive": "优先接收所有发给 Whilo 的 WhatsApp 消息",

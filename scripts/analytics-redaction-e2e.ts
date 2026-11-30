@@ -438,8 +438,7 @@ try {
     }),
   );
   await page.evaluate(
-    ({ workflowId, server }) =>
-      window.whilo.workflows.startRun({ workflowId, requestId: crypto.randomUUID() }, server),
+    ({ workflowId, server }) => window.whilo.workflows.startRun({ workflowId, requestId: crypto.randomUUID() }, server),
     { workflowId: workflow.summary.id, server: LOCAL_SERVER_ID },
   );
   const workflowRun = await waitForEvent("system_workflow_run");

@@ -8,8 +8,14 @@
   "iconUrl": "https://github.com/ChromeDevTools.png",
   "version": "1.0.0",
   "prompts": [
-    { "id": "prompt-browse", "text": "Open the pricing page, read what each plan includes, and tell me which one fits a team of two." },
-    { "id": "prompt-script", "text": "Run one script that searches the docs site for rate limits and returns the table it finds." },
+    {
+      "id": "prompt-browse",
+      "text": "Open the pricing page, read what each plan includes, and tell me which one fits a team of two."
+    },
+    {
+      "id": "prompt-script",
+      "text": "Run one script that searches the docs site for rate limits and returns the table it finds."
+    },
     { "id": "prompt-desktop", "text": "Look at my screen, find the invoice window, and read the total that is due." }
   ],
   "apps": [

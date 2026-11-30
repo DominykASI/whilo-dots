@@ -304,11 +304,6 @@ export class GitHubOAuthService {
 
 function nameFrom(value: unknown): string | null {
   if (!isString(value)) return null;
-  const name = value
-    .normalize("NFC")
-    .replace(/\s+/gu, " ")
-    .trim()
-    .slice(0, NAME_LIMIT)
-    .trim();
+  const name = value.normalize("NFC").replace(/\s+/gu, " ").trim().slice(0, NAME_LIMIT).trim();
   return name === "" ? null : name;
 }

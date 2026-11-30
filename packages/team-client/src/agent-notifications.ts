@@ -1,10 +1,5 @@
 import { agentProviderName } from "@whilo/contracts/agent-providers";
-import type {
-  AgentEvent,
-  ClientAgentSummary,
-  ServerNotificationLevel,
-  TeamRealtimeEvent,
-} from "@whilo/contracts/ipc";
+import type { AgentEvent, ClientAgentSummary, ServerNotificationLevel, TeamRealtimeEvent } from "@whilo/contracts/ipc";
 import { markdownPreviewText } from "@whilo/contracts/markdown-preview-text";
 import type { AppFormat, AppTranslate } from "@whilo/i18n";
 import { hideRedactionMarks, messageSummary } from "./message-summary";

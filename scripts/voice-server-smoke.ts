@@ -19,7 +19,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { WhiloDesktopApi, VoiceServerSettings } from "@whilo/contracts/ipc";
+import type { VoiceServerSettings, WhiloDesktopApi } from "@whilo/contracts/ipc";
 import { translateFor } from "@whilo/i18n";
 import { createWhiloLogger } from "@whilo/logging";
 import type { Page } from "playwright-core";
@@ -447,8 +447,7 @@ try {
   // Leave no server and no open dialog behind, also after a failure.
   const open = page.getByRole("dialog").getByRole("button", { name: t("common.close"), exact: true });
   if (await open.isVisible().catch(() => false)) await open.click().catch(() => undefined);
-  if (saved !== null)
-    await page.evaluate(() => window.whilo.voice.setServer({ server: null })).catch(() => undefined);
+  if (saved !== null) await page.evaluate(() => window.whilo.voice.setServer({ server: null })).catch(() => undefined);
   await session.close();
   await fake.stop(true);
 }

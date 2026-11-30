@@ -13,8 +13,8 @@ export function Terms() {
 
       <h2>Acceptance of the Terms &amp; Conditions</h2>
       <p>
-        These Terms &amp; Conditions ("Terms") govern the use of Whilo and form a legally binding agreement between
-        you and Whilo. By accessing or using the Services, you agree to these Terms. If you are acting on behalf of an
+        These Terms &amp; Conditions ("Terms") govern the use of Whilo and form a legally binding agreement between you
+        and Whilo. By accessing or using the Services, you agree to these Terms. If you are acting on behalf of an
         organization, you represent that you have the authority to accept these Terms on its behalf.
       </p>
 
@@ -25,8 +25,8 @@ export function Terms() {
       </p>
       <p>
         You are responsible for maintaining the confidentiality and security of your account credentials and for all
-        activities conducted through your account. You agree to notify Whilo without undue delay if you become aware
-        of any unauthorised access to or use of your account or any other security incident affecting your account.
+        activities conducted through your account. You agree to notify Whilo without undue delay if you become aware of
+        any unauthorised access to or use of your account or any other security incident affecting your account.
       </p>
 
       <h2>Services description</h2>
@@ -58,9 +58,7 @@ export function Terms() {
         Whilo is available free of charge for personal and non-commercial use, subject to the software licence
         applicable to the relevant version.
       </p>
-      <p>
-        Users may operate Whilo on their own computers without purchasing a Hosted Server or a Commercial License.
-      </p>
+      <p>Users may operate Whilo on their own computers without purchasing a Hosted Server or a Commercial License.</p>
 
       <h2>Commercial Use</h2>
       <p>
@@ -90,8 +88,8 @@ export function Terms() {
 
       <h2>Hosted Server Services</h2>
       <p>
-        Whilo offers optional Hosted Server Services, allowing users to operate Whilo on hosted infrastructure
-        instead of their own computers or independently managed servers.
+        Whilo offers optional Hosted Server Services, allowing users to operate Whilo on hosted infrastructure instead
+        of their own computers or independently managed servers.
       </p>
       <p>
         The available Hosted Server plans include Starter, Standard, and Pro, which differ in their intended use,
@@ -124,13 +122,13 @@ export function Terms() {
 
       <h2>Conclusion and Duration of the Agreement</h2>
       <p>
-        An agreement for the use of the Whilo Platform is concluded when the User completes the registration process
-        and accepts these Terms.
+        An agreement for the use of the Whilo Platform is concluded when the User completes the registration process and
+        accepts these Terms.
       </p>
       <p>
-        The use of Whilo software is subject to the licence applicable to the relevant software version. Commercial
-        Use is governed by the separate Whilo Commercial License Agreement, which sets out the conditions for
-        obtaining, renewing, and terminating Commercial Licenses.
+        The use of Whilo software is subject to the licence applicable to the relevant software version. Commercial Use
+        is governed by the separate Whilo Commercial License Agreement, which sets out the conditions for obtaining,
+        renewing, and terminating Commercial Licenses.
       </p>
       <p>
         An agreement for paid Hosted Server Services is concluded upon completion of the applicable purchasing process.
@@ -145,8 +143,8 @@ export function Terms() {
 
       <h2>Technical Requirements</h2>
       <p>
-        Access to and use of Whilo requires a compatible device, an operating system supported by the relevant
-        software version, and any additional technical components necessary for the selected functionalities.
+        Access to and use of Whilo requires a compatible device, an operating system supported by the relevant software
+        version, and any additional technical components necessary for the selected functionalities.
       </p>
       <p>
         An internet connection is required for account registration, authentication, and certain online functionalities,
@@ -155,9 +153,9 @@ export function Terms() {
         external services.
       </p>
       <p>
-        Users operating Whilo on their own devices or independently managed infrastructure are responsible for
-        ensuring that their operating environment meets the applicable technical requirements and is appropriately
-        configured and maintained.
+        Users operating Whilo on their own devices or independently managed infrastructure are responsible for ensuring
+        that their operating environment meets the applicable technical requirements and is appropriately configured and
+        maintained.
       </p>
       <p>
         Information about supported operating systems, compatibility, installation procedures, and other technical
@@ -219,9 +217,9 @@ export function Terms() {
         third-party components, which remain subject to their respective licences.
       </p>
       <p>
-        The Whilo name, logos, trademarks, and other branding elements are protected by applicable intellectual
-        property laws. Users may not use these materials without authorisation, except as permitted under applicable law
-        or the relevant licence.
+        The Whilo name, logos, trademarks, and other branding elements are protected by applicable intellectual property
+        laws. Users may not use these materials without authorisation, except as permitted under applicable law or the
+        relevant licence.
       </p>
 
       <h2>User Content and Intellectual Property Rights</h2>
@@ -240,9 +238,8 @@ export function Terms() {
       </p>
       <p>
         Where you choose to publish or share User Content through Whilo's public sharing functionalities, you grant
-        Whilo a non-exclusive, worldwide, royalty-free licence to host, reproduce, display, distribute, and
-        technically adapt that content solely to the extent necessary to provide the relevant publication or sharing
-        functionality.
+        Whilo a non-exclusive, worldwide, royalty-free licence to host, reproduce, display, distribute, and technically
+        adapt that content solely to the extent necessary to provide the relevant publication or sharing functionality.
       </p>
       <p>
         This licence does not transfer ownership of User Content to Whilo. It applies for the period during which the
@@ -317,17 +314,15 @@ export function Terms() {
         or otherwise unsuitable results.
       </p>
       <p>
-        Whilo does not guarantee that AI Agents will correctly interpret every instruction, successfully complete
-        every task, or produce results suitable for a particular purpose.
+        Whilo does not guarantee that AI Agents will correctly interpret every instruction, successfully complete every
+        task, or produce results suitable for a particular purpose.
       </p>
       <p>You should independently verify important AI Outputs and decisions before relying on them.</p>
       <p>
         AI-generated information does not constitute professional advice merely because it is produced through the
         Platform. Where appropriate, users should obtain advice from a qualified professional.
       </p>
-      <p>
-        Nothing in this section excludes any responsibility that Whilo is required to assume under applicable law.
-      </p>
+      <p>Nothing in this section excludes any responsibility that Whilo is required to assume under applicable law.</p>
 
       <h2>Third-Party AI Providers and Integrations</h2>
       <p>
@@ -356,8 +351,8 @@ export function Terms() {
         services.
       </p>
       <p>
-        Whilo shall not be responsible for failures, interruptions, restrictions, or changes attributable exclusively
-        to independently selected third-party services, except to the extent that such responsibility arises under
+        Whilo shall not be responsible for failures, interruptions, restrictions, or changes attributable exclusively to
+        independently selected third-party services, except to the extent that such responsibility arises under
         applicable law.
       </p>
 
@@ -458,9 +453,9 @@ export function Terms() {
         Terms.
       </p>
       <p>
-        Where electronic contact details have been provided, Whilo will acknowledge receipt of the report and inform
-        the reporting person or entity of the decision without undue delay, including information about available means
-        of redress, as required by applicable law.
+        Where electronic contact details have been provided, Whilo will acknowledge receipt of the report and inform the
+        reporting person or entity of the decision without undue delay, including information about available means of
+        redress, as required by applicable law.
       </p>
       <p>
         Where Whilo removes or restricts materials, affected Users will receive information about the reasons for the
@@ -474,8 +469,8 @@ export function Terms() {
 
       <h2>Local Use, Self-Hosting and Hosted Servers</h2>
       <p>
-        Whilo can operate on users' own devices, independently managed servers, or optional server environments
-        provided by Whilo.
+        Whilo can operate on users' own devices, independently managed servers, or optional server environments provided
+        by Whilo.
       </p>
 
       <h3>Local and Self-Hosted Environments</h3>
@@ -526,8 +521,8 @@ export function Terms() {
         legal limitations described in the <Link to="/privacy-policy">Privacy Policy</Link>.
       </p>
       <p>
-        Where Whilo provides individually agreed hosting arrangements or other business services, additional
-        contractual terms may apply.
+        Where Whilo provides individually agreed hosting arrangements or other business services, additional contractual
+        terms may apply.
       </p>
 
       <h2>Fees, Subscriptions and Payments</h2>
@@ -587,10 +582,10 @@ export function Terms() {
         paid billing period. The User will be informed of the payment issue and the available options for resolving it.
       </p>
       <p>
-        In the event of a change to subscription prices, Whilo will inform the User sufficiently in advance of the
-        next billing period, allowing the User to accept the new pricing terms or cancel the subscription. Any price
-        change will not affect a subscription period that has already been paid for. If the User does not accept the new
-        price, the subscription will terminate at the end of the paid billing period.
+        In the event of a change to subscription prices, Whilo will inform the User sufficiently in advance of the next
+        billing period, allowing the User to accept the new pricing terms or cancel the subscription. Any price change
+        will not affect a subscription period that has already been paid for. If the User does not accept the new price,
+        the subscription will terminate at the end of the paid billing period.
       </p>
       <p>
         In the event of an incorrectly charged fee, the User may submit a refund request using the contact details
@@ -628,16 +623,16 @@ export function Terms() {
         Users are responsible for saving or exporting any content they wish to retain before deleting a Hosted Server.
       </p>
       <p>
-        The termination of a Hosted Server subscription does not automatically terminate the User's Whilo account or
-        any separate agreements with third-party service providers.
+        The termination of a Hosted Server subscription does not automatically terminate the User's Whilo account or any
+        separate agreements with third-party service providers.
       </p>
 
       <h2>Consumer Right of Withdrawal</h2>
       <p>Nothing in these Terms limits or excludes any mandatory rights concerning withdrawal from a contract.</p>
       <p>
         If you submit a refund request by email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> within 2
-        hours of completing your purchase, Whilo offers a refund of 90% of the amount paid, retaining the remaining
-        10% as an administrative handling fee, provided that this does not limit your mandatory statutory rights.
+        hours of completing your purchase, Whilo offers a refund of 90% of the amount paid, retaining the remaining 10%
+        as an administrative handling fee, provided that this does not limit your mandatory statutory rights.
       </p>
       <p>
         If you are a consumer residing in the European Union, the United Kingdom, or Turkey and exercise your statutory
@@ -655,9 +650,9 @@ export function Terms() {
         and the relevant purchase.
       </p>
       <p>
-        Where a valid withdrawal is exercised, Whilo will reimburse the payments due under applicable law without
-        undue delay and, where the 14-day statutory reimbursement deadline applies, no later than 14 days after
-        receiving the withdrawal statement.
+        Where a valid withdrawal is exercised, Whilo will reimburse the payments due under applicable law without undue
+        delay and, where the 14-day statutory reimbursement deadline applies, no later than 14 days after receiving the
+        withdrawal statement.
       </p>
       <p>Reimbursement will be made using the original payment method unless the User expressly agrees otherwise.</p>
 
@@ -804,8 +799,8 @@ export function Terms() {
       <h2>Changes to the Terms</h2>
       <p>Whilo may introduce improvements, updates, and new functionalities to the Platform and Services.</p>
       <p>
-        Whilo may amend these Terms to reflect changes in applicable laws, security requirements, operational
-        practices, or the introduction and development of functionalities.
+        Whilo may amend these Terms to reflect changes in applicable laws, security requirements, operational practices,
+        or the introduction and development of functionalities.
       </p>
       <p>
         You will always be informed of any amendments to these Terms with reasonable advance notice before the
@@ -829,8 +824,8 @@ export function Terms() {
         relevant version and, where applicable, the separate Whilo Commercial License Agreement.
       </p>
       <p>
-        Commercial Licenses are governed by the Whilo Commercial License Agreement and the relevant Order. Hosted
-        Server Services are governed by the applicable provisions of these Terms, unless separately agreed terms apply.
+        Commercial Licenses are governed by the Whilo Commercial License Agreement and the relevant Order. Hosted Server
+        Services are governed by the applicable provisions of these Terms, unless separately agreed terms apply.
       </p>
       <p>
         Where an individual Enterprise agreement or other separate written agreement has been concluded, its provisions

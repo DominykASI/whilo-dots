@@ -26,8 +26,8 @@ import {
   SIGN_IN_TEXT_EASE,
   signInMotion,
 } from "@/features/auth/components/sign-in-motion";
+import { SocialSignInRow, type SocialSignInState } from "@/features/auth/components/social-sign-in";
 import { type EmailSignIn, formatTimer } from "@/features/auth/model/use-email-sign-in";
-import { type SocialSignInState, SocialSignInRow } from "@/features/auth/components/social-sign-in";
 import { BLOUB_MOVE_MS } from "@/shared/components/bloub-stage/bloub-look";
 import { haptics } from "@/shared/lib/haptics";
 import { SPLASH_EASE_IN_OUT } from "@/shared/lib/splash-motion";

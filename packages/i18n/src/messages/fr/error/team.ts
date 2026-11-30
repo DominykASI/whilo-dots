@@ -153,8 +153,7 @@ export const messages = {
   "error.team.adminRequired": "Un accès administrateur est requis.",
   "error.team.ownerRequired": "Seul le propriétaire de ce serveur peut faire cela.",
   "error.team.requestTooLarge": "Le corps de la requête est trop volumineux.",
-  "error.team.signInRelayUnsupported":
-    "Ce serveur ne peut pas relayer les connexions. Mettez à jour Whilo sur l’hôte.",
+  "error.team.signInRelayUnsupported": "Ce serveur ne peut pas relayer les connexions. Mettez à jour Whilo sur l’hôte.",
   "error.team.connectorsUnsupported":
     "Les connexions de ce serveur ne peuvent pas être gérées d’ici. Mettez à jour Whilo sur l’hôte.",
   "error.team.discordAccessUnsupported":

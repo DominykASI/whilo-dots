@@ -31,8 +31,8 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { WhiloDatabase } from "../whilo-database";
 import { webhookReceiptCutoff } from "../webhook-route-store";
+import type { WhiloDatabase } from "../whilo-database";
 import { workflowTransaction } from "./workflow-transaction";
 
 /** A run as the runtime reads it: the public row and the graph it started from. */

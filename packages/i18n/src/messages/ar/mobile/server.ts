@@ -121,8 +121,7 @@ export const messages = {
   "mobile.server.local.open": "فتح الخادم",
   "mobile.server.local.ownerOnly": "يمكن للمالك فقط إنشاء خادم على هذا الحاسوب.",
   "mobile.server.local.unsupported": "حدّث Whilo على هذا الحاسوب لإنشاء خادم هنا.",
-  "mobile.server.local.deleteOffline":
-    "يمكن لحاسوب هذا الخادم فقط حذفه. افتح Whilo على ذلك الحاسوب، ثم أعد المحاولة.",
+  "mobile.server.local.deleteOffline": "يمكن لحاسوب هذا الخادم فقط حذفه. افتح Whilo على ذلك الحاسوب، ثم أعد المحاولة.",
   "mobile.server.hosted.intro.title": "وكلاؤك يعملون دائمًا",
   "mobile.server.hosted.intro.description":
     "يشغّل الخادم السحابي وكلاءك ومهامك الدورية عندما يكون حاسوبك مطفأً. يُعدّه Whilo ويُبقيه قيد التشغيل.",
@@ -1101,8 +1100,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedTimeout": "انتهت صلاحية الرمز قبل أن يستخدمه الهاتف.",
   "mobile.server.connectors.whatsapp.failedRefused": "رفض WhatsApp الربط. انتظر بضع دقائق، ثم أعد المحاولة.",
   "mobile.server.connectors.whatsapp.failedBusy": "هناك عملية ربط أخرى قيد التنفيذ. انتظر حتى تنتهي، ثم أعد المحاولة.",
-  "mobile.server.connectors.whatsapp.failedUnavailable":
-    "لا يستطيع Whilo الوصول إلى WhatsApp. تحقق من اتصال الإنترنت.",
+  "mobile.server.connectors.whatsapp.failedUnavailable": "لا يستطيع Whilo الوصول إلى WhatsApp. تحقق من اتصال الإنترنت.",
   "mobile.server.connectors.whatsapp.tryAgain": "أعد المحاولة",
   "mobile.server.connectors.whatsapp.agentStepDescription":
     "يجيب هذا الوكيل الجديد عن الرسائل الموجّهة إلى Whilo على {number} وعلى كل رقم تربطه لاحقًا.",

@@ -54,7 +54,8 @@ export const messages = {
     one: "{name}, {count} ajandan kaldırıldı.",
     other: "{name}, {count} ajandan kaldırıldı.",
   },
-  "marketplace.error.pluginsLocalOnly": "Bu eklentiler yalnızca ajan çalışma alanlarını tutan bu bilgisayara kurulur. Bu bilgisayarın ajanlarına geçin.",
+  "marketplace.error.pluginsLocalOnly":
+    "Bu eklentiler yalnızca ajan çalışma alanlarını tutan bu bilgisayara kurulur. Bu bilgisayarın ajanlarına geçin.",
 
   // A plugin link.
   "marketplace.plugins.missing": "Bu eklenti Whilo kataloğunda yok.",

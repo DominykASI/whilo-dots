@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type AvatarHue,
   BROWSER_PROFILE_NAME_MAX,
@@ -29,7 +30,6 @@ import {
   Waypoints,
 } from "@whilo/ui";
 import { errorReference, type UserErrorDetails } from "@whilo/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createStore, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { BrowserProfileColorMenu, BrowserProfileDot } from "./BrowserProfileColor";

@@ -21,9 +21,9 @@
  * that looks like the select triggers.
  */
 
+import { type JSX, Portal } from "@solidjs/web";
 import type { AvatarColor } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
-import { type JSX, Portal } from "@solidjs/web";
 import ChevronsUpDown from "lucide-solid/icons/chevrons-up-down";
 import Pipette from "lucide-solid/icons/pipette";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";

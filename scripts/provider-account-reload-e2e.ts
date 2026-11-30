@@ -15,8 +15,8 @@ import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 export async function checkProviderAccountReload(): Promise<void> {
   const OUT = resolve(import.meta.dirname, "../.whilo-build/provider-update-busy-e2e");

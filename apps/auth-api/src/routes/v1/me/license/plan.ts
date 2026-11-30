@@ -1,5 +1,5 @@
-import { parseLicensePlanRequest } from "@whilo/contracts/license";
 import { createFileRoute } from "@tanstack/solid-router";
+import { parseLicensePlanRequest } from "@whilo/contracts/license";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../server/effect-runtime";
 import { readJsonObject } from "../../../../server/json-body";

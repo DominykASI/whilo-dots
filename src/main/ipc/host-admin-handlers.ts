@@ -1,7 +1,4 @@
-import {
-  HOST_MEMBER_UPDATE_CAPABILITY,
-  memberUpdateRoute,
-} from "@whilo/contracts/team-protocol/host-member-update-v1";
+import { HOST_MEMBER_UPDATE_CAPABILITY, memberUpdateRoute } from "@whilo/contracts/team-protocol/host-member-update-v1";
 import { HOST_RELEASE_CAPABILITY, HOST_RELEASE_ROUTES } from "@whilo/contracts/team-protocol/host-release-v1";
 import { Effect, Result } from "effect";
 import type { RemoteWorkflowError } from "../remote-service-effects";

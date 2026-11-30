@@ -1,3 +1,4 @@
+import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import { isKeyOnlyProvider } from "@whilo/contracts/agent-providers";
 import {
   AGENT_PROVIDERS,
@@ -25,7 +26,6 @@ import {
   type ReportQueue,
   safeProperties,
 } from "@whilo/telemetry";
-import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import { Effect, Exit, Scope } from "effect";
 import { parse as parseDomain } from "tldts";
 import type { FailureSignal } from "../backend/agent/failure-signal";

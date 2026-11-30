@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentImportResult } from "@whilo/contracts/ipc";
 import { AgentImportSources } from "@whilo/ui/features/import/AgentImportSources";
 import { AgentImportView } from "@whilo/ui/features/import/AgentImportView";
 import { HermesImportView } from "@whilo/ui/features/import/HermesImportView";
-import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

@@ -5,8 +5,7 @@ export const messages = {
   "status.messaging.working": "Ci sto lavorando…",
   "status.messaging.queued": "In attesa: Whilo sta lavorando a un'altra richiesta. La risposta arriva qui.",
   "status.messaging.busy": "Ci sono troppe richieste in attesa. Riprova più tardi.",
-  "status.messaging.failed":
-    "Whilo non è riuscito a completare questa richiesta. I dettagli sono sull'host di Whilo.",
+  "status.messaging.failed": "Whilo non è riuscito a completare questa richiesta. I dettagli sono sull'host di Whilo.",
   "status.messaging.noAnswer": "Whilo ha finito senza una risposta scritta.",
   "status.messaging.noAgent": "Nessun agente può ancora rispondere qui. Aggiungi lo Slack Orchestrator in Whilo.",
   "status.messaging.delegated": "Un collega ci sta lavorando. La risposta arriva qui.",

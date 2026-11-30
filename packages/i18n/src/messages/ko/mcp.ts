@@ -7,8 +7,7 @@ export const messages = {
   "mcp.connect.notConnected": "연결 안 됨",
   "mcp.connect.close": "{name} 연결 닫기",
   "mcp.connect.getKey": "키 발급받기",
-  "mcp.connect.keyDescription":
-    "{name} 계정의 인증 정보를 붙여넣으세요. Whilo이 이 정보로 연결하고 {host}에 보관해요.",
+  "mcp.connect.keyDescription": "{name} 계정의 인증 정보를 붙여넣으세요. Whilo이 이 정보로 연결하고 {host}에 보관해요.",
   "mcp.connect.thisComputer": "이 컴퓨터",
   "mcp.connect.noCredentialDescription":
     "{name}은(는) 인증 정보가 필요 없어요. Whilo이 한 번 연결해 제공하는 도구를 확인해요.",

@@ -1,6 +1,6 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { AgentInstructionsFile } from "@whilo/contracts/ipc";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { usePreventRemove } from "expo-router/react-navigation";
 import { Button, Typography } from "heroui-native";
 import { useRef, useState } from "react";

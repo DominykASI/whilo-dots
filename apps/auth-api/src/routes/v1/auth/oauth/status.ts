@@ -9,7 +9,11 @@ import { authErrorResponse, json, requestOAuthProviderStatus } from "../../../..
 export const Route = createFileRoute("/v1/auth/oauth/status")({
   server: {
     handlers: {
-      GET: () => runApiResponse(Effect.sync(() => json(requestOAuthProviderStatus())), authErrorResponse),
+      GET: () =>
+        runApiResponse(
+          Effect.sync(() => json(requestOAuthProviderStatus())),
+          authErrorResponse,
+        ),
     },
   },
 });

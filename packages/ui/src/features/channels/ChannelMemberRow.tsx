@@ -1,5 +1,5 @@
-import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle, UserRound } from "@whilo/ui";
 import type { JSX } from "@solidjs/web";
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle, UserRound } from "@whilo/ui";
 import { Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { AgentAvatar } from "../agents/AgentAvatar";

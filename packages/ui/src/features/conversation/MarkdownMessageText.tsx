@@ -1,9 +1,9 @@
+import { Dynamic } from "@solidjs/web";
 import { fileReferenceName, isFileReference } from "@whilo/brand/file-reference";
 import { blockChatMath, chatMathBlockStart, chatMathStart, inlineChatMath } from "@whilo/contracts/chat-math";
 import { chatPreviewKind } from "@whilo/contracts/chat-preview";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import { Button, Checkbox } from "@whilo/ui";
-import { Dynamic } from "@solidjs/web";
 import { Marked, type Token, type Tokens, type TokensList } from "marked";
 import { createMemo, For, Show } from "solid-js";
 import { textDirection } from "../../content-direction";

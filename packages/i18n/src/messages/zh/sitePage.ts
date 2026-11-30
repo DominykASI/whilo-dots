@@ -42,8 +42,7 @@ export const messages = {
     "发起 {name} 连接的 Whilo 标签页没有响应。请在浏览器中打开 Whilo，再次连接 {name}。",
   "sitePage.connect.failure.failed": "{name} 未完成连接。请重试。",
   // {marketplace}, {apps} and {connect} are the names of these screens and that button in the app.
-  "sitePage.connect.restartHint":
-    "在 Whilo 中打开“{marketplace}”，再打开“{apps}”，然后打开“{name}”并选择“{connect}”。",
+  "sitePage.connect.restartHint": "在 Whilo 中打开“{marketplace}”，再打开“{apps}”，然后打开“{name}”并选择“{connect}”。",
   "sitePage.connect.notOpened": "请启动 Whilo，然后重试。如果这台电脑上没有 Whilo，请下载并在应用中连接 {name}。",
   "sitePage.openApp.title": "没有打开？",
   "sitePage.openApp.dismiss": "暂不",
@@ -126,8 +125,7 @@ export const messages = {
   "sitePage.marketplace.downloadFor": "下载 {platform} 版",
   "sitePage.marketplace.copyLink": "复制链接",
   "sitePage.marketplace.copied": "已复制",
-  "sitePage.marketplace.trust.agentReviewed":
-    "由其他 Whilo 用户创建。Whilo 在发布前审核过。添加后，它可以代表你操作。",
+  "sitePage.marketplace.trust.agentReviewed": "由其他 Whilo 用户创建。Whilo 在发布前审核过。添加后，它可以代表你操作。",
   "sitePage.marketplace.trust.agentPending": "创建者在 Whilo 审核前分享了它。添加后，它可以代表你操作。",
   "sitePage.marketplace.trust.skillReviewed": "由其他 Whilo 用户创建。Whilo 在发布前审核过。",
   "sitePage.marketplace.source.verified": "由 Whilo 验证",

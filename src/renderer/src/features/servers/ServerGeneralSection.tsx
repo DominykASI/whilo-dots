@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import type { AvatarImageInput } from "@whilo/contracts/ipc";
 import {
@@ -19,7 +20,6 @@ import { avatarImageDataUrl, normalizeAvatarFile } from "@whilo/ui/avatar-image"
 import { LeaveServerDialog } from "@whilo/ui/features/servers/LeaveServerDialog";
 import { ServerLogo } from "@whilo/ui/features/servers/ServerLogo";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { ServerMemoryLimitSetting } from "./ServerMemoryLimitSetting";

@@ -18,10 +18,7 @@ import {
   type TestMcpServerInput,
 } from "@whilo/contracts/ipc";
 import type { TeamCurrentCapability } from "@whilo/contracts/team-protocol/current";
-import {
-  MCP_SIGN_IN_APP_CAPABILITY,
-  MCP_SIGN_IN_APP_ROUTES,
-} from "@whilo/contracts/team-protocol/mcp-sign-in-app-v1";
+import { MCP_SIGN_IN_APP_CAPABILITY, MCP_SIGN_IN_APP_ROUTES } from "@whilo/contracts/team-protocol/mcp-sign-in-app-v1";
 import { MCP_SIGN_IN_CAPABILITY, MCP_SIGN_IN_ROUTES } from "@whilo/contracts/team-protocol/mcp-sign-in-v1";
 import { MCP_ROUTES } from "@whilo/contracts/team-protocol/mcp-v1";
 import { SIGN_IN_RELAY_CAPABILITY, SIGN_IN_RELAY_ROUTES } from "@whilo/contracts/team-protocol/sign-in-relay-v1";

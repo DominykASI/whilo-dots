@@ -1,5 +1,5 @@
-import type { AgentTemplateDetail } from "@whilo/contracts/ipc";
 import { createFileRoute, notFound } from "@tanstack/solid-router";
+import type { AgentTemplateDetail } from "@whilo/contracts/ipc";
 import { AgentTemplateNotSharedPage } from "../../components/agents/AgentTemplateNotSharedPage";
 import { AgentTemplatePage } from "../../components/agents/AgentTemplatePage";
 import { agentTemplatePath } from "../../lib/agent-template-path";

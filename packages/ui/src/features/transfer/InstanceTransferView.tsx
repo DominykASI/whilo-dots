@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { type AgentProviderId, agentProviderName } from "@whilo/contracts/agent-providers";
 import type {
   AgentImportPreviewAgent,
@@ -26,7 +27,6 @@ import {
   TriangleAlert,
   Upload,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { AgentAvatar } from "../agents/AgentAvatar";

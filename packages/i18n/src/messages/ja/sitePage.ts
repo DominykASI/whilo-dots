@@ -86,11 +86,14 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "より大きなサーバー、{count} 人を超えるメンバー、そのほかのご要望にも対応します。エンタープライズサポート付きです。",
   "sitePage.pricing.enterprise.contact": "営業に問い合わせる",
-  "sitePage.pricing.unavailable": "お支払いはまだご利用いただけません。ご利用可能になり次第、このページに価格が再表示されます。",
+  "sitePage.pricing.unavailable":
+    "お支払いはまだご利用いただけません。ご利用可能になり次第、このページに価格が再表示されます。",
   "sitePage.billing.pendingTitle": "お支払いを処理中です",
-  "sitePage.billing.pendingBody": "お支払いを確認しています。少し時間がかかる場合があります。Whilo に戻ってサーバーを確認するか、しばらく待ってからもう一度お試しください。",
+  "sitePage.billing.pendingBody":
+    "お支払いを確認しています。少し時間がかかる場合があります。Whilo に戻ってサーバーを確認するか、しばらく待ってからもう一度お試しください。",
   "sitePage.billing.unavailableTitle": "お支払いはご利用いただけません",
-  "sitePage.billing.unavailableBody": "決済サービスがまだ設定されていないため、確認できません。請求は発生していません。Whilo に戻ってください。",
+  "sitePage.billing.unavailableBody":
+    "決済サービスがまだ設定されていないため、確認できません。請求は発生していません。Whilo に戻ってください。",
   "sitePage.marketplace.agents.title": "エージェント — Whilo マーケットプレイス",
   "sitePage.marketplace.agents.description":
     "Whilo でほかの人が作ったエージェントです。スキルやルーティンと一緒に Whilo に追加できます。",
@@ -133,8 +136,7 @@ export const messages = {
     "ほかの Whilo ユーザーが作りました。公開前に Whilo が確認しています。追加すると、あなたの代わりに操作できます。",
   "sitePage.marketplace.trust.agentPending":
     "Whilo が確認する前に作成者が共有しました。追加すると、あなたの代わりに操作できます。",
-  "sitePage.marketplace.trust.skillReviewed":
-    "ほかの Whilo ユーザーが作りました。公開前に Whilo が確認しています。",
+  "sitePage.marketplace.trust.skillReviewed": "ほかの Whilo ユーザーが作りました。公開前に Whilo が確認しています。",
   "sitePage.marketplace.source.verified": "Whilo が検証済み",
   "sitePage.marketplace.source.reviewed": "Whilo が確認済み",
   "sitePage.marketplace.source.pending": "未確認",

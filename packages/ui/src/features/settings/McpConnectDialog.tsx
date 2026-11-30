@@ -6,9 +6,9 @@
  * once. A key cannot: the dialog waits for it.
  */
 
+import type { JSX } from "@solidjs/web";
 import type { McpServerConfig, McpTestResult } from "@whilo/contracts/ipc";
 import type { McpConnectFlow } from "@whilo/contracts/mcp-connect-flows";
-import type { JSX } from "@solidjs/web";
 import { Match, Switch } from "solid-js";
 import type { McpConnectSubject } from "./McpConnectShell";
 import { McpKeyDialog } from "./McpKeyDialog";

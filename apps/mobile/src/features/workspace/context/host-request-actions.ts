@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { isAvatarMimeType } from "@whilo/contracts/avatar-images";
 import {
   type AvatarColor,
@@ -46,10 +47,7 @@ import {
   type AgentColorsSnapshot,
   decodeAgentColorsSnapshot,
 } from "@whilo/contracts/team-protocol/agent-colors-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@whilo/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_FOLDERS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-folders-v1";
 import { AGENT_HIDDEN_CAPABILITY } from "@whilo/contracts/team-protocol/agent-hidden-v1";
 import {
@@ -66,10 +64,7 @@ import { AGENT_MEMORIES_CAPABILITY } from "@whilo/contracts/team-protocol/agent-
 import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@whilo/contracts/team-protocol/agent-memory-limit-v1";
 import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@whilo/contracts/team-protocol/agent-new-chat-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-notification-levels-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@whilo/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@whilo/contracts/team-protocol/agent-plan-card-v1";
 import { AGENT_PUBLISH_CAPABILITY } from "@whilo/contracts/team-protocol/agent-publish-v1";
 import { AGENT_SESSION_SETTINGS_CAPABILITY } from "@whilo/contracts/team-protocol/agent-session-settings-v1";
 import {
@@ -90,10 +85,7 @@ import { BROWSER_PROFILES_CAPABILITY } from "@whilo/contracts/team-protocol/brow
 import { BROWSER_PROXIES_CAPABILITY } from "@whilo/contracts/team-protocol/browser-proxies-v1";
 import { CHANNEL_ROUTES } from "@whilo/contracts/team-protocol/channels-v1";
 import { CONNECTORS_CAPABILITY } from "@whilo/contracts/team-protocol/connectors-v1";
-import {
-  CONTEXT_COMPACT_CAPABILITY,
-  CONTEXT_COMPACT_ROUTES,
-} from "@whilo/contracts/team-protocol/context-compact-v1";
+import { CONTEXT_COMPACT_CAPABILITY, CONTEXT_COMPACT_ROUTES } from "@whilo/contracts/team-protocol/context-compact-v1";
 import { CONTEXT_RESET_CAPABILITY } from "@whilo/contracts/team-protocol/context-reset-v1";
 import {
   CONVERSATION_FILE_SEARCH_CAPABILITY,
@@ -283,7 +275,6 @@ import {
   type TeamApiRequest,
   TeamRequestError,
 } from "@whilo/team-client/team-api-requests";
-import type { QueryClient } from "@tanstack/react-query";
 import { Effect } from "effect";
 import * as Crypto from "expo-crypto";
 import { createProviderAdmin } from "@/features/servers/model/provider-admin";

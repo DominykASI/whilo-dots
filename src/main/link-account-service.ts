@@ -3,13 +3,7 @@
 
 import type { LinkAccountState, LinkAccountStatus } from "@whilo/contracts/ipc";
 import { sourceText } from "@whilo/i18n/source";
-import {
-  createWhiloLogger,
-  redactText,
-  registerSecretValue,
-  registerSecretValues,
-  toLogValue,
-} from "@whilo/logging";
+import { createWhiloLogger, redactText, registerSecretValue, registerSecretValues, toLogValue } from "@whilo/logging";
 import { Duration, Effect, Exit, Result, Scope, Semaphore } from "effect";
 import { z } from "zod";
 import {

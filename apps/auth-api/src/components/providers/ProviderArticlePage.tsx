@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import { WHILO_PLANS, type WhiloPlan } from "../../content/compare/comparison";
-import { WHILO_ADDS, type ProviderPage } from "../../content/providers/provider-page";
+import { type ProviderPage, WHILO_ADDS } from "../../content/providers/provider-page";
 import { COMPARE_COLLECTION } from "../../lib/compare";
 import {
   type CollectionArticle,
@@ -27,10 +27,7 @@ export interface ProviderArticlePageProps {
 export function ProviderArticlePage(props: ProviderArticlePageProps) {
   const isThisProvider = (plan: WhiloPlan) => plan.provider === props.page.provider;
   // This provider's plan first, then the rest in their usual order.
-  const plans = () => [
-    ...WHILO_PLANS.filter(isThisProvider),
-    ...WHILO_PLANS.filter((plan) => !isThisProvider(plan)),
-  ];
+  const plans = () => [...WHILO_PLANS.filter(isThisProvider), ...WHILO_PLANS.filter((plan) => !isThisProvider(plan))];
   const adds = () => [...props.page.adds, ...WHILO_ADDS];
   const comparisons = () =>
     props.page.comparisons.flatMap((slug) => {
@@ -89,8 +86,8 @@ export function ProviderArticlePage(props: ProviderArticlePageProps) {
           <li class="provider-step">
             <h3 class="provider-step-title">Give your agent a job</h3>
             <p class="provider-step-text">
-              Create an agent on {props.page.name}, choose its model, and give it a task. Whilo makes a workspace
-              folder for it. When the work grows, add agents on other providers to the same channel.
+              Create an agent on {props.page.name}, choose its model, and give it a task. Whilo makes a workspace folder
+              for it. When the work grows, add agents on other providers to the same channel.
             </p>
           </li>
         </ol>

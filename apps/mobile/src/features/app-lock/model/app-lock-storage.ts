@@ -2,10 +2,10 @@ import { pbkdf2Async } from "@noble/hashes/pbkdf2.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes, utf8ToBytes } from "@noble/hashes/utils.js";
 import { getRandomBytes } from "expo-crypto";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { z } from "zod";
 import { nativeDerivePin } from "@/features/app-lock/model/app-lock-native";
 import * as LockedKeychain from "@/shared/lib/locked-keychain";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 
 /**
  * The app lock settings. They hold no secret, and the app reads them also when iOS starts it in the

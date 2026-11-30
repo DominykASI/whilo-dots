@@ -30,8 +30,7 @@ export const messages = {
   "sitePage.connect.openApp": "Abrir Whilo",
   "sitePage.connect.tryAgainApp": "Reintentar en Whilo",
   "sitePage.connect.tryAgainBrowser": "Reintentar en el navegador",
-  "sitePage.connect.doneInWebClient":
-    "Tu pestaña de Whilo termina la conexión con {name}. Puedes cerrar esta pestaña.",
+  "sitePage.connect.doneInWebClient": "Tu pestaña de Whilo termina la conexión con {name}. Puedes cerrar esta pestaña.",
   "sitePage.connect.doneInApp": "Whilo termina la conexión con {name} en tu ordenador.",
   "sitePage.connect.failure.cancelled": "Se canceló la conexión con {name}. No cambió nada.",
   "sitePage.connect.failure.expired": "El inicio de sesión en {name} caducó. Vuelve a iniciar la conexión.",
@@ -88,11 +87,14 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Servidores más grandes, más de {count} miembros o cualquier otra cosa que necesites. Con soporte empresarial.",
   "sitePage.pricing.enterprise.contact": "Contactar con ventas",
-  "sitePage.pricing.unavailable": "Los pagos aún no están disponibles. Esta página volverá a mostrar los precios cuando lo estén.",
+  "sitePage.pricing.unavailable":
+    "Los pagos aún no están disponibles. Esta página volverá a mostrar los precios cuando lo estén.",
   "sitePage.billing.pendingTitle": "Pago en curso",
-  "sitePage.billing.pendingBody": "Estamos confirmando tu pago. Esto puede tardar un momento. Vuelve a Whilo para ver tu servidor, o espera e inténtalo de nuevo.",
+  "sitePage.billing.pendingBody":
+    "Estamos confirmando tu pago. Esto puede tardar un momento. Vuelve a Whilo para ver tu servidor, o espera e inténtalo de nuevo.",
   "sitePage.billing.unavailableTitle": "Los pagos no están disponibles",
-  "sitePage.billing.unavailableBody": "El servicio de pago aún no está configurado, así que no podemos confirmar nada. No se cobró nada. Vuelve a Whilo.",
+  "sitePage.billing.unavailableBody":
+    "El servicio de pago aún no está configurado, así que no podemos confirmar nada. No se cobró nada. Vuelve a Whilo.",
   "sitePage.marketplace.agents.title": "Agentes — Whilo Marketplace",
   "sitePage.marketplace.agents.description":
     "Agentes que otras personas crearon en Whilo. Añade uno a Whilo con sus habilidades y rutinas.",
@@ -126,8 +128,7 @@ export const messages = {
   "sitePage.marketplace.emptyApps": "Ninguna app coincide.",
   "sitePage.marketplace.breadcrumb": "Ruta de navegación",
   "sitePage.marketplace.addToWhilo": "Añadir a Whilo",
-  "sitePage.marketplace.addFromApp":
-    "{name} se añade desde Whilo. Descarga la app y luego abre este enlace otra vez.",
+  "sitePage.marketplace.addFromApp": "{name} se añade desde Whilo. Descarga la app y luego abre este enlace otra vez.",
   "sitePage.marketplace.downloadFor": "Descargar para {platform}",
   "sitePage.marketplace.copyLink": "Copiar enlace",
   "sitePage.marketplace.copied": "Copiado",

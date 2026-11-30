@@ -3,8 +3,8 @@ export function IntroducingWhilo() {
     <>
       <p>
         Many of us already use an AI tool every day. It might be ChatGPT or Claude on our computers, or an AI search
-        feature in a browser. These models are useful, but they usually work as one assistant at a time. Whilo is
-        built around a different idea: several agents can work together in one shared space, each with its own role.
+        feature in a browser. These models are useful, but they usually work as one assistant at a time. Whilo is built
+        around a different idea: several agents can work together in one shared space, each with its own role.
       </p>
 
       <h2>What Is Whilo?</h2>
@@ -69,19 +69,19 @@ export function IntroducingWhilo() {
 
       <h2>Why Run Whilo Locally?</h2>
       <p>
-        One advantage of running Whilo locally is that it stays close to your files, tools, and everyday workspace.
-        You can host it on a Mac mini, leave it running, and access the same space from other devices.
+        One advantage of running Whilo locally is that it stays close to your files, tools, and everyday workspace. You
+        can host it on a Mac mini, leave it running, and access the same space from other devices.
       </p>
       <p>
-        That keeps your agents and projects in one place while still letting you check in from elsewhere. Whilo's
-        source code is public as well, so anyone can inspect the project and contribute to it.
+        That keeps your agents and projects in one place while still letting you check in from elsewhere. Whilo's source
+        code is public as well, so anyone can inspect the project and contribute to it.
       </p>
 
       <h2>Working With Multiple Agents</h2>
       <p>
-        Whilo brings the models you already use into one workspace. You can give different agents different roles,
-        keep their context with the project, and let them pass work to one another instead of starting a new chat for
-        every task.
+        Whilo brings the models you already use into one workspace. You can give different agents different roles, keep
+        their context with the project, and let them pass work to one another instead of starting a new chat for every
+        task.
       </p>
       <p>
         That is useful when a task needs more than one answer. Research, coding, writing, and review can be split

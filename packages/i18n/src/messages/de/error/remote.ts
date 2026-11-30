@@ -62,8 +62,7 @@ export const messages = {
   "error.remote.localServerRemove": "Der lokale Server kann nicht entfernt werden.",
   "error.remote.desktopSetupHostUpdate":
     "Aktualisiere Whilo auf dem Host, um die Remote-Desktop-Einrichtung zu prüfen.",
-  "error.remote.desktopTestHostUpdate":
-    "Aktualisiere Whilo auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
+  "error.remote.desktopTestHostUpdate": "Aktualisiere Whilo auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
   "error.remote.viewerProxyUnavailable": "Der lokale Proxy der Fernanzeige ist nicht verfügbar.",
   "error.remote.viewerTransportInvalid": "Der Transport der Fernanzeige ist ungültig.",
   "error.remote.viewerProxyNoPort": "Der lokale Proxy der Fernanzeige hat keinen Port erhalten.",

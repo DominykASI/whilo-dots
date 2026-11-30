@@ -1,6 +1,6 @@
+import type { ComponentProps } from "@solidjs/web";
 import type { BrowserPreview } from "@whilo/contracts/ipc";
 import SharedBrowserPreviewSidebar from "@whilo/ui/features/conversation/BrowserPreviewSidebar";
-import type { ComponentProps } from "@solidjs/web";
 import { readPanelWidth, savePanelWidth } from "../../components/panel-width-storage";
 import { conversationPort } from "./conversation-port";
 

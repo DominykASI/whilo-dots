@@ -8,9 +8,9 @@ import type { ConversationSnapshot } from "@whilo/contracts/ipc";
 import { afterEach, describe, expect, it } from "vitest";
 import { ConversationReadStore } from "./conversation-read-store";
 import { runCauseEffect } from "./effect-boundary";
+import { directThreadId, TeamChatStore } from "./team-chat-store";
 import { WhiloDatabase } from "./whilo-database";
 import { migrateWhiloDatabase } from "./whilo-database-schema";
-import { directThreadId, TeamChatStore } from "./team-chat-store";
 
 const roots: string[] = [];
 

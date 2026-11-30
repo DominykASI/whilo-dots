@@ -321,6 +321,7 @@ export class GoogleOAuthService {
     if (!response.ok || !isDynamicRecord(body) || !Array.isArray(body.keys)) {
       return yield* new GoogleOAuthOperationError({});
     }
+    // biome-ignore lint/nursery/noUnsafeTypeAssertion: the response shape is checked above and jose validates each JWK inside createLocalJWKSet.
     const keys = body as unknown as JSONWebKeySet;
     const keySet = yield* keySetFrom(keys);
     signingKeys = { keys, fetchedAt: this.#now() };
@@ -330,12 +331,7 @@ export class GoogleOAuthService {
 
 function nameFrom(value: unknown): string | null {
   if (!isString(value)) return null;
-  const name = value
-    .normalize("NFC")
-    .replace(/\s+/gu, " ")
-    .trim()
-    .slice(0, NAME_LIMIT)
-    .trim();
+  const name = value.normalize("NFC").replace(/\s+/gu, " ").trim().slice(0, NAME_LIMIT).trim();
   return name === "" ? null : name;
 }
 

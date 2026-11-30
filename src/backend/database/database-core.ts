@@ -4,8 +4,8 @@ import { chmod, copyFile, mkdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { Effect, Result } from "effect";
-import { migrateWhiloDatabase } from "../whilo-database-schema";
 import { storedIO, storedSync } from "../stored-state-effects";
+import { migrateWhiloDatabase } from "../whilo-database-schema";
 import { databaseRow, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 
 export interface OrchestrationEventInput {

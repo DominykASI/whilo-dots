@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { decodeSaveAgentProfileResult } from "@whilo/contracts/ipc";
 import { isGeneratedAgentId, isUuidV4 } from "@whilo/contracts/validation";
 import { Effect } from "effect";
-import type { WhiloDatabase } from "../whilo-database";
 import { StoredStateFailure, storedIO, storedSync } from "../stored-state-effects";
+import type { WhiloDatabase } from "../whilo-database";
 
 /** A marker precedes every profile-created row, so a crash cannot orphan an executable agent. */
 export class ProfileCreationRecovery {

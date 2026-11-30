@@ -27,8 +27,8 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "./database/database-rows";
-import type { WhiloDatabase } from "./whilo-database";
 import { revokeRoutineWebhooks } from "./webhook-route-store";
+import type { WhiloDatabase } from "./whilo-database";
 
 /**
  * A message that a person deleted keeps its row, with its id, sequence and author but no content,

@@ -10,8 +10,8 @@ import { type DynamicRecord, isDynamicRecord } from "@whilo/contracts/runtime-va
 import { sourceText } from "@whilo/i18n/source";
 import { RoutineInputError } from "@whilo/team-client/routine-schedule";
 import { databaseRows, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
-import type { WhiloDatabase } from "./whilo-database";
 import { ROUTINE_TABLES } from "./routine-tables";
+import type { WhiloDatabase } from "./whilo-database";
 
 const RECEIPT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 

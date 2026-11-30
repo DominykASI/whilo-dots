@@ -1,5 +1,5 @@
-import type { FailureProperties, NotificationMetadata } from "@whilo/telemetry";
 import type { JSX } from "@solidjs/web";
+import type { FailureProperties, NotificationMetadata } from "@whilo/telemetry";
 import { createContext, createEffect, omit, useContext } from "solid-js";
 import { cx } from "./utils";
 

@@ -3,9 +3,9 @@ import type { AcpHistoryPersistence } from "./acp-client";
 import type { AgentProvider } from "./agent-client";
 import { databaseRow, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
 import type { ProviderHistoryTurnCursor } from "./database/provider-history-store";
-import type { WhiloDatabase } from "./whilo-database";
 import { providerSync } from "./provider-client-effects";
 import type { ProviderHistoryConsumer, ProviderHistoryRequest } from "./provider-history";
+import type { WhiloDatabase } from "./whilo-database";
 
 /** Builds the ACP history port from SQLite without exposing the database to a provider process. */
 export function providerHistoryPersistence(database: WhiloDatabase, provider: AgentProvider): AcpHistoryPersistence {

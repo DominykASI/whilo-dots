@@ -1,6 +1,6 @@
-import { isDynamicRecord, isString } from "@whilo/contracts/runtime-values";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
+import { isDynamicRecord, isString } from "@whilo/contracts/runtime-values";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import { CONTACT_EMAIL } from "../../lib/contact";
 import { LandingIcon } from "../landing/LandingIcon";

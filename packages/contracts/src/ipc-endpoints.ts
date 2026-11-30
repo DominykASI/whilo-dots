@@ -498,8 +498,8 @@ import type { SidebarLayoutAction, SidebarLayoutSnapshot } from "./ipc-sidebar-l
 import type { SetSidebarPinsInput, SidebarPinsSnapshot } from "./ipc-sidebar-pins";
 import type {
   CreateLocalSkillInput,
-  InstalledSkill,
   InstallBundledInput,
+  InstalledSkill,
   InstallLocalSkillInput,
   InstallSkillInput,
   LocalSkillRevisionInput,

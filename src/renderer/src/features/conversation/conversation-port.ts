@@ -1,4 +1,4 @@
-import type { DeleteSharedTableInput, WhiloDesktopApi, SharedTable } from "@whilo/contracts/ipc";
+import type { DeleteSharedTableInput, SharedTable, WhiloDesktopApi } from "@whilo/contracts/ipc";
 
 /**
  * What the conversation domain reaches in main: agent and direct message pages, sends, reads,

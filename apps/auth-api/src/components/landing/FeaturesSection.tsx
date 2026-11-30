@@ -1,6 +1,6 @@
-import { ProviderLogo } from "@whilo/brand";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
+import { ProviderLogo } from "@whilo/brand";
 import { createSignal, For, lazy, onSettled, Show } from "solid-js";
 import {
   ADA,

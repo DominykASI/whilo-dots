@@ -645,8 +645,7 @@ export const messages = {
   "mobile.server.connectors.slack.workspaceTitle": "工作区",
   "mobile.server.connectors.slack.workspaceDescription": "人们提及 @Whilo 或给它发私信。",
   // {scopes} lists Slack permissions, such as "chat:write and users:read".
-  "mobile.server.connectors.slack.missingScopes":
-    "Whilo 在 Slack 中缺少这些权限：{scopes}。请断开该工作区后重新连接。",
+  "mobile.server.connectors.slack.missingScopes": "Whilo 在 Slack 中缺少这些权限：{scopes}。请断开该工作区后重新连接。",
   // {time} is a time, such as 14:30.
   "mobile.server.connectors.slack.retryAt": "Slack 要求 Whilo 等待，将于 {time} 重试。",
   "mobile.server.connectors.slack.helpInvalidToken":
@@ -663,8 +662,7 @@ export const messages = {
   "mobile.server.connectors.slack.note":
     "Whilo 会自动加入所有公开频道，包括之后新建的。私有频道需要邀请它：/invite @Whilo。",
   "mobile.server.connectors.slack.disconnectTitle": "断开 {workspace}？",
-  "mobile.server.connectors.slack.disconnectBody":
-    "Whilo 将停止在 {workspace} 中回答，并从 {host} 删除其 Slack 令牌。",
+  "mobile.server.connectors.slack.disconnectBody": "Whilo 将停止在 {workspace} 中回答，并从 {host} 删除其 Slack 令牌。",
   "mobile.server.connectors.slack.disconnectKept": "对话和 Slack 调度助手会保留在 Whilo 中。",
   "mobile.server.connectors.slack.disconnectDeleted": "Slack 调度助手及其对话将从 Whilo 中删除。",
   "mobile.server.connectors.slack.agentPromptTitle": "添加 Slack 调度助手？",
@@ -752,8 +750,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.numbersTitle": "号码",
   "mobile.server.connectors.whatsapp.linkNumber": "关联号码",
   "mobile.server.connectors.whatsapp.ownNumberNote": "你的“给自己发消息”聊天和你允许的人可以联系 Whilo。",
-  "mobile.server.connectors.whatsapp.dedicatedNote":
-    "你允许的人可以联系 Whilo。其他人会收到一个代码，需要把它交给你。",
+  "mobile.server.connectors.whatsapp.dedicatedNote": "你允许的人可以联系 Whilo。其他人会收到一个代码，需要把它交给你。",
   "mobile.server.connectors.whatsapp.helpLoggedOut": "WhatsApp 已把这台服务器从已关联的设备中移除。请重新关联该号码。",
   "mobile.server.connectors.whatsapp.helpError": "Whilo 无法通过该号码连接 WhatsApp。请重新连接，或断开该号码。",
   "mobile.server.connectors.whatsapp.retryAt": "WhatsApp 要求 Whilo 等待，将于 {time} 重试。",

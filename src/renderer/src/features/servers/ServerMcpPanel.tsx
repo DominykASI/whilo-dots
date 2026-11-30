@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   Badge,
   Blocks,
@@ -34,7 +35,6 @@ import {
   type McpSignInRelaySource,
 } from "@whilo/ui/features/settings/McpSignInPage";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, For, onCleanup, Show } from "solid-js";
 import { type McpPanelSignInApp, McpSignInAppSection } from "./McpSignInAppSection";
 import {

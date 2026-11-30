@@ -130,12 +130,7 @@
   display: grid;
   /* A floor, not a fixed width: translated labels such as "Uruchom ponownie" are wider than the
      English ones, and the button grows to hold them while the status text gives way. */
-  min-width: calc(
-    var(--whilo-control-xl) +
-    var(--whilo-control-xl) +
-    var(--whilo-space-6) +
-    var(--whilo-space-1)
-  );
+  min-width: calc(var(--whilo-control-xl) + var(--whilo-control-xl) + var(--whilo-space-6) + var(--whilo-space-1));
   flex-shrink: 0;
 }
 

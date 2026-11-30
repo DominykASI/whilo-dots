@@ -41,23 +41,31 @@ function writeDismissed(): void {
  * "Add to Home Screen" instructions instead.
  */
 export function useInstallPrompt(): { canPrompt: boolean; promptInstall: (() => Promise<void>) | null } {
-  if (!isWeb) return { canPrompt: false, promptInstall: null };
-  // Dynamic import keeps this module side-effect-free at import time and lets
-  // the web-only listener live in its own file.
+  // Hooks run on every platform; the web-only work is gated inside.
   return useWebInstallPrompt();
 }
 
 import { useEffect, useState } from "react";
+
+function isBeforeInstallPromptEvent(event: Event): event is BeforeInstallPromptEvent {
+  return (
+    "prompt" in event &&
+    "userChoice" in event &&
+    typeof event.prompt === "function" &&
+    event.userChoice instanceof Promise
+  );
+}
 
 function useWebInstallPrompt(): { canPrompt: boolean; promptInstall: (() => Promise<void>) | null } {
   const [deferred, setDeferred] = useState<DeferredPrompt>(null);
   const [dismissed, setDismissed] = useState(() => readDismissed());
 
   useEffect(() => {
-    if (readDismissed()) return;
+    if (!isWeb || readDismissed() || typeof window === "undefined") return;
     const onPrompt = (event: Event) => {
+      if (!isBeforeInstallPromptEvent(event)) return;
       event.preventDefault();
-      setDeferred(event as BeforeInstallPromptEvent);
+      setDeferred(event);
     };
     const onInstalled = () => setDeferred(null);
     window.addEventListener("beforeinstallprompt", onPrompt);
@@ -68,7 +76,7 @@ function useWebInstallPrompt(): { canPrompt: boolean; promptInstall: (() => Prom
     };
   }, []);
 
-  if (!deferred || dismissed) return { canPrompt: false, promptInstall: null };
+  if (!isWeb || !deferred || dismissed) return { canPrompt: false, promptInstall: null };
 
   const promptInstall = async () => {
     await deferred.prompt();
@@ -86,10 +94,8 @@ function useWebInstallPrompt(): { canPrompt: boolean; promptInstall: (() => Prom
 /** True when the web app is already running as an installed PWA. */
 export function isStandaloneDisplay(): boolean {
   if (!isWeb || typeof window === "undefined") return false;
-  const nav = window.navigator as Navigator & { standalone?: boolean };
-  return (
-    window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true
-  );
+  const nav: Navigator & { standalone?: boolean } = window.navigator;
+  return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
 }
 
 /** True on iOS Safari, which has no install prompt and needs manual steps. */

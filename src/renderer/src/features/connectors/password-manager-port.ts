@@ -1,8 +1,8 @@
 import type {
-  WhiloDesktopApi,
   PasswordManagerConnectInput,
   PasswordManagerId,
   PasswordManagerStatus,
+  WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 import { sourceText } from "@whilo/i18n/source";
 

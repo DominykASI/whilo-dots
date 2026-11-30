@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { FilePreview, WorkspaceDirectory, WorkspaceDirectoryEntry } from "@whilo/contracts/ipc";
 import {
   ArrowLeft,
@@ -22,7 +23,6 @@ import { MarkdownFilePreview } from "@whilo/ui/features/conversation/MarkdownFil
 import { SpreadsheetFilePreview } from "@whilo/ui/features/conversation/SpreadsheetFilePreview";
 import { useText } from "@whilo/ui/text";
 import { holdFlag } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 
 import { MediaFilePreview } from "./MediaFilePreview";

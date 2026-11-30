@@ -1,3 +1,4 @@
+import { Dynamic } from "@solidjs/web";
 import { canPreviewAttachment } from "@whilo/contracts/ipc";
 import type { AppTextKey } from "@whilo/i18n";
 import {
@@ -25,7 +26,6 @@ import {
 } from "@whilo/ui";
 import type { AgentProfile } from "@whilo/ui/data";
 import { useText } from "@whilo/ui/text";
-import { Dynamic } from "@solidjs/web";
 import { createMemo, createSignal, createStore, For, Show } from "solid-js";
 import { fileBadge } from "../conversation/AttachmentCards";
 import { attachmentReferenceBadge, attachmentReferenceTone } from "../conversation/AttachmentReference";

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   isSecretFormField,
   UI_BLOCK_LIMITS,
@@ -21,7 +22,6 @@ import {
   SelectValue,
   Textarea,
 } from "@whilo/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../../text";
 import { cx } from "../../../utils";

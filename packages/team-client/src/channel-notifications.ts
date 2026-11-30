@@ -1,9 +1,4 @@
-import type {
-  ChannelPreview,
-  ChannelSummary,
-  ClientAgentSummary,
-  ServerNotificationLevel,
-} from "@whilo/contracts/ipc";
+import type { ChannelPreview, ChannelSummary, ClientAgentSummary, ServerNotificationLevel } from "@whilo/contracts/ipc";
 import type { AppTranslate } from "@whilo/i18n";
 import { type AgentNotificationChannel, plainPreview } from "./agent-notifications";
 

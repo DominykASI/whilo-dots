@@ -4,8 +4,7 @@ import type { messages as source } from "../../en/error/auth";
 export const messages = {
   // Errors from the Whilo account service.
   "error.auth.serviceUnavailable": "Whilo 无法连接账号服务。请确认 API 正在运行后重试。",
-  "error.auth.networkBlocked":
-    "该网络中的防火墙或代理阻止了 Whilo 访问 {host}。请让网络管理员放行 {host}，然后重试。",
+  "error.auth.networkBlocked": "该网络中的防火墙或代理阻止了 Whilo 访问 {host}。请让网络管理员放行 {host}，然后重试。",
   "error.auth.signInFirst": "请先登录 Whilo。",
   "error.auth.signInRequired": "需要先登录。",
   "error.auth.chatColorUnavailable": "账户服务暂不支持聊天颜色。请稍后重试。",

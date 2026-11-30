@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type AppVariant,
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
@@ -22,13 +23,9 @@ import {
   Switch,
   SwitchField,
 } from "@whilo/ui";
-import {
-  WhiloDynamicIsland,
-  whiloIdleCompactWidth,
-} from "@whilo/ui/features/dynamic-island/WhiloDynamicIsland";
+import { WhiloDynamicIsland, whiloIdleCompactWidth } from "@whilo/ui/features/dynamic-island/WhiloDynamicIsland";
 import { ServerMark, serverStatusLabels } from "@whilo/ui/features/servers/ServerRail";
 import type { GeneralSettingsValue } from "@whilo/ui/features/settings/app-settings";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { useI18n } from "../../i18n-context";
 

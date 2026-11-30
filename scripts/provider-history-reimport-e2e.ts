@@ -7,10 +7,10 @@ import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DeliveryContext } from "../src/backend/mailbox-store";
-import { WhiloDatabase } from "../src/backend/whilo-database";
 import { isRecord } from "../src/backend/protocol";
 import type { ProviderHistoryFragment, ReadProviderHistory } from "../src/backend/provider-history";
 import { importProviderHistory, type ProviderHistoryImportResult } from "../src/backend/provider-history-import";
+import { WhiloDatabase } from "../src/backend/whilo-database";
 
 const REPORT_NAME = "provider-history-reimport-report.json";
 const SENTINEL_TIME = "1970-01-01T00:00:00.000Z";

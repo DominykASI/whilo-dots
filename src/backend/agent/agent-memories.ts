@@ -426,8 +426,7 @@ export class AgentMemories {
       const current = this.#memories.get(senderAgentId, args.memoryId);
       if (!current) return whiloToolFailure("This memory does not belong to the current agent.");
       const selection = this.#memories.getSelection(senderAgentId, current.id);
-      if (selection?.userControlled)
-        return whiloToolFailure(sourceText("error.backend.memorySelectionUserControlled"));
+      if (selection?.userControlled) return whiloToolFailure(sourceText("error.backend.memorySelectionUserControlled"));
       this.#stage(params.turnId, {
         callId: params.callId,
         type: "forget",

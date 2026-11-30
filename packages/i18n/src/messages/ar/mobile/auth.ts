@@ -65,8 +65,7 @@ export const messages = {
   "mobile.auth.email.developmentCode": "رمز التطوير: {code}",
   "mobile.auth.email.error.invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
   "mobile.auth.email.error.wait": "انتظر قبل طلب رمز آخر.",
-  "mobile.auth.email.error.deliveryUnconfirmed":
-    "تعذّر على Whilo تأكيد إرسال الرمز. تحقق من التسليم قبل إرسال رمز آخر.",
+  "mobile.auth.email.error.deliveryUnconfirmed": "تعذّر على Whilo تأكيد إرسال الرمز. تحقق من التسليم قبل إرسال رمز آخر.",
   "mobile.auth.email.error.sendFailed": "تعذّر على Whilo إرسال الرمز. أعد المحاولة.",
   "mobile.auth.email.error.codeIncorrect": "هذا الرمز غير صحيح. أعد المحاولة.",
   "mobile.auth.email.error.codeExpired": "انتهت صلاحية هذا الرمز. أرسل رمزًا جديدًا.",

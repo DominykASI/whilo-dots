@@ -23,8 +23,7 @@ export const messages = {
     "Un'altra sessione di Whilo è ancora attiva da questa applicazione. Ferma prima Whilo in tutti gli altri account utente di macOS, poi installa di nuovo l'aggiornamento.",
   "error.update.siblingSessionSameAccount":
     "Un altro processo di Whilo è ancora attivo in questo account utente. Chiudilo, poi installa di nuovo l'aggiornamento.",
-  "error.update.siblingCheckFailed":
-    "Impossibile verificare le altre sessioni di Whilo. Riprova prima di installare.",
+  "error.update.siblingCheckFailed": "Impossibile verificare le altre sessioni di Whilo. Riprova prima di installare.",
   "error.update.remoteDisabled":
     "Gli aggiornamenti dagli amministratori del server sono disattivati su questo computer.",
   "error.update.restartStarted": "Whilo si sta già riavviando per installare l'aggiornamento.",

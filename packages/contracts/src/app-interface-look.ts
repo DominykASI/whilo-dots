@@ -175,11 +175,14 @@ export const APP_ACCENT_COLORS = {
       strong: "rgba(242, 104, 60, 0.28)",
     },
   },
-} as const satisfies Record<AppAccent, {
-  swatch: `#${string}`;
-  dark: AppAccentColors;
-  light: AppAccentColors;
-}>;
+} as const satisfies Record<
+  AppAccent,
+  {
+    swatch: `#${string}`;
+    dark: AppAccentColors;
+    light: AppAccentColors;
+  }
+>;
 
 /**
  * The corner scale of each step, as the multiplier of every radius token. `default` is 1, so the

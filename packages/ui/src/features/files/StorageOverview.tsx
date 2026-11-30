@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { agentProviderDescriptor, type ManagedProviderId } from "@whilo/contracts/agent-providers";
 import { CLEARABLE_STORAGE_CATEGORIES, type ClearableStorageCategory } from "@whilo/contracts/ipc";
 import { isOneOf } from "@whilo/contracts/runtime-values";
@@ -15,7 +16,6 @@ import {
 import { SettingsBackIcon } from "@whilo/ui/components/SettingsPanel";
 import type { AgentProfile } from "@whilo/ui/data";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { FileList } from "./FileList";

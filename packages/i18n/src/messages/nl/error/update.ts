@@ -6,8 +6,7 @@ export const messages = {
   "error.update.notReady": "Er is geen update klaar om te installeren.",
   "error.update.restartFailed": "Whilo kon niet herstarten om de update te installeren.",
   "error.update.downloadStalled": "De download van de update reageert niet meer. Probeer het opnieuw.",
-  "error.update.installFailed":
-    "Kan de update niet installeren. Stop Whilo, open het opnieuw en probeer het nog eens.",
+  "error.update.installFailed": "Kan de update niet installeren. Stop Whilo, open het opnieuw en probeer het nog eens.",
   "error.update.downloadFailed": "Kan de update niet downloaden. Probeer het opnieuw.",
   "error.update.checkFailed": "Kan niet controleren op updates. Probeer het opnieuw.",
   "error.update.checkStalled": "De controle op updates reageert niet meer. Probeer het opnieuw.",

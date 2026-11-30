@@ -29,8 +29,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.join.notOpened":
     "If Whilo is on this computer, start it, then press {open} again. If it is not, download it first.",
   // {open} is the label of the button above this note.
-  "sitePage.join.mobile":
-    "If Whilo is installed, tap {open}. You can also paste this link into Add server in the app.",
+  "sitePage.join.mobile": "If Whilo is installed, tap {open}. You can also paste this link into Add server in the app.",
   "sitePage.join.email": "If the invitation came by email, sign in to Whilo with that email address.",
   // {name} is Slack or Discord on all the connect keys.
   "sitePage.connect.title": "Return to Whilo",

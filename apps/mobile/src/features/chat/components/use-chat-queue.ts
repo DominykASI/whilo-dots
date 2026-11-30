@@ -1,10 +1,9 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { INPUT_LIMITS } from "@whilo/contracts/input-limits";
 import { type ConversationMessage, isQueuedAgentReply, type QueueDelivery } from "@whilo/contracts/ipc";
 import { isQueueEditRejected } from "@whilo/contracts/team-protocol/queue-edit-v1";
 import { type MobileTextKey, sourceText } from "@whilo/i18n/mobile";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Crypto from "expo-crypto";
-import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
 import { useAgentWaits } from "@/features/workspace/components/use-agent-activity";
@@ -14,6 +13,7 @@ import {
 } from "@/features/workspace/context/mobile-workspace-context";
 import { queryKeys } from "@/features/workspace/model/query-keys";
 import { currentText, useText } from "@/shared/lib/text";
+import * as SecureStore from "../../../shared/lib/persistent-storage";
 import { useHiddenReplies } from "../context/queued-messages-context";
 import { awaitingReplies } from "../model/awaiting-replies";
 import {

@@ -24,8 +24,8 @@ export function WtfIsOpenBot() {
         Whilo to a model and handle the communication, authentication, and provider-specific parts of the process.
       </p>
       <p>
-        Whilo is the workspace around that process. It gives agents a role, a workspace, a conversation, a queue, and
-        a way to keep context, exchange files, and work with other agents.
+        Whilo is the workspace around that process. It gives agents a role, a workspace, a conversation, a queue, and a
+        way to keep context, exchange files, and work with other agents.
       </p>
 
       <h2>Model, Provider, Agent: What’s the Difference?</h2>
@@ -77,8 +77,8 @@ export function WtfIsOpenBot() {
         network.
       </p>
       <p>
-        Local-first describes where Whilo keeps your project and agent state. It does not mean that the entire setup
-        has to work offline.
+        Local-first describes where Whilo keeps your project and agent state. It does not mean that the entire setup has
+        to work offline.
       </p>
       <p>
         You can also keep Whilo running on one computer, such as a Mac mini, and connect to it from other devices. The
@@ -145,9 +145,9 @@ export function WtfIsOpenBot() {
         files, conversations, and tasks connected.
       </p>
       <p>
-        The model provides the responses. The provider integration connects it to Whilo. The agent keeps the work
-        around the task. Whilo brings these pieces together so you can keep working instead of starting from a blank
-        chat each time.
+        The model provides the responses. The provider integration connects it to Whilo. The agent keeps the work around
+        the task. Whilo brings these pieces together so you can keep working instead of starting from a blank chat each
+        time.
       </p>
       <p>That is the idea behind Whilo: turning separate AI tools into persistent teammates for real work.</p>
       <p>

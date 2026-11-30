@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { type ChatPreviewKind, chatHtmlPreviewDocument } from "@whilo/contracts/chat-preview";
 import { Button, Dialog, Maximize2, SlidingTabs } from "@whilo/ui";
 import { prefersReducedMotion } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Match, onSettled, Show, Switch } from "solid-js";
 import { documentColorScheme } from "../../document-color-scheme";
 import { useText } from "../../text";

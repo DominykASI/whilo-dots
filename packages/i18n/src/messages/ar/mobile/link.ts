@@ -18,8 +18,7 @@ export const messages = {
   "mobile.link.unavailable.title": "الرابط غير متاح",
   "mobile.link.unavailable.description": "هذا الرابط غير صالح، أو لم يعد متاحًا، أو غير مدعوم على الهاتف.",
   "mobile.link.template.signInTitle": "سجّل الدخول لإضافة هذا الوكيل",
-  "mobile.link.template.signInDescription":
-    "امسح رمز QR في Whilo على حاسوبك. بعد ذلك يمكنك مراجعة الوكيل قبل إضافته.",
+  "mobile.link.template.signInDescription": "امسح رمز QR في Whilo على حاسوبك. بعد ذلك يمكنك مراجعة الوكيل قبل إضافته.",
   "mobile.link.template.loading": "جارٍ تحميل الوكيل…",
   "mobile.link.template.creator": "بواسطة {name}",
   "mobile.link.template.section.instructions": "التعليمات",

@@ -11,8 +11,7 @@ export const messages = {
   "error.workflow.duplicateEdge": "Estos dos pasos ya tienen esta conexión.",
   "error.workflow.serverTooOld":
     "Este servidor no admite flujos de trabajo. Actualiza Whilo en el ordenador que lo ejecuta.",
-  "error.workflow.nodeUnsupported":
-    "Esta versión de Whilo aún no puede ejecutar pasos de imagen, archivo ni mensaje.",
+  "error.workflow.nodeUnsupported": "Esta versión de Whilo aún no puede ejecutar pasos de imagen, archivo ni mensaje.",
   "error.workflow.interrupted": "Whilo se detuvo mientras se ejecutaba este paso. Ejecútalo de nuevo.",
   "error.workflow.agentMissing": "Elige un agente para este paso.",
   "error.workflow.handoffFailed": "Whilo no pudo enviar este paso a su agente.",

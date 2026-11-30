@@ -51,7 +51,8 @@ export const messages = {
     one: "{name} usunięty z {count} agenta.",
     other: "{name} usunięty z {count} agentów.",
   },
-  "marketplace.error.pluginsLocalOnly": "Te pluginy instalują się tylko na tym komputerze, który zachowuje przestrzenie agentów. Przełącz na agentów tego komputera.",
+  "marketplace.error.pluginsLocalOnly":
+    "Te pluginy instalują się tylko na tym komputerze, który zachowuje przestrzenie agentów. Przełącz na agentów tego komputera.",
   "marketplace.plugins.missing": "Tej wtyczki nie ma w katalogu Whilo.",
   "marketplace.agents.loadingDetail": "Wczytywanie szczegółów agenta…",
   "marketplace.agents.skills": "Umiejętności",
@@ -67,8 +68,7 @@ export const messages = {
   "marketplace.agents.yours": "Twoi agenci",
   "marketplace.agents.all": "Wszyscy agenci",
   "marketplace.agents.missing": "Tego agenta nie ma w Marketplace.",
-  "marketplace.agents.trust.reviewed":
-    "Utworzony przez innego użytkownika Whilo. Whilo sprawdził go przed publikacją.",
+  "marketplace.agents.trust.reviewed": "Utworzony przez innego użytkownika Whilo. Whilo sprawdził go przed publikacją.",
   "marketplace.agents.trust.reviewedBeforeAdd":
     "Utworzony przez innego użytkownika Whilo. Whilo sprawdził go przed publikacją. Po dodaniu może działać w Twoim imieniu.",
   "marketplace.agents.trust.pending": "Udostępniony przez autora, zanim Whilo go sprawdził.",

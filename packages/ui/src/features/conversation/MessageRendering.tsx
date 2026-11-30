@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { fileReferenceName } from "@whilo/brand/file-reference";
 import { removeAttachmentReferences } from "@whilo/contracts/attachment-references";
 import { chatPreviewKind } from "@whilo/contracts/chat-preview";
@@ -19,7 +20,6 @@ import {
   Trash2,
 } from "@whilo/ui";
 import { prefersReducedMotion } from "@whilo/ui/utils";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

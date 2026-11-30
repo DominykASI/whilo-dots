@@ -275,9 +275,7 @@ describe("agent thread migration", () => {
     migrateWhiloDatabase(db);
     db.exec("DELETE FROM projection_threads WHERE thread_id IN ('whilo-thread-open', 'whilo-thread-closed')");
     expect(threads(db)).toEqual([]);
-    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([
-      { thread_id: "whilo-thread-chief" },
-    ]);
+    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([{ thread_id: "whilo-thread-chief" }]);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

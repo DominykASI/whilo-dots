@@ -1,11 +1,6 @@
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
-import {
-  comparisonScore,
-  type MatchupComparison,
-  WHILO_PLANS,
-  type WhiloPlan,
-} from "../../content/compare/comparison";
+import { comparisonScore, type MatchupComparison, WHILO_PLANS, type WhiloPlan } from "../../content/compare/comparison";
 import { PROVIDER_PAGES, providerPageSlug } from "../../content/providers";
 import { type CollectionArticle, type ContentCollection, formatArticleDate } from "../../lib/content-collection";
 import { ArticleGradient } from "../content/ArticleGradient";
@@ -43,8 +38,7 @@ export function MatchupPage(props: MatchupPageProps) {
   const names = () => props.matchup.products.map((product) => product.name);
   const score = () => comparisonScore(props.matchup.rows, ["a", "b"]);
   const topics = () => props.matchup.rows.length;
-  const isCompared = (plan: WhiloPlan) =>
-    props.matchup.products.some((product) => product.provider === plan.provider);
+  const isCompared = (plan: WhiloPlan) => props.matchup.products.some((product) => product.provider === plan.provider);
   // The plans of the two products first, then the rest in their usual order.
   const plans = () => [...WHILO_PLANS.filter(isCompared), ...WHILO_PLANS.filter((plan) => !isCompared(plan))];
   // The provider page of each product, which says how to set it up in Whilo. The link uses the

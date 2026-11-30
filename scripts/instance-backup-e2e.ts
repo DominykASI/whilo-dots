@@ -297,8 +297,7 @@ async function main(): Promise<void> {
       );
       check(
         `a refused ${source.name} restore removes verification work without staging or replacement`,
-        must(`find ${data} -maxdepth 1 \\( -name '.whilo-restore*' -o -name '.whilo-replaced*' \\) | wc -l`) ===
-          "0" &&
+        must(`find ${data} -maxdepth 1 \\( -name '.whilo-restore*' -o -name '.whilo-replaced*' \\) | wc -l`) === "0" &&
           must("find /var/tmp -maxdepth 1 -name 'whilo-verify.*' | wc -l") === "0" &&
           completeBackups().length === beforeInvalid.length + 1,
         "no restore, replacement or verification folder stays; the source backup stays",

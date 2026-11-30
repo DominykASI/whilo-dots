@@ -90,17 +90,19 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Größere Server, mehr als {count} Mitglieder oder alles andere, was du brauchst. Mit Enterprise-Support.",
   "sitePage.pricing.enterprise.contact": "Vertrieb kontaktieren",
-  "sitePage.pricing.unavailable": "Zahlungen sind noch nicht verfügbar. Diese Seite zeigt die Preise wieder, sobald sie es sind.",
+  "sitePage.pricing.unavailable":
+    "Zahlungen sind noch nicht verfügbar. Diese Seite zeigt die Preise wieder, sobald sie es sind.",
   "sitePage.billing.pendingTitle": "Zahlung läuft",
-  "sitePage.billing.pendingBody": "Wir bestätigen deine Zahlung. Das kann einen Moment dauern. Geh zurück zu Whilo, um deinen Server zu sehen, oder warte und versuche es erneut.",
+  "sitePage.billing.pendingBody":
+    "Wir bestätigen deine Zahlung. Das kann einen Moment dauern. Geh zurück zu Whilo, um deinen Server zu sehen, oder warte und versuche es erneut.",
   "sitePage.billing.unavailableTitle": "Zahlungen sind nicht verfügbar",
-  "sitePage.billing.unavailableBody": "Der Zahlungsdienst ist noch nicht eingerichtet, daher können wir nichts bestätigen. Es wurde nichts berechnet. Geh zurück zu Whilo.",
+  "sitePage.billing.unavailableBody":
+    "Der Zahlungsdienst ist noch nicht eingerichtet, daher können wir nichts bestätigen. Es wurde nichts berechnet. Geh zurück zu Whilo.",
   "sitePage.marketplace.agents.title": "Agenten — Whilo Marketplace",
   "sitePage.marketplace.agents.description":
     "Agenten, die andere in Whilo erstellt haben. Füge einen mit seinen Fähigkeiten und Routinen zu Whilo hinzu.",
   "sitePage.marketplace.skills.title": "Fähigkeiten — Whilo Marketplace",
-  "sitePage.marketplace.skills.description":
-    "Fähigkeiten, die ein Whilo-Agent nutzen kann. Füge eine zu Whilo hinzu.",
+  "sitePage.marketplace.skills.description": "Fähigkeiten, die ein Whilo-Agent nutzen kann. Füge eine zu Whilo hinzu.",
   "sitePage.marketplace.apps.title": "Apps — Whilo Marketplace",
   "sitePage.marketplace.apps.description":
     "Apps und Tools, die ein Whilo-Agent nutzen kann. Öffne eine App in Whilo und entscheide dort, womit sie sich verbindet.",

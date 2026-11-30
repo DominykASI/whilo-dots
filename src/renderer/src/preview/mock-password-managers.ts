@@ -1,8 +1,8 @@
 import {
   disconnectedPasswordManager,
-  type WhiloDesktopApi,
   type PasswordManagerId,
   type PasswordManagerStatus,
+  type WhiloDesktopApi,
 } from "@whilo/contracts/ipc";
 
 type PasswordManagersApi = WhiloDesktopApi["passwordManagers"];

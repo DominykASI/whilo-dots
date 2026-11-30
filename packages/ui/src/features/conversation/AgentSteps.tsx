@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ConversationMemoryChange } from "@whilo/contracts/ipc";
 import { countConversationMemoryChanges } from "@whilo/contracts/ipc";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { Badge } from "../../badge";
 import { Button } from "../../button";

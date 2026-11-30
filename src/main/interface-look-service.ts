@@ -69,15 +69,11 @@ export class InterfaceLookService {
    * Serialized, as `AppearanceService.set` is, so two quick choices save the newer one. A field the
    * input leaves out keeps its saved value.
    */
-  set(
-    change: SetAppInterfaceLookPreferenceInput,
-  ): Effect.Effect<AppInterfaceLookPreference, PreferenceFileFailure> {
+  set(change: SetAppInterfaceLookPreferenceInput): Effect.Effect<AppInterfaceLookPreference, PreferenceFileFailure> {
     return this.#writes.withPermit(this.#write(change));
   }
 
-  #write(
-    change: SetAppInterfaceLookPreferenceInput,
-  ): Effect.Effect<AppInterfaceLookPreference, PreferenceFileFailure> {
+  #write(change: SetAppInterfaceLookPreferenceInput): Effect.Effect<AppInterfaceLookPreference, PreferenceFileFailure> {
     return Effect.gen({ self: this }, function* () {
       this.#preference = yield* writeInterfaceLookPreference(this.#path, { ...this.#preference, ...change });
       for (const listener of this.#listeners) listener(this.preference);

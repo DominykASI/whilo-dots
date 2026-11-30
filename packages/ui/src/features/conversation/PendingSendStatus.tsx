@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { IconButton, Pencil, RotateCcw, TriangleAlert, X } from "@whilo/ui";
 import { useText } from "@whilo/ui/text";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
 export interface PendingSendStatusProps {

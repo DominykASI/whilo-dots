@@ -28,16 +28,46 @@ const THEME_COLOR = "#f5f5f7";
 
 const HEAD_TAGS = [
   { test: /<link\b[^>]*\brel=["']manifest["'][^>]*>/i, tag: '<link rel="manifest" href="./site.webmanifest" />' },
-  { test: /<meta\b[^>]*\bname=["']theme-color["'][^>]*>/i, tag: `<meta name="theme-color" content="${THEME_COLOR}" />` },
-  { test: /<meta\b[^>]*\bname=["']mobile-web-app-capable["'][^>]*>/i, tag: '<meta name="mobile-web-app-capable" content="yes" />' },
-  { test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-capable["'][^>]*>/i, tag: '<meta name="apple-mobile-web-app-capable" content="yes" />' },
-  { test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-status-bar-style["'][^>]*>/i, tag: '<meta name="apple-mobile-web-app-status-bar-style" content="default" />' },
-  { test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-title["'][^>]*>/i, tag: '<meta name="apple-mobile-web-app-title" content="Whilo" />' },
-  { test: /<link\b[^>]*\brel=["']apple-touch-icon["'][^>]*>/i, tag: '<link rel="apple-touch-icon" href="./apple-touch-icon.png" />' },
-  { test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-16\.png["'][^>]*>/i, tag: '<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />' },
-  { test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-32\.png["'][^>]*>/i, tag: '<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />' },
-  { test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-48\.png["'][^>]*>/i, tag: '<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />' },
-  { test: /<link\b[^>]*\brel=["'](?:shortcut )?icon["'][^>]*\bhref=["']\.\/favicon\.ico["'][^>]*>/i, tag: '<link rel="icon" href="./favicon.ico" sizes="any" />' },
+  {
+    test: /<meta\b[^>]*\bname=["']theme-color["'][^>]*>/i,
+    tag: `<meta name="theme-color" content="${THEME_COLOR}" />`,
+  },
+  {
+    test: /<meta\b[^>]*\bname=["']mobile-web-app-capable["'][^>]*>/i,
+    tag: '<meta name="mobile-web-app-capable" content="yes" />',
+  },
+  {
+    test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-capable["'][^>]*>/i,
+    tag: '<meta name="apple-mobile-web-app-capable" content="yes" />',
+  },
+  {
+    test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-status-bar-style["'][^>]*>/i,
+    tag: '<meta name="apple-mobile-web-app-status-bar-style" content="default" />',
+  },
+  {
+    test: /<meta\b[^>]*\bname=["']apple-mobile-web-app-title["'][^>]*>/i,
+    tag: '<meta name="apple-mobile-web-app-title" content="Whilo" />',
+  },
+  {
+    test: /<link\b[^>]*\brel=["']apple-touch-icon["'][^>]*>/i,
+    tag: '<link rel="apple-touch-icon" href="./apple-touch-icon.png" />',
+  },
+  {
+    test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-16\.png["'][^>]*>/i,
+    tag: '<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />',
+  },
+  {
+    test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-32\.png["'][^>]*>/i,
+    tag: '<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />',
+  },
+  {
+    test: /<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']\.\/favicon-48\.png["'][^>]*>/i,
+    tag: '<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />',
+  },
+  {
+    test: /<link\b[^>]*\brel=["'](?:shortcut )?icon["'][^>]*\bhref=["']\.\/favicon\.ico["'][^>]*>/i,
+    tag: '<link rel="icon" href="./favicon.ico" sizes="any" />',
+  },
 ];
 
 const SW_SNIPPET = [

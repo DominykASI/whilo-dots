@@ -141,8 +141,7 @@ export const messages = {
   "mobile.agent.info.skillsManaged": "이 에이전트의 스킬은 호스트에서 관리해요.",
   "mobile.agent.info.skillsAddOnComputer":
     "+를 눌러 이 에이전트와 함께 스킬을 만들 수 있어요. 마켓플레이스 스킬은 컴퓨터의 Whilo 또는 웹 앱에서 추가해 주세요.",
-  "mobile.agent.info.filesUnsupported":
-    "이 호스트는 파일 관리를 지원하지 않아요. 호스트의 Whilo을 업데이트해 주세요.",
+  "mobile.agent.info.filesUnsupported": "이 호스트는 파일 관리를 지원하지 않아요. 호스트의 Whilo을 업데이트해 주세요.",
   "mobile.agent.info.memoryGone": "이 메모리는 더 이상 사용할 수 없어요.",
   "mobile.agent.info.routineGone": "이 루틴은 더 이상 사용할 수 없어요.",
   "mobile.agent.skill.workspaceFolder": "워크스페이스 폴더",

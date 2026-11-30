@@ -10,8 +10,8 @@ export function ImportHermesAgents() {
   return (
     <>
       <p>
-        You can move your Hermes Agent setup into Whilo without rebuilding every agent from scratch. Each Hermes
-        profile becomes an Whilo agent, with its own instructions, saved memories and custom skills where available.
+        You can move your Hermes Agent setup into Whilo without rebuilding every agent from scratch. Each Hermes profile
+        becomes an Whilo agent, with its own instructions, saved memories and custom skills where available.
       </p>
 
       <p>
@@ -190,8 +190,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Return to Whilo, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping
-        it. Whilo opens a preview. Continue to step 3 to review it before importing.
+        Return to Whilo, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping it.
+        Whilo opens a preview. Continue to step 3 to review it before importing.
       </p>
 
       <h2>3. Review what will move</h2>
@@ -266,8 +266,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        A ZIP import creates separate agents. If a name already exists, Whilo asks you to confirm the duplicate when
-        you start the import. It does not offer the folder method's linked-profile update.
+        A ZIP import creates separate agents. If a name already exists, Whilo asks you to confirm the duplicate when you
+        start the import. It does not offer the folder method's linked-profile update.
       </p>
 
       <h2>4. Import the selected agents</h2>
@@ -278,8 +278,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        When the process finishes, Whilo shows <strong>Import finished</strong> and lists the imported agents. Read
-        any warnings or <strong>Not imported</strong> results, then open an agent from the list or select{" "}
+        When the process finishes, Whilo shows <strong>Import finished</strong> and lists the imported agents. Read any
+        warnings or <strong>Not imported</strong> results, then open an agent from the list or select{" "}
         <strong>Done</strong>.
       </p>
       <ArticleImage

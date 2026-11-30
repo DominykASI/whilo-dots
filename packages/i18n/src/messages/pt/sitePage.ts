@@ -45,8 +45,7 @@ export const messages = {
   "sitePage.connect.failure.tabClosed":
     "A aba do Whilo que iniciou a conexão com {name} não respondeu. Abra o Whilo no navegador e conecte o {name} novamente.",
   "sitePage.connect.failure.failed": "O {name} não concluiu a conexão. Tente novamente.",
-  "sitePage.connect.restartHint":
-    "No Whilo, abra {marketplace}, depois {apps}, depois {name}, e selecione {connect}.",
+  "sitePage.connect.restartHint": "No Whilo, abra {marketplace}, depois {apps}, depois {name}, e selecione {connect}.",
   "sitePage.connect.notOpened":
     "Inicie o Whilo e tente novamente. Se o Whilo não estiver neste computador, baixe-o e conecte o {name} pelo app.",
   "sitePage.openApp.title": "Nada abriu?",
@@ -89,11 +88,14 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Servidores maiores, mais de {count} membros ou o que mais você precisar. Com suporte empresarial.",
   "sitePage.pricing.enterprise.contact": "Fale com vendas",
-  "sitePage.pricing.unavailable": "Os pagamentos ainda não estão disponíveis. Esta página volta a mostrar os preços quando estiverem.",
+  "sitePage.pricing.unavailable":
+    "Os pagamentos ainda não estão disponíveis. Esta página volta a mostrar os preços quando estiverem.",
   "sitePage.billing.pendingTitle": "Pagamento em andamento",
-  "sitePage.billing.pendingBody": "Estamos confirmando seu pagamento. Isso pode levar um momento. Volte para o Whilo para ver seu servidor ou aguarde e tente novamente.",
+  "sitePage.billing.pendingBody":
+    "Estamos confirmando seu pagamento. Isso pode levar um momento. Volte para o Whilo para ver seu servidor ou aguarde e tente novamente.",
   "sitePage.billing.unavailableTitle": "Os pagamentos não estão disponíveis",
-  "sitePage.billing.unavailableBody": "O serviço de pagamento ainda não está configurado, então não podemos confirmar nada. Nada foi cobrado. Volte para o Whilo.",
+  "sitePage.billing.unavailableBody":
+    "O serviço de pagamento ainda não está configurado, então não podemos confirmar nada. Nada foi cobrado. Volte para o Whilo.",
   "sitePage.marketplace.agents.title": "Agentes — Loja do Whilo",
   "sitePage.marketplace.agents.description":
     "Agentes que outras pessoas criaram no Whilo. Adicione um ao Whilo com as habilidades e rotinas dele.",
@@ -135,8 +137,7 @@ export const messages = {
     "Criado por outro usuário do Whilo. O Whilo revisou antes da publicação. Depois de adicionado, ele pode agir em seu nome.",
   "sitePage.marketplace.trust.agentPending":
     "Compartilhado pelo criador antes da revisão do Whilo. Depois de adicionado, ele pode agir em seu nome.",
-  "sitePage.marketplace.trust.skillReviewed":
-    "Criado por outro usuário do Whilo. O Whilo revisou antes da publicação.",
+  "sitePage.marketplace.trust.skillReviewed": "Criado por outro usuário do Whilo. O Whilo revisou antes da publicação.",
   "sitePage.marketplace.source.verified": "Verificado pelo Whilo",
   "sitePage.marketplace.source.reviewed": "Revisado pelo Whilo",
   "sitePage.marketplace.source.pending": "Ainda não revisado",

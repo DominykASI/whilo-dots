@@ -1,5 +1,5 @@
-import { WHILO_INVITE_PATH } from "@whilo/contracts/invite-links";
 import { createFileRoute } from "@tanstack/solid-router";
+import { WHILO_INVITE_PATH } from "@whilo/contracts/invite-links";
 import { Effect } from "effect";
 import { installReturnPage } from "../../../../../server/canonical-redirect";
 import { runApiResponse } from "../../../../../server/effect-runtime";
@@ -29,8 +29,7 @@ export const Route = createFileRoute("/v1/auth/oauth/github/callback")({
             });
             return send(target, { session: session.sessionToken });
           }),
-          (error) =>
-            send(target, { error: error instanceof GitHubOAuthError ? error.code : "oauth_sign_in_failed" }),
+          (error) => send(target, { error: error instanceof GitHubOAuthError ? error.code : "oauth_sign_in_failed" }),
         );
       },
     },
@@ -38,7 +37,7 @@ export const Route = createFileRoute("/v1/auth/oauth/github/callback")({
 });
 
 /** GitHub's `access_denied` is a person who closed the consent page, not a failure of ours. */
-function cancelledCode(error: string | null): string {
+function cancelledCode(error: string | null): "oauth_cancelled" | "oauth_failed" {
   return error === "access_denied" ? "oauth_cancelled" : "oauth_failed";
 }
 

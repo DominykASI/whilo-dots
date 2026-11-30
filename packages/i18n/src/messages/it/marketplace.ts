@@ -52,7 +52,8 @@ export const messages = {
     one: "{name} rimosso da {count} agente.",
     other: "{name} rimosso da {count} agenti.",
   },
-  "marketplace.error.pluginsLocalOnly": "Questi plugin si installano solo su questo computer, che conserva gli spazi di lavoro degli agenti. Passa agli agenti di questo computer.",
+  "marketplace.error.pluginsLocalOnly":
+    "Questi plugin si installano solo su questo computer, che conserva gli spazi di lavoro degli agenti. Passa agli agenti di questo computer.",
 
   "marketplace.plugins.missing": "Questo plugin non è nel catalogo di Whilo.",
 

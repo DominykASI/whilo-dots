@@ -9,10 +9,10 @@ import { AIWorkspaceVsChat } from "./ai-workspace-vs-chat";
 import { ImportGrokBotAgents } from "./import-grok-bot-agents";
 import { ImportHermesAgents } from "./import-hermes-agents";
 import { InstallOpenBotVPS } from "./install-whilo-vps";
+import { WhatAreAIAgents } from "./what-are-ai-agents";
 import { OpenBot101 } from "./whilo-101";
 import { OpenBotHostedServers } from "./whilo-hosted-servers";
 import { OpenBotMarketplace } from "./whilo-marketplace";
-import { WhatAreAIAgents } from "./what-are-ai-agents";
 import { WtfIsOpenBot } from "./wtf-is-whilo";
 
 export const GUIDE_BODIES: Readonly<Record<string, ArticleBody>> = {

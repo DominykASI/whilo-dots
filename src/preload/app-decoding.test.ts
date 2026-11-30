@@ -308,11 +308,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     decodeVoiceServerProbe,
     { ok: true, models: { transcription: [""], speech: [], voices: [] } },
   ],
-  [
-    "app info on an unknown platform",
-    decodeAppInfo,
-    { name: "Whilo", version: "1", platform: "aix", variant: "dev" },
-  ],
+  ["app info on an unknown platform", decodeAppInfo, { name: "Whilo", version: "1", platform: "aix", variant: "dev" }],
   [
     "setup state with an unknown provider",
     decodeAppSetupState,

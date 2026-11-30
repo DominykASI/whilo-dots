@@ -10,8 +10,7 @@ export const messages = {
   "error.messaging.discordUnsupported": "Cet ordinateur ne peut pas se connecter à Discord.",
   "error.messaging.discordRelayUnavailable":
     "Whilo ne peut pas recevoir les événements Discord sur cet ordinateur. Connectez-vous, donnez un nom à cet ordinateur et réessayez.",
-  "error.messaging.discordRolesUnsupported":
-    "Whilo ne peut pas encore lister les rôles Discord. Réessayez plus tard.",
+  "error.messaging.discordRolesUnsupported": "Whilo ne peut pas encore lister les rôles Discord. Réessayez plus tard.",
   "error.messaging.telegramNotConnected": "Cette discussion Telegram n’est pas connectée.",
   "error.messaging.telegramUnsupported": "Cet ordinateur ne peut pas se connecter à Telegram.",
   "error.messaging.telegramRelayUnavailable":

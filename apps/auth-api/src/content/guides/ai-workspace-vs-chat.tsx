@@ -10,8 +10,8 @@ export function AIWorkspaceVsChat() {
       </p>
 
       <p>
-        In Whilo, an agent has both a working folder and a saved conversation. You can discuss the work in chat, ask
-        the agent to save the result, and return to those files for the next task.
+        In Whilo, an agent has both a working folder and a saved conversation. You can discuss the work in chat, ask the
+        agent to save the result, and return to those files for the next task.
       </p>
 
       <p>Here is what that changes in a recurring research project.</p>
@@ -103,9 +103,9 @@ export function AIWorkspaceVsChat() {
       </p>
 
       <p>
-        The new model does not automatically receive the whole earlier conversation. Whilo passes along selected
-        parts, and the agent can look up more of its saved history when needed. Some details of the old provider's work
-        do not transfer.
+        The new model does not automatically receive the whole earlier conversation. Whilo passes along selected parts,
+        and the agent can look up more of its saved history when needed. Some details of the old provider's work do not
+        transfer.
       </p>
 
       <p>
@@ -148,9 +148,9 @@ export function AIWorkspaceVsChat() {
       </p>
 
       <p>
-        A folder also does not decide what an agent can access. Whilo's Workspace only setting, for supported
-        providers, limits writes to allowed folders; it does not block file reads or network access. Full access is a
-        separate setting.
+        A folder also does not decide what an agent can access. Whilo's Workspace only setting, for supported providers,
+        limits writes to allowed folders; it does not block file reads or network access. Full access is a separate
+        setting.
       </p>
 
       <p>

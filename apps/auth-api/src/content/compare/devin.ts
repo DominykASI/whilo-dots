@@ -19,7 +19,7 @@ export const DEVIN_COMPARISON: Comparison = {
     "You want native apps for iPhone and Android, or a free app.",
   ],
   rivalPlans:
-    "Devin chooses from models by Anthropic, OpenAI, Google, Cognition and open-source labs, and you pay Devin for use: Free with a light quota, Pro $20 a month, Max $200 a month. It does not take your own API keys.",
+    "Devin chooses from models by Anthropic, OpenAI, Google, Cognition and open-source labs, and you pay Devin for use: Free with a light quota, Pro $20 a month, Max $200 a month, Teams a flat $80 a month for up to 100 users. It does not take your own API keys, but on paid plans you can link a ChatGPT Go, Plus or Pro plan so GPT usage bills to it instead of your Devin quota.",
   chooseRival: [
     "You want agents in cloud virtual machines that keep working while your laptop is closed.",
     "You want to start work from Slack, Microsoft Teams, GitHub, Linear or Jira.",
@@ -31,7 +31,7 @@ export const DEVIN_COMPARISON: Comparison = {
       topic: "Models and plans",
       whilo: WHILO_TEXT.models,
       rival:
-        "Models from Anthropic, OpenAI, Google, Cognition and open-source labs, paid through your Devin plan. No own API keys. On paid plans, Devin Desktop can also run agents such as Codex CLI or Gemini CLI, billed by their provider.",
+        "Models from Anthropic, OpenAI, Google, Cognition and open-source labs, paid through your Devin plan. No own API keys, but paid plans can link a ChatGPT Go, Plus or Pro plan so GPT usage bills to it. On paid plans, Devin Desktop can also run agents such as Codex CLI or Gemini CLI, billed by their provider.",
       better: "whilo",
     },
     {
@@ -90,7 +90,7 @@ export const DEVIN_COMPARISON: Comparison = {
       topic: "Teams",
       whilo: WHILO_TEXT.teams,
       rival:
-        "Devin can hand parts of a task to managed Devins, each in its own virtual machine. The Teams plan takes up to 200 users, with no limit on parallel sessions.",
+        "Devin can hand parts of a task to managed Devins, each in its own virtual machine. The Teams plan takes up to 100 users on one flat $80 a month.",
     },
     {
       icon: "lock",
@@ -107,7 +107,7 @@ export const DEVIN_COMPARISON: Comparison = {
       whilo:
         "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
-        "Free with a light quota. Pro $20 a month, Max $200 a month, and Teams $80 a month plus $40 for each full seat. Every app needs a Devin account.",
+        "Free with a light quota. Pro $20 a month, Max $200 a month, and Teams a flat $80 a month for up to 100 users. Every app needs a Devin account.",
       better: "whilo",
     },
     {
@@ -139,7 +139,7 @@ export const DEVIN_COMPARISON: Comparison = {
       title: "Models and the plans you pay for",
       whilo: WHILO_TEXT.plansSection,
       rival:
-        "Devin supports the latest models from Anthropic, OpenAI, Google and Cognition, and open-source models such as DeepSeek, Kimi and GLM. You choose a model in Devin Desktop and the CLI, and a mode in Devin Cloud. Cognition's own SWE-2 model is post-trained from Kimi K3. Devin does not take your own API keys: you pay through your Devin plan, and extra use is billed at API prices. On Pro, Max and Teams, Devin Desktop can also run third-party agents such as Codex CLI, Claude Agent, OpenCode and Gemini CLI; their provider bills you directly.",
+        "Devin supports the latest models from Anthropic, OpenAI, Google and Cognition, and open-source models such as DeepSeek, Kimi and GLM. You choose a model in Devin Desktop and the CLI, and a mode in Devin Cloud. Cognition's own SWE-2 model is post-trained from Kimi K3. Devin does not take your own API keys: you pay through your Devin plan, and extra use is billed at API prices. On Pro, Max and Teams you can link a ChatGPT Go, Plus or Pro plan — token sharing — so GPT model usage bills to your ChatGPT plan instead of your Devin quota; other models and cloud session machine time still use Devin quota. On Pro, Max and Teams, Devin Desktop can also run third-party agents such as Codex CLI, Claude Agent, OpenCode and Gemini CLI; their provider bills you directly.",
       better: "whilo",
     },
     {
@@ -158,7 +158,7 @@ export const DEVIN_COMPARISON: Comparison = {
       title: "How agents work as a team",
       whilo: WHILO_TEXT.teamSection,
       rival:
-        "Devin can give parts of a large task to a team of managed Devins that work in parallel, each in its own virtual machine, and the Devin CLI has subagents. Pro and Max run up to 10 sessions at the same time; Teams and Enterprise have no limit. The Teams plan takes up to 200 users, with shared work and an admin dashboard; Enterprise adds single sign-on and a dedicated deployment.",
+        "Devin can give parts of a large task to a team of managed Devins that work in parallel, each in its own virtual machine, and the Devin CLI has subagents. Pro and Max run up to 10 sessions at the same time; Teams and Enterprise have no limit. The Teams plan is a flat $80 a month for up to 100 users, with shared work and an admin dashboard; Enterprise adds single sign-on and a dedicated deployment.",
     },
     {
       title: "Data and privacy",
@@ -187,7 +187,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       question: "Can I use my own API key or plan with Devin?",
       answer:
-        "Not for Devin's own agent: Cognition says Devin does not support third-party API keys, and you pay through your Devin plan. On Pro, Max and Teams, Devin Desktop can run third-party agents such as Codex CLI or Gemini CLI, and those providers bill you directly.",
+        "Not for Devin's own agent: Cognition says Devin does not support third-party API keys, and you pay through your Devin plan. On Pro, Max and Teams you can link a ChatGPT Go, Plus or Pro plan, and GPT model usage then bills to your ChatGPT plan instead of your Devin quota. On Pro, Max and Teams, Devin Desktop can also run third-party agents such as Codex CLI or Gemini CLI, and those providers bill you directly.",
     },
     {
       question: "Is Devin Desktop the same as Windsurf?",
@@ -207,7 +207,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       question: "How much do Whilo and Devin cost?",
       answer:
-        "Whilo is free for noncommercial use, commercial use needs a separate license, and your agents use the plans you already pay for. Devin has a free plan with a light quota; Pro costs $20 a month, Max $200 a month, and Teams $80 a month plus $40 for each full seat. Extra use is billed at API prices.",
+        "Whilo is free for noncommercial use, commercial use needs a separate license, and your agents use the plans you already pay for. Devin has a free plan with a light quota; Pro costs $20 a month, Max $200 a month, and Teams is a flat $80 a month for up to 100 users. Extra use is billed at API prices.",
     },
   ],
   sources: [
@@ -246,5 +246,5 @@ export const DEVIN_COMPARISON: Comparison = {
     { label: "Whilo privacy notes", url: WHILO_LINKS.privacy },
     { label: "Whilo source code", url: WHILO_LINKS.repository },
   ],
-  checkedAt: "2026-10-02",
+  checkedAt: "2026-11-30",
 };

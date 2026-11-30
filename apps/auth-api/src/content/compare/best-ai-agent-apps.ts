@@ -80,7 +80,7 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       models: "Models from Anthropic, OpenAI, Google, Cognition and open-source labs.",
       price: "Free with a light quota. Pro $20 a month, Max $200.",
       summary:
-        "Cognition's agent works in cloud VMs that keep going while your laptop is closed. You start it from Slack, Microsoft Teams, GitHub, Linear or Jira, and Devin Desktop and the Devin CLI run it on your computer. It doesn't take your own API keys.",
+        "Cognition's agent works in cloud VMs that keep going while your laptop is closed. You start it from Slack, Microsoft Teams, GitHub, Linear or Jira, and Devin Desktop and the Devin CLI run it on your computer. It doesn't take your own API keys, though paid plans can bill GPT usage to a linked ChatGPT plan.",
     },
     {
       name: "OpenClaw",
@@ -165,7 +165,7 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       comparisons: ["lindy"],
       bestFor: "One general AI assistant for the whole team, in Slack and iMessage.",
       runsOn: "Lindy's cloud computers, in the United States.",
-      models: "Lindy chooses and runs the models for you.",
+      models: "You pick the model for each task; every task spends credits.",
       price: "Free with $50 in credits for 7 days. Then $29.99 a month per active user.",
       summary:
         "Lindy is a generalist AI employee with more than 40 skills: inbox and calendar triage, meetings, research and admin routines. It works in Slack, iMessage, email and the browser, and every active user in a workspace is billed.",
@@ -199,7 +199,7 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       bestFor: "Technical teams that want to build a custom agent workforce.",
       runsOn: "Relevance AI's vendor-managed cloud runtime.",
       models: "Your choice of vendors; model costs pass through as vendor credits, and you can bring your own keys.",
-      price: "Pro $19 a month for 2,500 actions and $20 in vendor credits. Team $234.",
+      price: "Pro $19 a month billed annually ($29 monthly) for 2,500 actions and $20 in vendor credits. Team $234.",
       summary:
         "Relevance AI is a workforce builder: you design actions, wire vendors and compose agents yourself, with more than 2,000 integrations. Its pricing separates actions from vendor credits, which is the most transparent in the category — and it is still a build project.",
     },
@@ -210,9 +210,9 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       bestFor: "Deterministic automation you build and own yourself.",
       runsOn: "Your own server, or n8n Cloud.",
       models: "Whatever model providers you configure with your own keys.",
-      price: "Self-hosted Community is free. Cloud Starter €20 a month for 2,500 executions.",
+      price: "Self-hosted Community is free. Cloud Starter €20 a month billed annually for 2,500 executions.",
       summary:
-        "n8n is a workflow automation platform with more than 500 integrations and an AI Agent node. You build every workflow yourself; each run — including each chatbot message — counts as an execution. Many teams keep it for plumbing next to Whilo.",
+        "n8n is a workflow automation platform with more than 2,000 listed integrations and an AI Agent node. You build every workflow yourself; each run — including each chatbot message — counts as an execution. Many teams keep it for plumbing next to Whilo.",
     },
     {
       name: "Gumloop",
@@ -221,7 +221,7 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       bestFor: "Agents designed as visual flows, with auditable steps.",
       runsOn: "Gumloop's cloud runtime.",
       models: "Model tokens billed at cost through credits, plus an 8% orchestration fee.",
-      price: "Free with 2,000 credits. Solo $37 a month, Team $244 a month.",
+      price: "Pro $37 a month for 20,000 credits with unlimited seats; a 14-day free trial, no free plan.",
       summary:
         "Gumloop builds agents as visual flows of nodes: tokens and compute pass through at cost, agents can write reusable skills, and Company Brain gives shared memory. Compute sessions bill 5 credits a minute, and there are no ready-made marketing agents.",
     },

@@ -17,7 +17,7 @@ export const LINDY_COMPARISON: Comparison = {
     "You want a free app with source code you can read, on macOS, Windows and Linux.",
   ],
   rivalPlans:
-    "You do not pick the model: Lindy runs its own. You pay per active user in credits — free to start with $50 in credits for 7 days, then the Team plan at $29.99 a month per active user for 3,000 credits, with top-ups at $10 per 1,000 credits.",
+    "Lindy is model-agnostic: you pick the model for each task from the ones it runs, but every task still spends credits, and you cannot plug in a ChatGPT or Claude plan that you already pay for. You pay per active user — free to start with $50 in credits for 7 days, then the Team plan at $29.99 a month per active user for 3,000 credits, with top-ups at $10 per 1,000 credits.",
   chooseRival: [
     "Your team lives in Slack or iMessage, and you want one AI teammate that everyone can mention there.",
     "Your bottleneck is inbox, calendar and general admin across the whole company, not marketing output.",
@@ -37,7 +37,7 @@ export const LINDY_COMPARISON: Comparison = {
       topic: "Models and plans",
       whilo: WHILO_TEXT.models,
       rival:
-        "Lindy chooses and runs the models for you. You cannot use a ChatGPT or Claude plan that you already pay for, and each task spends credits whose cost varies.",
+        "Lindy is model-agnostic — you pick the model for each task, and most major models are available — but you cannot use a ChatGPT or Claude plan that you already pay for, and each task spends credits whose cost varies.",
       better: "whilo",
     },
     {
@@ -86,7 +86,7 @@ export const LINDY_COMPARISON: Comparison = {
       icon: "puzzle",
       topic: "Integrations",
       whilo: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
-      rival: "More than 1,000 integrations through its marketplace, plus its own browser and computer use.",
+      rival: "3,000+ integrations, plus its own browser and computer use.",
       better: "rival",
     },
     {
@@ -132,7 +132,7 @@ export const LINDY_COMPARISON: Comparison = {
       title: "Models and what you pay",
       whilo: WHILO_TEXT.plansSection,
       rival:
-        "Lindy runs the models for you and bills in credits. The free plan starts with $50 in credits for 7 days. The Team plan is $29.99 a month per active user for 3,000 credits — every active user in the workspace is billed — and top-ups cost $10 per 1,000 credits. A five-person team pays about $150 a month before any overage. Lindy's pricing page lists larger credit tiers, and Enterprise is custom.",
+        "Lindy is model-agnostic — you pick the model for each task — and bills in credits. The free plan starts with $50 in credits for 7 days. The Team plan is $29.99 a month per active user for 3,000 credits — every active user in the workspace is billed — and top-ups cost $10 per 1,000 credits. A five-person team pays about $150 a month before any overage. Lindy's pricing page lists larger credit tiers, and Enterprise is custom.",
       better: "whilo",
     },
     {

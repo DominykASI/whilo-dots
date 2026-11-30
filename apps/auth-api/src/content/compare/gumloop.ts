@@ -17,7 +17,7 @@ export const GUMLOOP_COMPARISON: Comparison = {
     "You want your chats, files and company data to stay on your own computer.",
   ],
   rivalPlans:
-    "Gumloop bills in credits: a free plan with 2,000 credits, Solo at $37 a month for 10,000 credits, Team at $244 a month for 60,000 credits and 10 seats, and Enterprise custom. One credit is $0.005; models are billed at cost, orchestration adds an 8% fee, and compute costs 5 credits a minute.",
+    "Gumloop bills in credits on one Pro plan: $37 a month for 20,000 credits (7,400 at list price plus 12,600 bonus) with unlimited seats, and Enterprise custom. There is no free plan — new accounts get a 14-day free trial of Pro. One credit is $0.005; models are billed at cost, orchestration adds an 8% fee, and compute costs 5 credits a minute.",
   chooseRival: [
     "You want to design agents as visual flows and audit every step yourself.",
     "You want honest pass-through pricing: tokens and compute billed at cost, with no markup on the model.",
@@ -30,14 +30,14 @@ export const GUMLOOP_COMPARISON: Comparison = {
       topic: "Price and account",
       whilo: WHILO_TEXT.price,
       rival:
-        "Free with 2,000 credits, Solo $37 a month for 10,000 credits, Team $244 a month for 60,000 credits with 10 seats, Enterprise custom. Credits are $0.005 each, models pass through at cost, orchestration adds 8%, and compute costs 5 credits a minute.",
+        "Pro is $37 a month for 20,000 credits with unlimited seats; Enterprise is custom. There is no free plan — new accounts get a 14-day free trial. Credits are $0.005 each, models pass through at cost, orchestration adds 8%, and compute costs 5 credits a minute.",
     },
     {
       icon: "cpu",
       topic: "Models and plans",
       whilo: WHILO_TEXT.models,
       rival:
-        "Gumloop bills model tokens at cost with an 8% orchestration fee on top. You cannot bring a ChatGPT, Claude or other consumer plan; you pay through Gumloop's credits.",
+        "Gumloop bills model tokens at cost with an 8% orchestration fee on top. You cannot plug in a ChatGPT, Claude or other consumer plan; you pay through Gumloop's credits. Bring-your-own API keys are supported on paid plans.",
       better: "whilo",
     },
     {
@@ -87,7 +87,7 @@ export const GUMLOOP_COMPARISON: Comparison = {
       icon: "puzzle",
       topic: "Integrations",
       whilo: "Agents use MCP servers, plugins from the Whilo catalog, and the tools on the computer that runs them.",
-      rival: "Hundreds of integrations as flow nodes, plus MCP support.",
+      rival: "Integrations for popular apps as flow nodes, plus MCP support.",
       better: "rival",
     },
     {
@@ -135,7 +135,7 @@ export const GUMLOOP_COMPARISON: Comparison = {
       title: "Models and what you pay",
       whilo: WHILO_TEXT.plansSection,
       rival:
-        "Gumloop is honest about cost: model tokens pass through at cost, orchestration adds 8%, and credits are $0.005 each — Solo is $37 a month for 10,000 credits, Team $244 for 60,000. The catch is compute: browser and computer sessions bill 5 credits a minute, so long computer-use tasks get expensive fast, and you cannot use a consumer AI plan you already pay for.",
+        "Gumloop is honest about cost: model tokens pass through at cost, orchestration adds 8%, and credits are $0.005 each — Pro is $37 a month for 20,000 credits with unlimited seats. The catch is compute: browser and computer sessions bill 5 credits a minute, so long computer-use tasks get expensive fast, and you cannot use a consumer AI plan you already pay for.",
       better: "whilo",
     },
     {
@@ -176,7 +176,7 @@ export const GUMLOOP_COMPARISON: Comparison = {
     {
       question: "Is Gumloop cheaper than Whilo?",
       answer:
-        "Gumloop has a free plan and Solo at $37 a month, but compute bills per minute (5 credits) and orchestration adds 8%. Whilo is free for noncommercial use, and paid plans and credit packs start at $10 — its agents use the AI plans you already pay for, with computers included.",
+        "Gumloop Pro costs $37 a month and includes unlimited seats, but compute bills per minute (5 credits) and orchestration adds 8%; there is no free plan, only a 14-day free trial. Whilo is free for noncommercial use, and paid plans and credit packs start at $10 — its agents use the AI plans you already pay for, with computers included.",
     },
     {
       question: "Does Gumloop have ready-made marketing agents?",

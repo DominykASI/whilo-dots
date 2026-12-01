@@ -326,7 +326,7 @@ On failover, the entry name moves. With it move the bots (Slack, Telegram, Disco
 `ingress` sockets, and the hosts and clients whose tickets have no `signal` claim. A peer whose ticket
 names a machine stays on that machine, and needs a new ticket to move.
 
-`/metrics` shows `openbot_remote_signal_entry{signal="<SIGNAL_ID>"}`: 1 while this machine is the entry,
+`/metrics` shows `whilo_remote_signal_entry{signal="<SIGNAL_ID>"}`: 1 while this machine is the entry,
 0 when it is not. Without the entry rule the metric is absent. The health routes answer 200 on both machines.
 
 ## TURN relays
@@ -341,7 +341,7 @@ not allocate, because it is full or does not answer, gets no new peers until it 
 no relay allocates, Signal gives all of them. When a relay stops under a connected client, the client
 loses its path, opens a new Signal socket (`recoverPath` in `team-webrtc.ts`), gets the relay that
 Signal picks then, and restarts ICE. `/metrics` shows the last probe of each
-relay as `openbot_remote_turn_relay_available{host="<relay>"}`. `/health/turn` still reports only the
+relay as `whilo_remote_turn_relay_available{host="<relay>"}`. `/health/turn` still reports only the
 relay of `TURN_HOST`; the Signal on the machine of each other relay reports that relay.
 
 Each allocation uses one UDP port of the relay range (`min-port` to `max-port` in

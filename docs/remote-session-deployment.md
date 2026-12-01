@@ -135,7 +135,7 @@ restart ICE. Do it in a quiet hour, one machine at a time, and only with approva
    curl -s 127.0.0.1:9641/metrics | grep '^turn_total_allocations'
    ```
 
-   The allocations come back in a few minutes. Wait until `openbot_remote_turn_relay_available` is 1
+   The allocations come back in a few minutes. Wait until `whilo_remote_turn_relay_available` is 1
    for this relay on both Signals, then do the other machine.
 
 To roll back, tag `openbot-remote-coturn:before-<sha>` as `openbot-remote-coturn` and recreate coturn
@@ -179,7 +179,7 @@ second TURN relay (see [TURN relays](../remote/README.md#turn-relays)).
   `SIGNAL_PUBLIC_IPV4=65.109.88.58`. `REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1` comes from the production file;
   Docker ports skip ufw, so do not change it. Do not copy the production file over it.
 - The Discord, Telegram and Slack values are the same as on `sui-alexandria`. Only the entry machine
-  starts the bots; `openbot_remote_signal_entry` in `/metrics` is 1 there.
+  starts the bots; `whilo_remote_signal_entry` in `/metrics` is 1 there.
 
 - The IOTA node uses ports 8080 and 8081, so Signal listens on `127.0.0.1:8091`. Apache uses port 80.
 - Nginx uses `remote/nginx/signal.whilo.onerall.com.conf` with `signal2.whilo.onerall.com` added to `server_name`,
@@ -226,7 +226,7 @@ change, and each one needs its own approval.
    `SIGNAL_ENTRY_HOST=signal.whilo.onerall.com`. Give `signal2` the Discord, Telegram and Slack values of the
    production file: the entry rule starts the bots only on the entry machine.
 4. Deploy the same Signal commit to both machines and recreate only `remote-api`. Check
-   `openbot_remote_signal_entry` in `/metrics`: 1 on `sui-alexandria`, 0 on `signal2`.
+   `whilo_remote_signal_entry` in `/metrics`: 1 on `sui-alexandria`, 0 on `signal2`.
 5. Worker variables, after step 4:
    `REMOTE_SIGNAL_HOMES=a=wss://signal1.whilo.onerall.com/v1/signal,b=wss://signal2.whilo.onerall.com/v1/signal` and
    `REMOTE_AUTH_WEBHOOK_URLS=https://signal1.whilo.onerall.com/internal/auth-events,https://signal2.whilo.onerall.com/internal/auth-events`.
@@ -284,7 +284,7 @@ Failover drill (after approval): stop `remote-api` on `signal2`, check that a ho
 its clients connect on `signal1` within 1 minute, then start it again. Hosts stay on their new home
 until it fails, or until it is no longer near (see "Regional Signal machines"). Then do the same for `sui-alexandria` in a quiet hour, which also moves the entry:
 check that `dig signal.whilo.onerall.com` gives `65.109.88.58` within 3 minutes and that
-`openbot_remote_signal_entry` is 1 on `signal2`. To move the entry back, set the A record by hand.
+`whilo_remote_signal_entry` is 1 on `signal2`. To move the entry back, set the A record by hand.
 
 A host whose owner or admin chose a home in Server settings sends it as `preferredSignalHome`. It gets
 that home while the home answers, also when the home is far. When the chosen home stops, the host moves
@@ -338,7 +338,7 @@ Setup of each machine (Ubuntu 26.04):
 5. Nginx: the `signal2` vhost with `server_name signal.whilo.onerall.com signal-<home>.whilo.onerall.com` and
    `proxy_pass http://127.0.0.1:8081`, plus the `openbot-remote-nginx-reload` path and service units.
 6. Check `/health/ready`, `/health/live` (the commit) and `/health/turn` on `signal-<home>`, and
-   `openbot_remote_signal_entry` 0.
+   `whilo_remote_signal_entry` 0.
 7. Worker variables: add the home to `REMOTE_SIGNAL_HOMES` after `a` and `b`, its webhook URL to
    `REMOTE_AUTH_WEBHOOK_URLS`, and its place to `REMOTE_SIGNAL_HOME_LOCATIONS`, in one deploy.
 
@@ -385,7 +385,7 @@ keeps its one A record. Do these steps in this order, each with approval:
 
 1. Account service: deploy the Worker that answers `home` in `/v2/remote/route-wake`.
 2. Signal: stage the new commit and hand off one home at a time (`us`, `au`, `sg`, `b`), then the
-   entry `a` last. Check `/health/live` and the `openbot_remote_ingress_forwards_*` metrics on each.
+   entry `a` last. Check `/health/live` and the `whilo_remote_ingress_forwards_*` metrics on each.
 3. On each home, add `hooks.whilo.onerall.com` to `ACME_EXTRA_DOMAINS` (space-separated) in
    `/opt/openbot/remote/.env.production` and recreate the `acme` container. Check that the
    certificate names it:
@@ -432,7 +432,7 @@ entry. Do these steps in this order, each with approval:
    resumes with a token stays where it is until it asks again.
 5. Check the hosts on each home:
    `SELECT ingress_signal_home, COUNT(*) FROM remote_hosts WHERE ingress_signal_home IS NOT NULL GROUP BY 1`.
-   On each home, check `openbot_remote_ingress_forwards_*` and that webhooks get 2xx.
+   On each home, check `whilo_remote_ingress_forwards_*` and that webhooks get 2xx.
 
 Rollback:
 

@@ -264,8 +264,8 @@ function metric(text: string, name: string): number {
 async function forwardCounters(home: Home) {
   const text = await metrics(home);
   return {
-    forwarded: metric(text, 'openbot_remote_ingress_forwards_total{result="forwarded"}'),
-    received: metric(text, 'openbot_remote_ingress_forwards_received_total{result="accepted"}'),
+    forwarded: metric(text, 'whilo_remote_ingress_forwards_total{result="forwarded"}'),
+    received: metric(text, 'whilo_remote_ingress_forwards_received_total{result="accepted"}'),
   };
 }
 
@@ -274,7 +274,7 @@ async function waitForEntryState(home: Home, isEntry: boolean) {
     async () => {
       if (home.child.exitCode !== null) throw new Error(`Signal ${home.id} exited with code ${home.child.exitCode}.`);
       const text = await metrics(home).catch(() => "");
-      return metric(text, `openbot_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
+      return metric(text, `whilo_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
     },
     `Signal ${home.id} entry state ${isEntry}`,
     30_000,

@@ -125,18 +125,18 @@ Signal closed hosts with 1013 for about 5 minutes.
 
 - When the tag adds a Signal call to the account service, deploy the Worker first and check the
   route (step 2, "Account service"). Signal from before the Worker route uses the old single route.
-- Restart the entry home last: the home whose `/metrics` shows `openbot_remote_signal_entry` with
+- Restart the entry home last: the home whose `/metrics` shows `whilo_remote_signal_entry` with
   the value 1. The entry can move between homes. Restart the other homes in this order: `signal-sg`, `signal-au`,
   `signal-us`, `signal2`, `signal1`.
-- Before each restart, read `openbot_remote_peer_connections` and
-  `openbot_remote_auth_unavailable_total` from the local `/metrics` route of that home (health port
+- Before each restart, read `whilo_remote_peer_connections` and
+  `whilo_remote_auth_unavailable_total` from the local `/metrics` route of that home (health port
   9642, or 9643 when `remote-api-green` runs, `Authorization: Bearer $REMOTE_METRICS_TOKEN` read on
   the host). Print only the metric lines, never the token.
 - After each restart, go to the next home only when `/health/ready` succeeds, the gauge is again at
-  90% or more of the value before (or 5 minutes went by), and `openbot_remote_auth_unavailable_total`
+  90% or more of the value before (or 5 minutes went by), and `whilo_remote_auth_unavailable_total`
   stays 0. That counter grows when Signal closes a host with 1013 because the account service did
   not answer, or because the other slot did not answer a ticket claim. A new process starts the
-  counter at 0, so read it on the new slot. Report `openbot_remote_auth_unavailable_reasons_total`
+  counter at 0, so read it on the new slot. Report `whilo_remote_auth_unavailable_reasons_total`
   with it: `ticket` and `resume` are the account service, `sibling` is the other slot. If it grows,
   or the account Worker log shows D1 `7429` errors, stop and report. Do not restart the next home.
 
@@ -157,7 +157,7 @@ docker exec openbot-remote-remote-api-1 bun -e 'const r = await fetch("http://12
 
 The answer gives `hosts`, `waves` and `withoutCapability`. Each host renewal is a Worker call, so
 keep about 300 hosts per minute or less (the defaults above), and watch D1 as step 4 says. Wait
-until `openbot_remote_peer_connections` stops falling, then restart the home. The drain stays on
+until `whilo_remote_peer_connections` stops falling, then restart the home. The drain stays on
 until the restart: a host that connects to this home again gets go-away at once.
 
 ### Ingress backup in Nginx
@@ -232,7 +232,7 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
 - On a slots home, the script output shows `Handoff complete.`, the `After` sockets are near the
   `Before` sockets, and the new slot log shows `Whilo Signal joined the running process and took
   its state.` A log line `refused the state` or `could not read the recent auth events` means that
-  each peer was checked again in the account service; check `openbot_remote_auth_unavailable_total`.
+  each peer was checked again in the account service; check `whilo_remote_auth_unavailable_total`.
 - `curl --fail https://signal1.whilo.onerall.com/health/ready` succeeds (not `signal.whilo.onerall.com`: the entry name can point to `signal2`).
 - `curl --fail https://signal1.whilo.onerall.com/health/live` shows `commit` equal to the tag commit (tags
   from before this field show no `commit`; use the checksums then).
@@ -294,7 +294,7 @@ remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys
 ```
 
 Then check `/health/ready` on the public name of the home, the gauge and
-`openbot_remote_auth_unavailable_total` on port 9642, as in step 4. Keep the stopped `remote-api`
+`whilo_remote_auth_unavailable_total` on port 9642, as in step 4. Keep the stopped `remote-api`
 container until the first handoff on that home passes. To go back to the single layout, stop the
 running slot and start `remote-api`.
 

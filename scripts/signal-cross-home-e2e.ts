@@ -815,8 +815,8 @@ try {
 
   await check("go-away moves hosts and clients to the other home with no failed open", async () => {
     const failuresBefore =
-      (await metric(homeA, "openbot_remote_auth_failures_total")) +
-      (await metric(homeB, "openbot_remote_auth_failures_total"));
+      (await metric(homeA, "whilo_remote_auth_failures_total")) +
+      (await metric(homeB, "whilo_remote_auth_failures_total"));
     const capable = hosts.filter((host) => host.goAway && homeOf(host.url) === "b");
     const followers = clients.filter(
       (client) => client.goAway && !client.ended && capable.some((host) => host.hostId === client.hostId),
@@ -859,8 +859,8 @@ try {
       expect(onA.length > 0 && onA.every((entry) => entry.resumed), `peer-ready on a: ${JSON.stringify(onA)}`);
     }
     const failuresAfter =
-      (await metric(homeA, "openbot_remote_auth_failures_total")) +
-      (await metric(homeB, "openbot_remote_auth_failures_total"));
+      (await metric(homeA, "whilo_remote_auth_failures_total")) +
+      (await metric(homeB, "whilo_remote_auth_failures_total"));
     expect(failuresAfter === failuresBefore, `auth failures ${failuresBefore} -> ${failuresAfter}`);
     return `${JSON.stringify(summary)}; ${capable.length} hosts and ${followers.length} clients on a; failed opens 0; auth failures unchanged; kept peers resumed`;
   });

@@ -220,8 +220,8 @@ service gets no `home` and acts as before. An old Signal ignores `home`.
 provider reaches any home that answers. `signal.whilo.onerall.com` keeps its one A record and keeps
 working. See [the deploy steps](../remote-session-deployment.md#hooks-name).
 
-Metrics on the health port: `openbot_remote_ingress_forwards_total{result="forwarded"|"failed"}` and
-`openbot_remote_ingress_forwards_received_total{result="accepted"|"refused"}`.
+Metrics on the health port: `whilo_remote_ingress_forwards_total{result="forwarded"|"failed"}` and
+`whilo_remote_ingress_forwards_received_total{result="accepted"|"refused"}`.
 
 `bun run test:signal-ingress-any-home` starts two homes with a fake account service and checks the
 forward, the byte-for-byte body, the refused forwards, the single hop and the fallbacks.
@@ -308,7 +308,7 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
   the start is refused.
 - **Fallback.** The desktop drops its token on a 1003, 1008 or 1009 close and connects again at
   once with new route tickets, as before this change. The refusal counts in
-  `openbot_remote_auth_failures_total`. It also drops its token on a 1013 close, and when a resumed
+  `whilo_remote_auth_failures_total`. It also drops its token on a 1013 close, and when a resumed
   socket closes before it is online. Then it gets new route tickets after the backoff, so a home that
   is down or a host that moved to another home does not keep it on the old home.
 - **Checks that stay.** The route floors, auth epochs, revoked sessions and ended sessions apply to
@@ -321,8 +321,8 @@ cold start. It writes `.openbot-build/signal-ingress-resume/report.json`.
 
 Watch these on the health port of each slot. The counters start at 0 in a new process.
 
-- `openbot_remote_auth_unavailable_total`: the 1013 closes when the control plane does not answer.
-- `openbot_remote_auth_unavailable_reasons_total{reason}`: the same closes by cause. `ticket`: the
+- `whilo_remote_auth_unavailable_total`: the 1013 closes when the control plane does not answer.
+- `whilo_remote_auth_unavailable_reasons_total{reason}`: the same closes by cause. `ticket`: the
   account service did not confirm a ticket issued before the cutoff. `resume`: it did not confirm a
   resume token that is not trusted. `sibling`: the other process did not answer the ticket claim in
   2 s.

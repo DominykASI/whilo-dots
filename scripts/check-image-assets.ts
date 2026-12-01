@@ -7,8 +7,11 @@ const ALLOWED_DIRECTORIES = [
   "src/renderer/stories/assets/",
   "packages/ui/src/assets/",
   "apps/mobile/assets/",
+  // PWA icons and the offline page served from the mobile app's public dir.
+  "apps/mobile/public/",
   "apps/mobile/wear/src/main/res/",
   "apps/browser-extension/public/icons/",
+  // Public site files, news and guide art, and guide images.
   "apps/auth-api/public/",
   "apps/auth-api/content-art/",
   "apps/auth-api/src/content/guides/media/",

@@ -58,6 +58,8 @@ const LOCAL_RUNTIME_KEYS = [
   "FCM_SERVICE_ACCOUNT",
   "NEAR_INTENTS_PARTNER_KEY",
   "NEAR_INTENTS_AGENT_API_URL",
+  // A local development bearer token for `POST /v1/mail/transactional`. Other secrets stay unset.
+  "MAIL_RELAY_TOKEN",
 ] as const;
 
 const BOOLEAN_RUNTIME_KEYS = new Set<(typeof LOCAL_RUNTIME_KEYS)[number]>([

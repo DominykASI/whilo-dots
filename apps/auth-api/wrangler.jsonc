@@ -35,6 +35,9 @@
       "custom_domain": true
     }
   ],
+  // MAIL_RELAY_TOKEN is a secret, not a var: `wrangler secret put MAIL_RELAY_TOKEN` sets the bearer
+  // token of POST /v1/mail/transactional (the machine-to-machine mail relay). Without it, the route
+  // answers 503 mail_relay_unavailable.
   "secrets": {
     "required": [
       "EMAIL_SMTP_PASSWORD",

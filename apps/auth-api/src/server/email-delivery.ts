@@ -344,7 +344,7 @@ function withInboxReply(senders: EmailSenders, message: PreparedEmailMessage): P
   return { ...message, replyTo: senders.inbox };
 }
 
-function readSmtpConfig(bindings: EmailDeliveryBindings): SmtpEmailConfig | null {
+export function readSmtpConfig(bindings: EmailDeliveryBindings): SmtpEmailConfig | null {
   const values = {
     host: bindings.EMAIL_SMTP_HOST?.trim(),
     port: bindings.EMAIL_SMTP_PORT?.trim(),

@@ -49,6 +49,8 @@ export interface WorkerBindings {
   EMAIL_FALLBACK?: SendEmail;
   EMAIL_DELIVERY_WEBHOOK_URL?: string;
   EMAIL_DELIVERY_WEBHOOK_SECRET?: string;
+  /** The bearer token of `POST /v1/mail/transactional`. A secret; without it the route answers 503. */
+  MAIL_RELAY_TOKEN?: string;
   SKILLS_ADMIN_TOKEN?: string;
   MEDIA_GATEWAY?: Fetcher;
   NEAR_INTENTS_PARTNER_KEY?: string;

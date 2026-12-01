@@ -145,6 +145,7 @@ import { Route as V1FeedbackSimilarRouteImport } from './routes/v1/feedback/simi
 import { Route as V1FeedbackWithdrawRouteImport } from './routes/v1/feedback/withdraw'
 import { Route as V1GithubInstallationTokensRouteImport } from './routes/v1/github/installation-tokens'
 import { Route as V1GithubPublicRepositoriesRouteImport } from './routes/v1/github/public-repositories'
+import { Route as V1MailTransactionalRouteImport } from './routes/v1/mail/transactional'
 import { Route as V1MeActivityRouteImport } from './routes/v1/me/activity'
 import { Route as V1MeAnalyticsRouteImport } from './routes/v1/me/analytics'
 import { Route as V1MeAvatarRouteImport } from './routes/v1/me/avatar'
@@ -993,6 +994,11 @@ const V1GithubPublicRepositoriesRoute =
     path: '/v1/github/public-repositories',
     getParentRoute: () => rootRouteImport,
   } as any)
+const V1MailTransactionalRoute = V1MailTransactionalRouteImport.update({
+  id: '/v1/mail/transactional',
+  path: '/v1/mail/transactional',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const V1MeActivityRoute = V1MeActivityRouteImport.update({
   id: '/activity',
   path: '/activity',
@@ -1957,6 +1963,7 @@ export interface FileRoutesByFullPath {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/feedback': typeof V1FeedbackRouteWithChildren
+  '/v1/mail/transactional': typeof V1MailTransactionalRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/brand/': typeof BrandIndexRoute
   '/compare/': typeof CompareIndexRoute
@@ -2255,6 +2262,7 @@ export interface FileRoutesByTo {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/feedback': typeof V1FeedbackRouteWithChildren
+  '/v1/mail/transactional': typeof V1MailTransactionalRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/brand': typeof BrandIndexRoute
   '/compare': typeof CompareIndexRoute
@@ -2557,6 +2565,7 @@ export interface FileRoutesById {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/contact': typeof V1ContactRoute
   '/v1/feedback': typeof V1FeedbackRouteWithChildren
+  '/v1/mail/transactional': typeof V1MailTransactionalRoute
   '/v1/me': typeof V1MeRouteWithChildren
   '/_home/': typeof HomeIndexRoute
   '/brand/': typeof BrandIndexRoute
@@ -2858,6 +2867,7 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/contact'
     | '/v1/feedback'
+    | '/v1/mail/transactional'
     | '/v1/me'
     | '/brand/'
     | '/compare/'
@@ -3156,6 +3166,7 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/contact'
     | '/v1/feedback'
+    | '/v1/mail/transactional'
     | '/v1/me'
     | '/brand'
     | '/compare'
@@ -3457,6 +3468,7 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/contact'
     | '/v1/feedback'
+    | '/v1/mail/transactional'
     | '/v1/me'
     | '/_home/'
     | '/brand/'
@@ -3743,6 +3755,7 @@ export interface RootRouteChildren {
   SlackConnectRoute: typeof SlackConnectRoute
   V1ContactRoute: typeof V1ContactRoute
   V1FeedbackRoute: typeof V1FeedbackRouteWithChildren
+  V1MailTransactionalRoute: typeof V1MailTransactionalRoute
   V1MeRoute: typeof V1MeRouteWithChildren
   BrandIndexRoute: typeof BrandIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
@@ -4418,6 +4431,13 @@ declare module '@tanstack/solid-router' {
       path: '/v1/feedback'
       fullPath: '/v1/feedback'
       preLoaderRoute: typeof V1FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/mail/transactional': {
+      id: '/v1/mail/transactional'
+      path: '/v1/mail/transactional'
+      fullPath: '/v1/mail/transactional'
+      preLoaderRoute: typeof V1MailTransactionalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/me': {
@@ -6388,6 +6408,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlackConnectRoute: SlackConnectRoute,
   V1ContactRoute: V1ContactRoute,
   V1FeedbackRoute: V1FeedbackRouteWithChildren,
+  V1MailTransactionalRoute: V1MailTransactionalRoute,
   V1MeRoute: V1MeRouteWithChildren,
   BrandIndexRoute: BrandIndexRoute,
   CompareIndexRoute: CompareIndexRoute,

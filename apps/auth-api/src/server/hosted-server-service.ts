@@ -3006,7 +3006,18 @@ export class HostedServerService {
           .bind(providerError(error), dependencies.now(), row.server_id)
           .run(),
       );
-      return yield* error;
+      // Config/credential errors (401/403) or transport errors must surface as clean availability
+      // failures to the user, never as raw provider errors or 500s. A 404 keeps its type: the cron
+      // reads it to keep the error of a sandbox that boat deleted instead of starting it again.
+      if (error instanceof BoatApiError && error.status === 404) return yield* error;
+      if (error instanceof BoatApiError && (error.status === 401 || error.status === 403)) {
+        return yield* new HostedServerServiceError(403, "hosting_unavailable", "Hosted servers are not available.");
+      }
+      return yield* new HostedServerServiceError(
+        502,
+        "hosted_server_provider_failed",
+        "The hosting provider could not complete the request.",
+      );
     }
     if (row.observed_error === "provider_limit") {
       yield* hostedCall(() =>

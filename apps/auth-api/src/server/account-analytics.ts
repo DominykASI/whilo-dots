@@ -74,6 +74,7 @@ const HOSTED_SERVER_ACTIONS = [
   "plan_stopped",
   "renewed",
   "deleted",
+  "trial_started",
 ] as const;
 type HostedServerAction = (typeof HOSTED_SERVER_ACTIONS)[number];
 

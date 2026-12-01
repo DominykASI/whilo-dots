@@ -122,6 +122,10 @@ export interface HostedServerSummary {
   currency: BillingCurrency;
   state: HostedServerState;
   error: HostedServerError | null;
+  /** A trial server runs without a plan until `trialEndsAt`. Absent from an older account server. */
+  isTrial?: boolean;
+  /** Epoch milliseconds when the trial ends. Null or absent when the server has no trial. */
+  trialEndsAt?: number | null;
   createdAt: string;
   updatedAt: string;
   storageGb?: number;
@@ -134,6 +138,9 @@ export interface HostedServerStatus {
   state: HostedServerState;
   error: HostedServerError | null;
   sleeping: boolean;
+  /** A trial server, so the client can name its end differently from a paid plan's. */
+  isTrial?: boolean;
+  trialEndsAt?: number | null;
   restoring?: boolean;
 }
 
@@ -193,6 +200,8 @@ export function parseHostedServerSummary(value: unknown): HostedServerSummary | 
     currency: value.currency,
     state,
     error,
+    isTrial: value.isTrial === true,
+    trialEndsAt: parseTrialEndsAt(value.trialEndsAt),
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
     ...(isStorageGb(value.storageGb) ? { storageGb: value.storageGb } : {}),
@@ -203,6 +212,10 @@ export function parseHostedServerSummary(value: unknown): HostedServerSummary | 
 
 function isTimestamp(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+function parseTrialEndsAt(value: unknown): number | null {
+  return isTimestamp(value) ? value : null;
 }
 
 export function parseHostedServerStatus(value: unknown): HostedServerStatus | null {
@@ -223,6 +236,8 @@ export function parseHostedServerStatus(value: unknown): HostedServerStatus | nu
     state,
     error,
     sleeping: value.sleeping,
+    isTrial: value.isTrial === true,
+    trialEndsAt: parseTrialEndsAt(value.trialEndsAt),
     ...(value.restoring === true ? { restoring: true } : {}),
   };
 }

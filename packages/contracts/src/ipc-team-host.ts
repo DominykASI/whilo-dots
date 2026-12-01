@@ -106,9 +106,14 @@ export interface ServerSummary {
   hostedSleep?: HostedServerSleep | null;
   hostedIssue?: HostedServerIssue | null;
   hostedStart?: HostedServerStart | null;
+  /**
+   * A hosted trial server's end, in milliseconds since the epoch, while the trial runs. Local IPC
+   * metadata, from the account server's hosted server list. Absent or past: no countdown shows.
+   */
+  hostedTrialEndsAt?: number | null;
 }
 
-export type HostedServerIssue = "plan_ended" | "wake_failed" | "start_timeout";
+export type HostedServerIssue = "plan_ended" | "trial_ended" | "wake_failed" | "start_timeout";
 
 export type HostedServerStartStep = "machine" | "restore" | "openbot" | "provider_limit";
 

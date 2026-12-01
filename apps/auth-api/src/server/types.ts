@@ -137,9 +137,6 @@ export interface WorkerBindings {
 function isWorkerBindings(value: unknown): value is WorkerBindings {
   if (!isDynamicRecord(value)) return false;
   const database = value.DB;
-  const avatars = value.AVATARS;
-  const skills = value.SKILLS;
-  const sites = value.SITES;
   const marketplaceIngressRateLimiter = value.MARKETPLACE_INGRESS_RATE_LIMITER;
   const marketplaceMutationRateLimiter = value.MARKETPLACE_MUTATION_RATE_LIMITER;
   const marketplaceUploadRateLimiter = value.MARKETPLACE_UPLOAD_RATE_LIMITER;
@@ -148,18 +145,6 @@ function isWorkerBindings(value: unknown): value is WorkerBindings {
   if (
     !isDynamicRecord(database) ||
     !isFunction(database.prepare) ||
-    !isDynamicRecord(avatars) ||
-    !isFunction(avatars.get) ||
-    !isFunction(avatars.put) ||
-    !isFunction(avatars.delete) ||
-    !isDynamicRecord(skills) ||
-    !isFunction(skills.get) ||
-    !isFunction(skills.put) ||
-    !isFunction(skills.delete) ||
-    !isDynamicRecord(sites) ||
-    !isFunction(sites.get) ||
-    !isFunction(sites.put) ||
-    !isFunction(sites.delete) ||
     !isDynamicRecord(marketplaceIngressRateLimiter) ||
     !isFunction(marketplaceIngressRateLimiter.limit) ||
     !isDynamicRecord(marketplaceMutationRateLimiter) ||

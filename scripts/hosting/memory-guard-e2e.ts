@@ -122,9 +122,9 @@ async function runSteps(
   guardConfig: string,
   guardedSettings: readonly string[],
 ): Promise<LeakResult | undefined> {
-  const installed = await ssh(options.host, "test -e /opt/OpenBot && echo yes || echo no");
+  const installed = await ssh(options.host, "test -e /opt/Whilo && echo yes || echo no");
   if (installed.stdout.trim() !== "no") {
-    throw new Error("The host has OpenBot installed. Run this test only on a test machine.");
+    throw new Error("The host has Whilo installed. Run this test only on a test machine.");
   }
   await upload(options.host, "openbot-hosted-update", await readFile(join(HOSTING, "openbot-hosted-update"), "utf8"));
   await upload(options.host, "openbot-oomd.conf", guardConfig);

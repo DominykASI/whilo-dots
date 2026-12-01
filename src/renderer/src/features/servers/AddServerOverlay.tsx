@@ -50,8 +50,8 @@ import { hostedServerDefaultName } from "./hosted-server-name";
 
 type PlansEvent = DesktopAnalyticsProperties<"hosted_server_plans_action">;
 
-const PRIVACY_URL = "https://openbot.run/privacy";
-const TERMS_URL = "https://openbot.run/terms";
+const PRIVACY_URL = "https://whilo.onerall.com/privacy";
+const TERMS_URL = "https://whilo.onerall.com/terms";
 
 const SETUP_POLL_INTERVAL_MS = 3_000;
 const RAIL_ANSWER_WAIT_MS = 60_000;

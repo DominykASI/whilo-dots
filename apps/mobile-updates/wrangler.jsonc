@@ -7,7 +7,7 @@
   "preview_urls": false,
   "routes": [
     {
-      "pattern": "updates.openbot.run",
+      "pattern": "updates.whilo.onerall.com",
       "custom_domain": true
     }
   ],

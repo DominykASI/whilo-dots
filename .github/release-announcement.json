@@ -5,6 +5,6 @@
     "Let agents finish long requests: they keep going while each turn makes progress.",
     "Keep using a Claude Code chat when Claude Code loses its saved session.",
     "See your server list, profile and credits update on your other devices in about 1 second.",
-    "Use OpenBot on Windows with fewer freezes when agents start and stop."
+    "Use Whilo on Windows with fewer freezes when agents start and stop."
   ]
 }

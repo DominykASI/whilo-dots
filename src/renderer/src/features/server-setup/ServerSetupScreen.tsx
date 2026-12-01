@@ -15,9 +15,9 @@ import {
   text,
 } from "./server-setup-port";
 
-const APP_URL = "https://openbot.run/app";
-const PRODUCT_NAME = "OpenBot";
-const DEFAULT_SERVER_NAME = "OpenBot";
+const APP_URL = "https://whilo.onerall.com/app";
+const PRODUCT_NAME = "Whilo";
+const DEFAULT_SERVER_NAME = "Whilo";
 const STATUS_POLL_MS = 2_000;
 const ERROR_POLL_MS = 10_000;
 

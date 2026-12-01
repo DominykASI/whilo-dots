@@ -69,7 +69,7 @@ const recordedBootId = (userDataPath: string) =>
   decodeRestartRecord(JSON.parse(readFileSync(resolve(userDataPath, STUCK_SETUP_RESTART_FILE), "utf8"))).bootId;
 
 const unit = readFileSync(SERVICE_UNIT, "utf8");
-assert.match(unit, /^Restart=always$/m, "The hosted service does not start OpenBot again after it stops.");
+assert.match(unit, /^Restart=always$/m, "The hosted service does not start Whilo again after it stops.");
 
 const agentServiceWork = [
   "agent-turn",

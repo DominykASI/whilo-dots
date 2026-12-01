@@ -314,7 +314,7 @@ export function startClientBrowser(options: Options): ClientBrowserWorker {
     });
     try {
       if (!(await readSharingEnabled())) {
-        return fail("not-shared", "Tab sharing is turned off in the OpenBot extension settings.");
+        return fail("not-shared", "Tab sharing is turned off in the Whilo extension settings.");
       }
       const result = await runCommand(event.command, {
         groupId: await sharedGroupId(),

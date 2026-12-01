@@ -276,11 +276,11 @@ try {
       passed: false,
     };
     report.cases.push(result);
-    assert.equal(result.steerRequests, 1, `${mode}: OpenBot did not steer the message one time`);
+    assert.equal(result.steerRequests, 1, `${mode}: Whilo did not steer the message one time`);
     assert.equal(result.steeredUserMessages, 1, `${mode}: the message shows ${result.steeredUserMessages} times`);
     assert.equal(result.activeTurnId, null, `${mode}: a turn stays active`);
     if (mode === "taken") {
-      assert.equal(result.turnStarts.length, 1, `${mode}: OpenBot sent the read message again`);
+      assert.equal(result.turnStarts.length, 1, `${mode}: Whilo sent the read message again`);
       assert.ok(result.assistantTexts.includes("Both answered."), `${mode}: no answer`);
     } else {
       assert.equal(result.turnStarts.length, 2, `${mode}: no follow-up turn for the unread message`);

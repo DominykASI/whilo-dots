@@ -17,8 +17,8 @@ const chief = requireFixture(STORY_AGENTS[0], "Story agent 0");
 
 const tab: BrowserTab = {
   id: "tab-docs",
-  title: "OpenBot documentation",
-  url: "https://openbot.run/docs",
+  title: "Whilo documentation",
+  url: "https://whilo.onerall.com/docs",
   loading: false,
   ownerThreadId: "thread-chief",
   ownerAgentId: chief.id,
@@ -28,8 +28,8 @@ const tab: BrowserTab = {
 
 const tabs: BrowserTab[] = [
   tab,
-  { ...tab, id: "tab-changelog", title: "Changelog", url: "https://openbot.run/changelog" },
-  { ...tab, id: "tab-pricing", title: "Pricing", url: "https://openbot.run/pricing", loading: true },
+  { ...tab, id: "tab-changelog", title: "Changelog", url: "https://whilo.onerall.com/changelog" },
+  { ...tab, id: "tab-pricing", title: "Pricing", url: "https://whilo.onerall.com/pricing", loading: true },
   {
     ...tab,
     id: "tab-search",
@@ -59,8 +59,8 @@ const meta = {
     tabs,
     activeTab: tab,
     history: [
-      { url: "https://openbot.run/docs", title: "OpenBot documentation", visits: 3 },
-      { url: "https://openbot.run/docs/browser", title: "Browser · OpenBot documentation", visits: 1 },
+      { url: "https://whilo.onerall.com/docs", title: "Whilo documentation", visits: 3 },
+      { url: "https://whilo.onerall.com/docs/browser", title: "Browser · Whilo documentation", visits: 1 },
     ],
     canReopen: true,
     controlForTab: () => undefined,
@@ -193,7 +193,7 @@ export const AgentNeedsApproval: Story = {
             turnId: "turn-1",
             kind: "command",
             command: "curl -s https://trattoria-roma.example/api/slots > slots.json",
-            cwd: "~/OpenBot/Agents/chief",
+            cwd: "~/Whilo/Agents/chief",
             reason: "Save the free tables to a file in the workspace.",
             grantRoot: null,
             permissions: null,

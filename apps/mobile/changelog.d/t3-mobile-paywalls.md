@@ -6,6 +6,6 @@
 
 ### Changed
 
-- Settings › Billing shows your cloud server plan as a card with its price, status, server and renewal date, and a link to all cloud server plans. You change or cancel a plan in OpenBot on your computer.
+- Settings › Billing shows your cloud server plan as a card with its price, status, server and renewal date, and a link to all cloud server plans. You change or cancel a plan in Whilo on your computer.
 - Settings › Credits shows your balance and three rows: See credit packs, Move credits and Credits history. When you have more than one server, Move credits first asks for the server.
-- The Cloud server sheet has a new look. Your servers show their state with a colored dot, and the sheet tells you to use OpenBot on your computer to get a cloud server or change a plan.
+- The Cloud server sheet has a new look. Your servers show their state with a colored dot, and the sheet tells you to use Whilo on your computer to get a cloud server or change a plan.

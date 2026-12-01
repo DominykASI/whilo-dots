@@ -374,7 +374,7 @@ try {
   const refused = await web.evaluate(async () => {
     const response = await fetch("/api/browser/extension/code", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-OpenBot-Browser": "1" },
+      headers: { "Content-Type": "application/json", "X-Whilo-Browser": "1" },
       body: JSON.stringify({ extensionId: "not-an-extension", clientChallenge: "A".repeat(43) }),
     });
     const body = await response.json();
@@ -698,8 +698,8 @@ try {
   await shot(page, "6b-approval-card");
   await always.click();
   await shareFixture.waitForFunction(() => document.body.dataset.clicked !== undefined, null, { timeout: 180_000 });
-  const group = await waitFor(host.page, "the page is in the OpenBot group", fixtureGroup, (value) => value !== "null");
-  const inOpenBotGroup = JSON.parse(group).title === "OpenBot";
+  const group = await waitFor(host.page, "the page is in the Whilo group", fixtureGroup, (value) => value !== "null");
+  const inOpenBotGroup = JSON.parse(group).title === "Whilo";
   const site = new URL(xBase).origin;
   const siteStored = JSON.parse(await readStored(sitesKey))?.[site] === "always";
   await waitFor(
@@ -738,8 +738,8 @@ try {
   assert.ok(switchOnByDefault, "The sharing switch is off before any choice was saved.");
   assert.ok(turnedOff, "The sharing switch did not save off.");
   assert.ok(presenceAccepted, "The server did not accept the presence.");
-  assert.ok(ungroupedBeforeUse, "The page joined the OpenBot group before an agent used it.");
-  assert.ok(inOpenBotGroup, "The page that the agent used is not in the OpenBot group.");
+  assert.ok(ungroupedBeforeUse, "The page joined the Whilo group before an agent used it.");
+  assert.ok(inOpenBotGroup, "The page that the agent used is not in the Whilo group.");
   assert.ok(siteStored, "Always for this site did not store the site.");
   assert.ok(siteRevoked, "Remove did not forget the site.");
   await shareFixture.close();
@@ -767,7 +767,7 @@ try {
   async function writeReply() {
     await xPage.goto(`${xBase}/x-fixture/bob/status/2`);
     await replyBox.click();
-    await xPage.keyboard.type(`@OpenBot_ ${xQuestion}`);
+    await xPage.keyboard.type(`@Whilo_ ${xQuestion}`);
   }
   let unchangedWithoutAgent: boolean | null = null;
   if (!(await xAgent())) {
@@ -843,7 +843,7 @@ try {
     sent.text.includes("my uncle, a cardiologist") &&
     sent.text.includes("@bob") &&
     sent.text.includes("https://pbs.twimg.com/media/egg.jpg") &&
-    !sent.text.includes("@OpenBot_");
+    !sent.text.includes("@Whilo_");
   const otherReplyLeftOut = !sent.text.includes("Carol thinks");
   const postedAtOnce = posted.text.includes(xQuestion) && posted.at - clickedAt < 5_000;
   const outboxKey = "openbot.x-outbox.v1";
@@ -873,7 +873,7 @@ try {
   );
   await xPage.goto(`${xBase}${X_REDESIGN_PATH}`);
   await xPage.locator("textarea").click();
-  await xPage.keyboard.type(`@OpenBot_ ${redesignQuestion}`);
+  await xPage.keyboard.type(`@Whilo_ ${redesignQuestion}`);
   const redesignReply = xPage.locator('button.bg-btn-primary[data-openbot-x="armed"]');
   await redesignReply.waitFor({ timeout: 60_000 });
   await shot(xPage, "8a-x-redesign-armed");
@@ -910,7 +910,7 @@ try {
     !redesignSent.text.includes(`${X_REDESIGN_PATH}/photo`) &&
     redesignSent.text.includes("https://pbs.twimg.com/media/coffee.jpg") &&
     !redesignSent.text.includes("Erin thinks") &&
-    !redesignSent.text.includes("@OpenBot_");
+    !redesignSent.text.includes("@Whilo_");
   report.x = { ...report.x, redesign: { posted: redesignPosted, messageComplete: redesignMessageComplete } };
   assert.ok(redesignPosted, "The redesigned page did not post the reply.");
   assert.ok(

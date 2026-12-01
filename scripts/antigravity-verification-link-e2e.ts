@@ -224,7 +224,7 @@ async function runCase(name: string, text: string, expectedMessage = VERIFY_MESS
   report.cases.push(result);
   assert.equal(status, "failed", `${name}: the message fails`);
   assert.ok(result.error?.message.includes(expectedMessage), `${name}: the error says "${expectedMessage}"`);
-  assert.equal(result.googleRequests, 0, `${name}: OpenBot sends nothing to Google`);
+  assert.equal(result.googleRequests, 0, `${name}: Whilo sends nothing to Google`);
   return result;
 }
 

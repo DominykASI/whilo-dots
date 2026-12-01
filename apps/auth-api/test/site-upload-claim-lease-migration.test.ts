@@ -35,8 +35,8 @@ function seeded(): DatabaseSync {
     INSERT INTO users(id, identity_key, email, name, avatar_url, created_at, updated_at)
     VALUES ('user-1', 'email:one@example.test', 'one@example.test', 'One', NULL, 1, 1);
     INSERT INTO hosted_sites(id, user_id, hostname, title, description, framework, spa_fallback, status, created_at, updated_at)
-    VALUES ('site-active', 'user-1', 'planner.openbot.site', 'Planner', 'A planner.', 'vanilla', 0, 'active', 1, 1),
-           ('site-new', 'user-1', 'notes.openbot.site', 'Notes', 'Notes.', 'vanilla', 0, 'uploading', 1, 1);
+    VALUES ('site-active', 'user-1', 'planner.whilo.site', 'Planner', 'A planner.', 'vanilla', 0, 'active', 1, 1),
+           ('site-new', 'user-1', 'notes.whilo.site', 'Notes', 'Notes.', 'vanilla', 0, 'uploading', 1, 1);
   `);
   insertDeploymentAsOldWorker(database, "deployment-live", "site-active", "active");
   insertDeploymentAsOldWorker(database, "deployment-replace", "site-active", "uploading");

@@ -306,7 +306,7 @@ function ticketRequest(client: Client, token: string | null, body: unknown = { c
       : {
           "Content-Type": "application/json",
           Origin: API,
-          "X-OpenBot-Browser": "1",
+          "X-Whilo-Browser": "1",
           ...(token ? { Cookie: `__Host-openbot-web=${token}` } : {}),
         };
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });

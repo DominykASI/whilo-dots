@@ -2,7 +2,7 @@ import { sourceText, sourceTextValues } from "@openbot/i18n/source";
 import { CANCEL_TEXT, chatFailureReason } from "../messaging-types";
 
 const OLD_SPACER = /\n⠀{8,}\s*$/u;
-const OLD_QUEUED = "Waiting: OpenBot is working on another request. The answer comes here.";
+const OLD_QUEUED = "Waiting: Whilo is working on another request. The answer comes here.";
 const NAMED_POSTS = ["status.messaging.delegatedTo", "status.messaging.delegatedToBusy"] as const;
 const SELF_CHAT_SPAN_MS = 10_000;
 const SELF_CHAT_LIMITS = [

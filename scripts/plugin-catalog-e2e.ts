@@ -68,13 +68,13 @@ function pluginSource(slug: string, server: PluginSourceServer): PluginSourceFil
     tagline: "Added after the release",
     description: "A plugin that the catalog adds after the client release.",
     category: "productivity",
-    creatorName: "OpenBot",
+    creatorName: "Whilo",
     iconUrl: null,
     version: "1.0.0",
     prompts: [{ id: "prompt-try", text: "Try the new app." }],
     apps: [{ id: `app-${slug}`, name: `E2E ${slug}`, description: "The new app.", iconUrl: null, server }],
     skills: [],
-    websiteUrl: "https://openbot.run",
+    websiteUrl: "https://whilo.onerall.com",
     privacyPolicyUrl: null,
     termsUrl: null,
   };
@@ -161,7 +161,7 @@ async function main(): Promise<void> {
   );
   try {
     await check("the released Worker catalog decodes with no dropped entry", async () => {
-      const response = pluginCatalogResponse(new Request(`https://openbot.run${PLUGIN_CATALOG_PATH}`));
+      const response = pluginCatalogResponse(new Request(`https://whilo.onerall.com${PLUGIN_CATALOG_PATH}`));
       assert.equal(response.status, 200);
       assert.ok(response.headers.get("ETag"));
       const catalog = decodePluginCatalog(await response.json());

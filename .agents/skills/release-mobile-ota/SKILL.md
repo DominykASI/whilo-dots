@@ -1,12 +1,12 @@
 ---
 name: release-mobile-ota
-description: Deliver an over-the-air (OTA) update of the OpenBot mobile app with caution. Audit the commits since the store builds, write and merge the release notes so the update banner shows the changes, dry-run, publish, and check the live update server. Use when asked to ship, publish, release or deliver a mobile OTA update, or to send main to the phones without a store build.
+description: Deliver an over-the-air (OTA) update of the Whilo mobile app with caution. Audit the commits since the store builds, write and merge the release notes so the update banner shows the changes, dry-run, publish, and check the live update server. Use when asked to ship, publish, release or deliver a mobile OTA update, or to send main to the phones without a store build.
 ---
 
 # Release a mobile OTA update
 
 An OTA update sends a new JavaScript bundle to the phones of a store build, through
-`apps/mobile-updates` at `https://updates.openbot.run`. There is no store review. A bad update
+`apps/mobile-updates` at `https://updates.whilo.onerall.com`. There is no store review. A bad update
 reaches each phone at its next cold start. Read
 [the OTA section of the mobile README](../../../apps/mobile/README.md#over-the-air-updates) first.
 
@@ -99,7 +99,7 @@ Use a subagent per area when the range is large. Check the evidence in each repo
 7. Confirm that the notes are live, for each platform:
 
    ```bash
-   curl -s "https://openbot.run/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
+   curl -s "https://whilo.onerall.com/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
    ```
 
    The new version must be in the list.

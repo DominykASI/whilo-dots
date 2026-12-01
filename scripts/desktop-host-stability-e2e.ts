@@ -205,8 +205,8 @@ try {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "OpenBot-Protocol-Version": "10",
-          "OpenBot-App-Version": "1.0.0",
+          "Whilo-Protocol-Version": "10",
+          "Whilo-App-Version": "1.0.0",
           ...headers,
         },
         body: JSON.stringify(body),
@@ -286,25 +286,25 @@ try {
   checks.push({ name: "TeamApiServer rate limits, lockout preservation, and overflow", status: "pass" });
 
   const zipDir = join(root, "zip");
-  const source = join(zipDir, "OpenBot Backup");
+  const source = join(zipDir, "Whilo Backup");
   mkdirSync(join(source, "attachments"), { recursive: true });
   writeFileSync(join(source, "openbot-data.json"), '{"schemaVersion":4}\n', "utf8");
   writeFileSync(join(source, "attachments", "note.txt"), "hello backup", "utf8");
   const archivePath = join(zipDir, "backup.zip");
-  await writeDirectoryZip(source, archivePath, "OpenBot Backup");
+  await writeDirectoryZip(source, archivePath, "Whilo Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
   assert.deepEqual(Object.keys(entries).sort(), [
-    "OpenBot Backup/attachments/note.txt",
-    "OpenBot Backup/openbot-data.json",
+    "Whilo Backup/attachments/note.txt",
+    "Whilo Backup/openbot-data.json",
   ]);
-  assert.equal(strFromU8(entries["OpenBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
+  assert.equal(strFromU8(entries["Whilo Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));
   }
   const limitPath = join(zipDir, "limit.zip");
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "Whilo Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
   assert.equal(existsSync(limitPath), false);
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "Whilo Backup", { maxBytes: 5 }), /ZIP32 size limit/);
   assert.equal(existsSync(limitPath), false);
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 

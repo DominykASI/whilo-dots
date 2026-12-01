@@ -1,6 +1,6 @@
 ---
 name: release-extension-safely
-description: Audit a pending OpenBot Chrome extension release for hazards before a release tag sends it to the Chrome Web Store, and run the Release browser extension workflow by hand when the automatic run stopped. Use when asked to release, publish, upload or submit the browser extension, to make the Chrome Web Store zip, or to check whether an extension change is safe to ship.
+description: Audit a pending Whilo Chrome extension release for hazards before a release tag sends it to the Chrome Web Store, and run the Release browser extension workflow by hand when the automatic run stopped. Use when asked to release, publish, upload or submit the browser extension, to make the Chrome Web Store zip, or to check whether an extension change is safe to ship.
 ---
 
 # Release the extension safely
@@ -114,7 +114,7 @@ Always triggered.
   find apps/browser-extension/dist -name '*.map' | wc -l
   ```
 
-  Stop if `name` is `OpenBot (Dev)`, if any URL has `localhost` or `127.0.0.1`, or if a `.map` file
+  Stop if `name` is `Whilo (Dev)`, if any URL has `localhost` or `127.0.0.1`, or if a `.map` file
   exists. Switch back to the original branch when you are done.
 
 ### B. Permissions and match patterns
@@ -179,7 +179,7 @@ Triggered by `packages/contracts/src/team-protocol/`, `packages/team-client/`,
   The list must have `/v1/mobile-auth/session` and `/v2/remote/hosts/` routes. Run it on `v<last>`
   too, and compare. For each route that is new in the range, put `x` in place of each `${...}` part
   and check that production has it now:
-  `curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS https://api.openbot.run<route>`. A `404` is a
+  `curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS https://api.whilo.onerall.com<route>`. A `404` is a
   **stop**: deploy the account service first. Do not deploy it from this skill.
 
 ### E. Store policy and privacy

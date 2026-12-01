@@ -1,11 +1,11 @@
 Pod::Spec.new do |s|
   s.name           = 'OpenBotComposerPaste'
   s.version        = '1.0.0'
-  s.summary        = 'File paste for the OpenBot chat composer'
+  s.summary        = 'File paste for the Whilo chat composer'
   s.description    = 'Gives photos, videos and other files pasted in the chat composer to JavaScript as files.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
-  s.homepage       = 'https://openbot.run'
+  s.author         = 'Whilo'
+  s.homepage       = 'https://whilo.onerall.com'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
   s.source         = { git: '' }

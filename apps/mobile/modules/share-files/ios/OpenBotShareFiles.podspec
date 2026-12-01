@@ -4,8 +4,8 @@ Pod::Spec.new do |s|
   s.summary        = 'Share many files at once'
   s.description    = 'Opens one share sheet with all the images of a chat gallery.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
-  s.homepage       = 'https://openbot.run'
+  s.author         = 'Whilo'
+  s.homepage       = 'https://whilo.onerall.com'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
   s.source         = { git: '' }

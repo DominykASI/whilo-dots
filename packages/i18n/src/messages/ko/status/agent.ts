@@ -47,7 +47,7 @@ export const messages = {
   "status.agent.sendIdea": "공개 GitHub 이슈가 됩니다. 이름은 표시되지 않습니다.",
   "status.agent.feedbackRecentErrors": "채팅의 최근 오류:",
   "status.agent.feedbackSameAs": "이슈 #{issue}에 추가됩니다",
-  "status.agent.feedbackSent": "OpenBot 팀에 보냄: {title}",
+  "status.agent.feedbackSent": "Whilo 팀에 보냄: {title}",
   "status.agent.feedbackWithdrawn": "GitHub에서 삭제함: {title}",
   "status.agent.feedbackWithdrawCommand": "GitHub에서 보고서 #{issue} 삭제",
   "status.agent.feedbackWithdrawReason":
@@ -65,7 +65,7 @@ export const messages = {
   "status.agent.browserProfileShared":
     "{agents}을(를) 공유 브라우저 프로필로 옮깁니다. 그 프로필의 로그인 정보와 쿠키를 사용하게 됩니다. 열린 탭은 닫힙니다.",
   "status.agent.browserProfileOwn": "{agents}에게 각자 전용 브라우저 프로필을 줍니다. 열린 탭은 닫힙니다.",
-  "status.agent.feedbackSending": "피드백을 OpenBot 팀에 보내는 중…",
+  "status.agent.feedbackSending": "피드백을 Whilo 팀에 보내는 중…",
   "status.agent.workflowDelete":
     "워크플로 {title}을(를) 실행 기록 및 버전과 함께 삭제합니다. 진행 중인 단계는 중지됩니다.",
   "status.agent.deleteAgents": "{agents}을(를) 채팅 및 파일과 함께 삭제합니다. 되돌릴 수 없습니다.",
@@ -79,7 +79,7 @@ export const messages = {
   "status.agent.nearPaymentUncertain": "확인 안 됨: {domain}에 {amount}: {reason}",
   "status.agent.nearSummaryCreate":
     "모든 에이전트가 하루 최대 {amount} USD까지 결제할 수 있습니다. 나중에 OpenBot에서 변경할 수 있습니다.",
-  "status.agent.nearSummaryGrant": "이 OpenBot 앱이 {days}일 동안 내 규칙 범위 안에서 지갑으로 결제하도록 허용합니다.",
+  "status.agent.nearSummaryGrant": "이 Whilo 앱이 {days}일 동안 내 규칙 범위 안에서 지갑으로 결제하도록 허용합니다.",
   "status.agent.nearSummaryBudget": "지갑의 일일 예산을 {amount} USD로 변경합니다.",
   "status.agent.nearSummaryAutoPay":
     "결제 규칙이 허용하면 OpenBot이 내 서명 없이 결제하도록 허용합니다. 다른 결제는 계속 채팅에서 확인을 요청합니다.",

@@ -16,22 +16,22 @@ const filePreview = (
 
 const MARKDOWN = `# Release notes
 
-OpenBot keeps workspaces, conversations, and attachments on **your** computer.
+Whilo keeps workspaces, conversations, and attachments on **your** computer.
 
 ## What is new
 
 - A file preview panel for markdown, text, images, and PDFs
 - Resizable panels that remember their width
-- Links that open in the embedded browser: [openbot.run](https://openbot.run)
+- Links that open in the embedded browser: [whilo.onerall.com](https://whilo.onerall.com)
 
 ## Configuration
 
-Set the provider in \`~/OpenBot/config.json\`:
+Set the provider in \`~/Whilo/config.json\`:
 
 \`\`\`json
 {
   "provider": "claude-code",
-  "workspace": "~/OpenBot/Agents"
+  "workspace": "~/Whilo/Agents"
 }
 \`\`\`
 
@@ -84,7 +84,7 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width
 `;
 
 const buildPdf = () => {
-  const stream = "BT /F1 18 Tf 24 150 Td (OpenBot file preview) Tj ET";
+  const stream = "BT /F1 18 Tf 24 150 Td (Whilo file preview) Tj ET";
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",

@@ -306,7 +306,7 @@ async function checkRecovery(label: string, agentId: string, lost: string) {
   const replacement = activeSession(agentId);
   check(`${label}: the message after the lost session completes`, first.status === "completed", first);
   check(
-    `${label}: OpenBot tried to resume the lost session once`,
+    `${label}: Whilo tried to resume the lost session once`,
     firstSpawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns: firstSpawns },
   );

@@ -10,7 +10,7 @@ const SESSION_CHANGES_STALE_MS = 60_000;
 export const SESSION_CHANGES_RETENTION_MS = 60 * 60_000;
 
 const CACHE_NAME = "auth-sessions";
-const CACHE_ORIGIN = "https://openbot.run";
+const CACHE_ORIGIN = "https://whilo.onerall.com";
 const ENTRY_PATH = "/__openbot/auth-session/v1/";
 const CHANGES_PATH = "/__openbot/auth-session-changes/v2";
 const MEMO_LIMIT = 5_000;

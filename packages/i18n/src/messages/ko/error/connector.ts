@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/connector";
 
 export const messages = {
-  "error.connector.githubUnavailable": "이 OpenBot 빌드에는 GitHub App이 없어요.",
+  "error.connector.githubUnavailable": "이 Whilo 빌드에는 GitHub App이 없어요.",
   "error.connector.githubDenied": "GitHub 로그인이 거부됐어요.",
   "error.connector.githubCodeExpired": "GitHub 코드가 만료됐어요. GitHub를 다시 연결해 주세요.",
   "error.connector.githubDeviceFlowDisabled": "이 GitHub App은 기기 로그인을 허용하지 않아요.",
@@ -16,7 +16,7 @@ export const messages = {
   "error.connector.githubFileTooLarge": "GitHub 연결 파일이 너무 커요.",
   "error.connector.nearSignIn": "암호화폐 지갑을 사용하려면 OpenBot에 로그인하세요.",
   "error.connector.nearServiceUnavailable": "암호화폐 지갑 서비스를 사용할 수 없어요. 나중에 다시 시도해 주세요.",
-  "error.connector.nearWalletNotFound": "이 지갑은 이 OpenBot 계정이나 서버의 지갑이 아니에요.",
+  "error.connector.nearWalletNotFound": "이 지갑은 이 Whilo 계정이나 서버의 지갑이 아니에요.",
   "error.connector.nearWalletLimit": "오늘 새로 만든 지갑이 너무 많아요. 내일 다시 시도해 주세요.",
   "error.connector.nearProviderBusy": "지금은 NEAR Intents가 응답하지 않아요. 몇 분 후에 다시 시도해 주세요.",
   "error.connector.nearNoWallet": "설정된 암호화폐 지갑이 없어요. 서버 설정 > Vault > 암호화폐에서 설정하세요.",
@@ -107,5 +107,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "Proton Pass 연결 파일을 읽을 수 없습니다.",
   "error.connector.protonPassSignInTimeout": "Proton 로그인이 너무 오래 걸렸습니다. 다시 연결하세요.",
   "error.connector.protonPassSetupFailed":
-    "Proton Pass에서 Shared with OpenBot 보관함이나 해당 액세스 키를 만들지 못했습니다. 다시 연결하세요.",
+    "Proton Pass에서 Shared with Whilo 보관함이나 해당 액세스 키를 만들지 못했습니다. 다시 연결하세요.",
 } as const satisfies PartialTranslation<typeof source>;

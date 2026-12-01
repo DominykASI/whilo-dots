@@ -2,7 +2,7 @@ import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { Effect } from "effect";
 
 const CACHE_NAME = "skill-previews";
-const CACHE_ORIGIN = "https://openbot.run";
+const CACHE_ORIGIN = "https://whilo.onerall.com";
 const ENTRY_PATH = "/__openbot/skill-preview/v1/";
 const STORED_CACHE_CONTROL = "public, max-age=604800";
 const MEMO_LIMIT = 200;

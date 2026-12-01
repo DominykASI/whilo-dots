@@ -40,7 +40,7 @@ const LARGE_STATE_HOSTS = 1_000;
 const LARGE_STATE_ADMIT_BATCH = 50;
 const EVENT_LOOP_DELAY_LIMIT_MS = 1_000;
 const HUNG_OLD_EXTRA_PAUSE_MS = 3_000;
-const HANDOFF_TOKEN_HEADER = "OpenBot-Handoff-Token";
+const HANDOFF_TOKEN_HEADER = "Whilo-Handoff-Token";
 const SIGNAL_ID = "a";
 const HOSTS = 3;
 const WEBHOOK_HOST_ID = "host-handoff-webhook";
@@ -702,8 +702,8 @@ async function postAuthEvent(event: RemoteAuthEvent) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "Whilo-Timestamp": timestamp,
+      "Whilo-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });

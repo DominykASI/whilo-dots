@@ -197,14 +197,14 @@ on the entry: one event can name many hosts.
    and one for all addresses. The local path uses the same cached answer, so it asks again only to
    wake a sleeping host.
 3. When the home is another home, Signal sends the request body unchanged over HTTPS to it, with
-   only the provider signature headers and four forward headers: `OpenBot-Signal-Forward-Time`,
+   only the provider signature headers and four forward headers: `Whilo-Signal-Forward-Time`,
    `-Address` (the sender address, for the rate limits), `-Home` (the `SIGNAL_ID` of the target, or
    `@entry`) and `-Signature`. The signature is an HMAC-SHA256 over the time, the method, the path,
    the address, the target home and the SHA-256 of the body, with a
    key derived from `REMOTE_SESSION_SECRET` (`openbot-signal-ingress-forward-key-v1`). The deadline is
    10 s. Signal relays the status, `Content-Type` and the body (at most 64 KiB) of the answer.
 4. The target refuses a bad signature, or a time more than 60 s from its clock, with 401 and
-   `OpenBot-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
+   `Whilo-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
    sender address, and never forwards it again. When no socket on the target holds the route and the
    target is not the home that the forward names (for example, the entry moved and the DNS cache of
    the sender is old), the target also refuses it, so the provider gets 503 and tries again.
@@ -216,8 +216,8 @@ Forwarded requests that the target accepted reach the local path of the target, 
 a Slack or Telegram event for a sleeping host as the entry does. A new Signal with an old account
 service gets no `home` and acts as before. An old Signal ignores `home`.
 
-`hooks.openbot.run` has one A record for each home (`remote/nginx/hooks.openbot.run.conf`), so a
-provider reaches any home that answers. `signal.openbot.run` keeps its one A record and keeps
+`hooks.whilo.onerall.com` has one A record for each home (`remote/nginx/hooks.whilo.onerall.com.conf`), so a
+provider reaches any home that answers. `signal.whilo.onerall.com` keeps its one A record and keeps
 working. See [the deploy steps](../remote-session-deployment.md#hooks-name).
 
 Metrics on the health port: `openbot_remote_ingress_forwards_total{result="forwarded"|"failed"}` and

@@ -38,7 +38,7 @@ const NOW_MS = Date.parse(NOW);
 if (Number.isNaN(NOW_MS)) throw new Error(`--now: "${NOW}" is not a time.`);
 const IN_ACTIONS = process.env.GITHUB_ACTIONS === "true";
 
-const SITE_URL = "https://status.openbot.run";
+const SITE_URL = "https://status.whilo.onerall.com";
 const TIMEOUT_MS = 10_000;
 const RETRY_MINUTES = [5, 10, 20, 40, 80, 160, 320] as const;
 const MAX_ATTEMPTS = RETRY_MINUTES.length + 1;
@@ -341,7 +341,7 @@ function message(event: WebhookEvent): { headline: string; lines: string[]; link
       link: SITE_URL,
     };
   }
-  return { headline: "Test event from the OpenBot status page", lines: ["The webhook works."], link: SITE_URL };
+  return { headline: "Test event from the Whilo status page", lines: ["The webhook works."], link: SITE_URL };
 }
 
 const slackText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

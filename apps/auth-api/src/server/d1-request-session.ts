@@ -194,7 +194,7 @@ function withBookmark(request: Request, response: Response, bookmark: D1SessionB
 function sentByAccountClient(request: Request): boolean {
   return (
     request.headers.has("Authorization") ||
-    request.headers.has("X-OpenBot-Browser") ||
+    request.headers.has("X-Whilo-Browser") ||
     request.headers.has(ACCOUNT_BOOKMARK_HEADER)
   );
 }

@@ -3,21 +3,21 @@ id: __APP_ID__
 storage:
   dataRoot: data
 category: ai
-name: OpenBot
+name: Whilo
 version: "__VERSION__"
 tagline: A server for your AI agents
-icon: https://openbot.run/icon-512x512.png
+icon: https://whilo.onerall.com/icon-512x512.png
 description: >-
-  OpenBot runs your AI agents on your Umbrel. Each agent has its own workspace, conversation and
+  Whilo runs your AI agents on your Umbrel. Each agent has its own workspace, conversation and
   memory, and keeps working when your computer is off.
 
 
-  After the install, open the app and sign in with your OpenBot account. Then use the server from the
-  OpenBot desktop app, the OpenBot phone app or openbot.run/app with the same account, and connect a
+  After the install, open the app and sign in with your Whilo account. Then use the server from the
+  Whilo desktop app, the Whilo phone app or whilo.onerall.com/app with the same account, and connect a
   provider such as Claude Code or Codex.
 
 
-  Your conversations, files and agent workspaces stay on your Umbrel. OpenBot connects out to the
+  Your conversations, files and agent workspaces stay on your Umbrel. Whilo connects out to the
   account service, to the providers that you connect, and to the relay that lets your devices
   reach the server.
 
@@ -32,10 +32,10 @@ description: >-
 releaseNotes: ""
 
 developer: Synthetify Labs
-website: https://openbot.run
+website: https://whilo.onerall.com
 dependencies: []
-repo: https://github.com/nightly-labs/openbot
-support: https://github.com/nightly-labs/openbot/issues
+repo: https://github.com/DominykASI/whilo-dots
+support: https://github.com/DominykASI/whilo-dots/issues
 
 port: 4180
 gallery: []

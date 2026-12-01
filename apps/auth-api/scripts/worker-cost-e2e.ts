@@ -393,7 +393,7 @@ async function call(worker: Worker, path: string, init: CallInit = {}): Promise<
   if (init.body) headers.set("Content-Type", "application/json");
   if (init.auth === "browser") {
     headers.set("Origin", worker.origin);
-    headers.set("X-OpenBot-Browser", "1");
+    headers.set("X-Whilo-Browser", "1");
     headers.set("Sec-Fetch-Site", "same-origin");
     if (init.token) headers.set("Cookie", `__Host-openbot-web=${init.token}`);
   } else if (init.auth === "bearer" && init.token) {

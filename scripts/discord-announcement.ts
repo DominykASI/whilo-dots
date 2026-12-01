@@ -74,8 +74,8 @@ export async function postAnnouncement(
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        username: "OpenBot",
-        avatar_url: "https://openbot.run/icon-512x512.png",
+        username: "Whilo",
+        avatar_url: "https://whilo.onerall.com/icon-512x512.png",
         content,
         allowed_mentions: allowedMentions,
       }),

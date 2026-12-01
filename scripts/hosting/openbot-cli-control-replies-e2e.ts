@@ -112,7 +112,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
   writeFileSync(inheritingApp, INHERITING_APP);
   copyWithLines("openbot", cli, { "SOCKET=/run/openbot/control.sock": `SOCKET=${socket}` });
   copyWithLines("openbot-hosted-update", join(base, "openbot-hosted-update"), {
-    "INSTALL=/opt/OpenBot": `INSTALL=${install}`,
+    "INSTALL=/opt/Whilo": `INSTALL=${install}`,
   });
   const path = `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`;
   const children: { kill(signal: NodeJS.Signals): void }[] = [];
@@ -149,11 +149,11 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
     results.push({ ...expected, actual: { stdout, stderr, exitCode, commandRan: existsSync(marker) } });
   };
   const injection = `UNIT[$(touch ${marker})]`;
-  const refused = "A program that is not OpenBot holds the control socket, so this command stops.";
+  const refused = "A program that is not Whilo holds the control socket, so this command stops.";
   try {
     const real = await start(app, [fakeApp, socket, "Real server"]);
     await check({
-      name: "root: the oldest OpenBot process of the service holds the socket",
+      name: "root: the oldest Whilo process of the service holds the socket",
       exitCode: 0,
       stdout: ["Server: Real server (online)", "Memory: 1024 MiB free of 2048 MiB (ok)"],
       stderr: [],
@@ -161,7 +161,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
     });
     const helper = await start(app, ["-e", IDLE_APP]);
     await check({
-      name: "root: a younger OpenBot process that does not listen changes nothing",
+      name: "root: a younger Whilo process that does not listen changes nothing",
       exitCode: 0,
       stdout: ["Server: Real server (online)"],
       stderr: [],
@@ -169,10 +169,10 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
     });
     const younger = await start(app, [fakeApp, socket, "Fake server", injection]);
     await check({
-      name: "root: a younger OpenBot process that replaced the socket is refused",
+      name: "root: a younger Whilo process that replaced the socket is refused",
       exitCode: 1,
       stdout: [],
-      stderr: [refused, "Restart OpenBot with: sudo openbot restart"],
+      stderr: [refused, "Restart Whilo with: sudo openbot restart"],
       absent: ["Fake server", "Memory:"],
     });
     writeFileSync(mode, "container\n");
@@ -180,14 +180,14 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
       name: "root in a container: no process check, but the reply checks still stop the command",
       exitCode: 1,
       stdout: ["Server: Fake server (online)"],
-      stderr: ["OpenBot sent an invalid memory limit."],
+      stderr: ["Whilo sent an invalid memory limit."],
       absent: [refused, "Memory:"],
     });
     rmSync(mode);
     await stop(younger);
     const other = await start(process.execPath, [fakeApp, socket, "Other program", injection]);
     await check({
-      name: "root: a program that is not the OpenBot binary is refused",
+      name: "root: a program that is not the Whilo binary is refused",
       exitCode: 1,
       stdout: [],
       stderr: [refused],
@@ -198,7 +198,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
       name: "root: a socket file with no listener does not answer",
       exitCode: 1,
       stdout: [],
-      stderr: ["OpenBot does not answer. Read the log with: openbot logs"],
+      stderr: ["Whilo does not answer. Read the log with: openbot logs"],
       absent: [refused],
     });
     await stop(real);
@@ -243,7 +243,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
     await stopShared();
     const restarted = await start(app, [fakeApp, socket, "Restarted server"]);
     await check({
-      name: "root: after a restart, the new OpenBot process holds the socket",
+      name: "root: after a restart, the new Whilo process holds the socket",
       exitCode: 0,
       stdout: ["Server: Restarted server (online)"],
       stderr: [],
@@ -282,7 +282,7 @@ mkdirSync(join(install, "hosted"), { recursive: true });
 
 copyWithLines("openbot", cli, { "SOCKET=/run/openbot/control.sock": `SOCKET=${socket}` });
 copyWithLines("openbot-hosted-update", join(work, "openbot-hosted-update"), {
-  "INSTALL=/opt/OpenBot": `INSTALL=${install}`,
+  "INSTALL=/opt/Whilo": `INSTALL=${install}`,
 });
 
 type Field = string | Uint8Array;
@@ -346,7 +346,7 @@ const cases: Case[] = [
     args: ["status"],
     replies: [{ status: 200, lines: statusLines({ memory_limit: injection }) }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid memory limit."],
+    stderr: ["Whilo sent an invalid memory limit."],
     absent: ["Memory:"],
   },
   {
@@ -354,7 +354,7 @@ const cases: Case[] = [
     args: ["status"],
     replies: [{ status: 200, lines: statusLines({ memory_available: injection }) }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid free memory value."],
+    stderr: ["Whilo sent an invalid free memory value."],
     absent: ["Memory:"],
   },
   {
@@ -362,14 +362,14 @@ const cases: Case[] = [
     args: ["status"],
     replies: [{ status: 200, lines: statusLines({ memory_available: "" }) }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid free memory value."],
+    stderr: ["Whilo sent an invalid free memory value."],
   },
   {
     name: "status with a number that is too long",
     args: ["status"],
     replies: [{ status: 200, lines: statusLines({ memory_limit: "9".repeat(19) }) }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid memory limit."],
+    stderr: ["Whilo sent an invalid memory limit."],
   },
   {
     name: "login of a signed-in server with a command in memory_limit",
@@ -382,7 +382,7 @@ const cases: Case[] = [
     ],
     exitCode: 1,
     stdout: ["Account: owner@example.com"],
-    stderr: ["OpenBot sent an invalid memory limit."],
+    stderr: ["Whilo sent an invalid memory limit."],
   },
   {
     name: "login of a signed-in server with a command in memory_available",
@@ -394,7 +394,7 @@ const cases: Case[] = [
       },
     ],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid free memory value."],
+    stderr: ["Whilo sent an invalid free memory value."],
   },
   {
     name: "status with terminal control text",
@@ -416,7 +416,7 @@ const cases: Case[] = [
     ],
     exitCode: 0,
     stdout: [
-      "OpenBot ?[31m0.62.0",
+      "Whilo ?[31m0.62.0",
       "Account: ?[8mowner@example.com",
       "Server: ?]0;owned??[2JŁódź (unconfigured)",
       "  ?2J?H?8;;x???end",
@@ -446,7 +446,7 @@ const cases: Case[] = [
       { status: 200, lines: statusLines({ account: "signed_in", email: `${ESC}[2Jowner@example.com` }) },
     ],
     exitCode: 0,
-    stdout: ["Account: ?[2Jowner@example.com", "Sign in to OpenBot with ?[2Jowner@example.com"],
+    stdout: ["Account: ?[2Jowner@example.com", "Sign in to Whilo with ?[2Jowner@example.com"],
   },
   {
     name: "status with terminal control text in an unknown account state",
@@ -467,14 +467,14 @@ const cases: Case[] = [
     args: ["status"],
     replies: [{ status: 400, lines: { error: `${ESC}[2Jnope` } }],
     exitCode: 1,
-    stderr: ["OpenBot refused the request (?[2Jnope)."],
+    stderr: ["Whilo refused the request (?[2Jnope)."],
   },
   {
     name: "mobile-connect with a real QR code",
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: base64(realQr), expires_at: expiresAt } }],
     exitCode: 0,
-    stdout: [realQr.replace(/\n+$/u, ""), "In the OpenBot phone app, select Scan QR code and scan this code."],
+    stdout: [realQr.replace(/\n+$/u, ""), "In the Whilo phone app, select Scan QR code and scan this code."],
     qrColors: true,
   },
   {
@@ -482,7 +482,7 @@ const cases: Case[] = [
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: base64(`${ESC}]52;c;ZXZpbA==${BEL}▄▀`), expires_at: expiresAt } }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
     absent: ["▄▀"],
   },
   {
@@ -490,7 +490,7 @@ const cases: Case[] = [
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: base64(`▄${CSI_C1}2J▀`), expires_at: expiresAt } }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
   },
   {
     name: "mobile-connect with a QR code that is not UTF-8",
@@ -502,28 +502,28 @@ const cases: Case[] = [
       },
     ],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
   },
   {
     name: "mobile-connect with an allowed color code that hides another escape",
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: base64(`${ESC}${ESC}[0m[2J▄`), expires_at: expiresAt } }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
   },
   {
     name: "mobile-connect with a QR code that is not base64",
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: "!!!", expires_at: expiresAt } }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
   },
   {
     name: "mobile-connect with a command in expires_at",
     args: ["mobile-connect"],
     replies: [{ status: 200, lines: { qr: base64(realQr), expires_at: injection } }],
     exitCode: 1,
-    stderr: ["OpenBot sent an invalid Mobile Connect code."],
+    stderr: ["Whilo sent an invalid Mobile Connect code."],
   },
 ];
 

@@ -130,7 +130,7 @@ async function hostRenderer(): Promise<Page> {
         return candidate;
       }
     }
-  throw new Error("The host app has no window with the OpenBot bridge.");
+  throw new Error("The host app has no window with the Whilo bridge.");
 }
 
 async function hostAgentId(host: Page, name: string): Promise<string> {

@@ -15,9 +15,9 @@ import { supportLog } from "@/features/support/model/support-log";
 import { clearSupportLog, phoneFeedback, supportLogFileText } from "@/features/support/model/support-log-capture";
 import { useText } from "@/shared/lib/text";
 
-const DISCORD_URL = "https://discord.openbot.run";
-const SUPPORT_X_HANDLE = "@OpenBot_";
-const SUPPORT_X_URL = "https://x.com/OpenBot_";
+const DISCORD_URL = "https://discord.whilo.onerall.com";
+const SUPPORT_X_HANDLE = "@Whilo_";
+const SUPPORT_X_URL = "https://x.com/Whilo_";
 
 export function SupportSettingsScreen() {
   const { t } = useText();

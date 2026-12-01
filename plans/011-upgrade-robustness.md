@@ -180,7 +180,7 @@ Step 3 evidence: the last release that sends an unmarked WebRTC request.
 Where I looked: `git show <tag>:` of `team-webrtc-client-transport.ts` and
 `packages/team-client/src/remote-peer.ts` for each tag, and the mobile release commits. Not confirmed:
 the mobile store dates (from `apps/mobile/CHANGELOG.md` only), that 1.0.0 (`192540e9b2`) is the store
-build, the OTA bundles, and the commit that `openbot.run/app` serves.
+build, the OTA bundles, and the commit that `whilo.onerall.com/app` serves.
 
 What the deletion PR must still move, because current code uses it:
 
@@ -331,7 +331,7 @@ Measured on 2026-11-18 on a read-only copy of one real desktop profile (the deve
   clean. 2 of 22 `thread-message` attachment rows have no message. These rows have an empty `path`
   by design (`conversation-writer.ts`).
 - **A transfers sweep is not safe.** The desktop app and every dev profile use the same
-  `~/OpenBot/Shared/Transfers` (`openbotRoot` in `agent-store.ts`). On the measured computer, 391
+  `~/Whilo/Shared/Transfers` (`openbotRoot` in `agent-store.ts`). On the measured computer, 391
   profile databases use it and 330 name entries in it. The production profile names none of the
   11,462 `generated/` entries; dev profiles name 4,280 of them. A sweep that deletes the entries one
   database does not name deletes files that another profile uses. No `.tmp-*` folder was left.

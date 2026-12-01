@@ -143,8 +143,8 @@ class ControlPlane extends Context.Service<
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "OpenBot-Timestamp": timestamp,
-                "OpenBot-Signature": signServiceRequest(body, timestamp, config.authWebhookSecret),
+                "Whilo-Timestamp": timestamp,
+                "Whilo-Signature": signServiceRequest(body, timestamp, config.authWebhookSecret),
               },
               body,
               signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMilliseconds)]),
@@ -503,7 +503,7 @@ const tlsPaths =
 const signalRuntime = ManagedRuntime.make(signal.dependencies);
 const discordConfig = config.discord;
 if (!discordConfig) {
-  console.log("OpenBot Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
+  console.log("Whilo Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
 }
 let discordApi: DiscordApi | null = null;
 let discordGateway: DiscordGateway["Service"] | null = null;
@@ -563,7 +563,7 @@ const writeSnapshot = async () => {
   if (!stateDirectory) return;
   await controlPlane.runPromise(
     writeSnapshotFile(stateDirectory, sealSnapshot(statePayload(), config.sessionSecret)).pipe(
-      Effect.catch(() => Effect.sync(() => console.error("OpenBot Signal could not write its state snapshot."))),
+      Effect.catch(() => Effect.sync(() => console.error("Whilo Signal could not write its state snapshot."))),
     ),
   );
 };
@@ -652,13 +652,13 @@ const catchUpAuthEvents = async (since: number): Promise<boolean> => {
 const restoreState = async (): Promise<void> => {
   const joined = await handoff.join();
   if (joined.kind === "refused") {
-    console.error("OpenBot Signal could not join the running Signal process. It stops.");
+    console.error("Whilo Signal could not join the running Signal process. It stops.");
     process.exit(1);
   }
   if (joined.kind === "joined") {
     const opened = openSnapshot(joined.snapshot, config.sessionSecret, config.signalId ?? "", Date.now());
     if (!opened.ok) {
-      console.error(`OpenBot Signal refused the state of the running process (${opened.reason}). It stops.`);
+      console.error(`Whilo Signal refused the state of the running process (${opened.reason}). It stops.`);
       process.exit(1);
     }
     discordTakeover = new Promise((resolve) => {
@@ -671,20 +671,20 @@ const restoreState = async (): Promise<void> => {
     tokens.importTrustedResumeTokens(opened.payload.trusted, (token) => signal.refusesTrust(token));
     lastAuthEventAt = opened.payload.lastAuthEventAt;
     if (!(await catchUpAuthEvents(opened.payload.writtenAt)))
-      console.error("OpenBot Signal could not read the recent auth events. The running process gave its state.");
-    console.log("OpenBot Signal joined the running process and took its state.");
+      console.error("Whilo Signal could not read the recent auth events. The running process gave its state.");
+    console.log("Whilo Signal joined the running process and took its state.");
     return;
   }
   const sealed = stateDirectory ? await controlPlane.runPromise(readSnapshotFile(stateDirectory)) : null;
   if (!sealed) return;
   const opened = openSnapshot(sealed, config.sessionSecret, config.signalId ?? "", Date.now());
   if (!opened.ok) {
-    console.error(`OpenBot Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
+    console.error(`Whilo Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
     return;
   }
   signal.importRefusals(opened.payload.refusals);
   if (!(await catchUpAuthEvents(opened.payload.writtenAt))) {
-    console.error("OpenBot Signal could not read the recent auth events. Each session is checked again.");
+    console.error("Whilo Signal could not read the recent auth events. Each session is checked again.");
     return;
   }
   tokens.importTrustedResumeTokens(opened.payload.trusted, (token) => signal.refusesTrust(token));
@@ -693,7 +693,7 @@ const restoreState = async (): Promise<void> => {
     route: Math.min(signal.cutoffs.route, opened.payload.routeCutoff),
   });
   lastAuthEventAt = opened.payload.lastAuthEventAt;
-  console.log("OpenBot Signal restored its state snapshot.");
+  console.log("Whilo Signal restored its state snapshot.");
 };
 await restoreState();
 
@@ -739,10 +739,10 @@ handoff.ready();
 if (entry.isEntry && handoff.role === null) setTelegramWebhooks();
 const snapshotTimer = stateDirectory ? setInterval(() => void writeSnapshot(), config.snapshotSeconds * 1_000) : null;
 if (stateDirectory) void writeSnapshot();
-console.log(`OpenBot Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
+console.log(`Whilo Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
 
 const protocol = tlsPaths ? "https" : "http";
-console.log(`OpenBot Remote API is ready at ${protocol}://${config.host}:${config.port}`);
+console.log(`Whilo Remote API is ready at ${protocol}://${config.host}:${config.port}`);
 
 const readCertificateFile = (path: string) =>
   Effect.tryPromise({
@@ -784,9 +784,9 @@ const moveHostsHomedElsewhere = Effect.fn("Signal.moveHostsHomedElsewhere")(func
       settledBefore,
     );
   }
-  if (moved > 0) console.log(`OpenBot Signal closed ${moved} host sockets that have another Signal home.`);
+  if (moved > 0) console.log(`Whilo Signal closed ${moved} host sockets that have another Signal home.`);
   if (sentHome > 0)
-    console.log(`OpenBot Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
+    console.log(`Whilo Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
 });
 let pendingHostHomeCheck: Promise<void> | null = null;
 const checkHostHomes = () => {
@@ -795,7 +795,7 @@ const checkHostHomes = () => {
   pendingHostHomeCheck = controlPlane
     .runPromise(moveHostsHomedElsewhere(signalId))
     .catch(() => {
-      console.error("OpenBot Signal could not check the Signal homes of its hosts.");
+      console.error("Whilo Signal could not check the Signal homes of its hosts.");
     })
     .finally(() => {
       pendingHostHomeCheck = null;
@@ -808,7 +808,7 @@ function reloadTlsWhenChanged(): Promise<void> {
   pendingReload ??= controlPlane
     .runPromise(reloadTlsEffect())
     .catch(() => {
-      console.error("OpenBot Remote API could not reload its TLS certificate.");
+      console.error("Whilo Remote API could not reload its TLS certificate.");
     })
     .finally(() => {
       pendingReload = null;
@@ -830,7 +830,7 @@ const reloadTlsEffect = Effect.fn("Signal.reloadTls")(function* () {
     void previous.stop(false);
   }
   certificateHash = nextHash;
-  console.log("OpenBot Remote API reloaded its TLS certificate.");
+  console.log("Whilo Remote API reloaded its TLS certificate.");
 });
 
 function tlsCertificateHash(): Effect.Effect<string | null> {

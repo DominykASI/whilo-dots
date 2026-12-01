@@ -73,9 +73,9 @@ export async function loadElectronUpdater(): Promise<UpdateAdapter | null> {
         Effect.runPromise(verifyWindowsUpdateSignature(publisherNames, file));
     }
     if (adapter) return adapter;
-    logger.warn("OpenBot updates are disabled: electron-updater did not export autoUpdater");
+    logger.warn("Whilo updates are disabled: electron-updater did not export autoUpdater");
   } catch {
-    logger.warn("OpenBot updates are disabled: electron-updater failed to load");
+    logger.warn("Whilo updates are disabled: electron-updater failed to load");
   }
   return null;
 }
@@ -230,7 +230,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       },
     };
     if (options.notInstalledVersion)
-      logger.warn(`The last update restart did not install OpenBot ${options.notInstalledVersion}.`);
+      logger.warn(`The last update restart did not install Whilo ${options.notInstalledVersion}.`);
     this.#status = {
       phase: options.enabled ? "idle" : "unsupported",
       currentVersion: options.currentVersion,
@@ -284,7 +284,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       if (this.#operation === "install" && this.#installHandedOver && this.#isInstallLive()) {
         this.#installGeneration += 1;
         this.#activeInstall = null;
-        logUpdateFailure("OpenBot update install failed.", error);
+        logUpdateFailure("Whilo update install failed.", error);
         this.#setError("install_failed", INSTALL_FAILED_MESSAGE);
         return;
       }
@@ -525,7 +525,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
           ),
         );
         if (Result.isFailure(result) && this.#downloadGeneration === generation) {
-          logUpdateFailure("OpenBot update download failed.", result.failure.cause);
+          logUpdateFailure("Whilo update download failed.", result.failure.cause);
           this.#activeDownload = null;
           this.#setError("download_failed", downloadFailureMessage(result.failure.cause));
         }
@@ -594,9 +594,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const staging = { version, result };
       this.#staging = staging;
       return yield* Effect.suspend(stageInstall).pipe(
-        Effect.tapError(({ cause }) =>
-          Effect.sync(() => logUpdateFailure("OpenBot could not stage the update.", cause)),
-        ),
+        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("Whilo could not stage the update.", cause))),
         Effect.onExit((exit) =>
           Effect.gen({ self: this }, function* () {
             yield* Deferred.done(result, exit);
@@ -643,17 +641,17 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const bundle = this.#options.platform === "darwin" ? this.#options.appBundlePath : undefined;
       if (bundle && (yield* isOnReadOnlyVolume(bundle))) {
         if (yield* this.#restartFromInstalledCopy(bundle)) return;
-        logger.warn("OpenBot update install refused: the application runs from a read-only volume.");
+        logger.warn("Whilo update install refused: the application runs from a read-only volume.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.readOnlyLocation")) });
       }
       const appImage = this.#options.platform === "linux" ? this.#options.appImagePath : undefined;
       const appImageProblem = appImage ? yield* findAppImageInstallProblem(appImage) : null;
       if (appImageProblem === "missing") {
-        logger.warn("OpenBot update install refused: the AppImage file is missing.");
+        logger.warn("Whilo update install refused: the AppImage file is missing.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.appImageMissing")) });
       }
       if (appImageProblem === "readOnly") {
-        logger.warn("OpenBot update install refused: the AppImage folder is not writable.");
+        logger.warn("Whilo update install refused: the AppImage folder is not writable.");
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.appImageReadOnly")) });
       }
       if (this.#managedByHost) return yield* new UpdateOperationFailure({ cause: new Error(MANAGED_HOST_MESSAGE) });
@@ -703,7 +701,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
         }),
       );
       if (Result.isFailure(installed) && this.#installGeneration === generation) {
-        logUpdateFailure("OpenBot update install failed.", installed.failure.cause);
+        logUpdateFailure("Whilo update install failed.", installed.failure.cause);
         this.#setError("install_failed", INSTALL_FAILED_MESSAGE);
         return yield* new UpdateOperationFailure({ cause: new Error(sourceText("error.update.restartFailed")) });
       }
@@ -739,7 +737,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       this.#checkRequest = request;
       this.#rolloutMiss = null;
       return yield* updateIO(() => this.#updater.checkForUpdates()).pipe(
-        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("OpenBot update check failed.", cause))),
+        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("Whilo update check failed.", cause))),
         Effect.onExit((exit) =>
           Effect.gen({ self: this }, function* () {
             yield* Deferred.done(request, exit);
@@ -790,7 +788,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
     return Effect.gen({ self: this }, function* () {
       if (this.#cancellationToken && !this.#cancellationToken.cancelled) return this.#cancellationToken;
       const checked = yield* Effect.result(updateIO(() => this.#updater.checkForUpdates()));
-      if (Result.isFailure(checked)) logUpdateFailure("OpenBot update check failed.", checked.failure.cause);
+      if (Result.isFailure(checked)) logUpdateFailure("Whilo update check failed.", checked.failure.cause);
       this.#cancellationToken = Result.isSuccess(checked) ? (checked.success?.cancellationToken ?? null) : null;
       return this.#cancellationToken;
     });

@@ -525,8 +525,8 @@ export class RemoteTeamDirectoryClient {
       const origin = new URL(this.#apiUrl).origin;
       const publicWebsiteInvite =
         this.#authentication.kind === "browser" &&
-        origin === "https://openbot.run" &&
-        inviteOrigin === "https://api.openbot.run";
+        origin === "https://whilo.onerall.com" &&
+        inviteOrigin === "https://api.whilo.onerall.com";
       if (inviteOrigin !== origin && !publicWebsiteInvite) {
         return yield* directoryFailure(sourceText("error.remote.inviteOtherService"));
       }
@@ -663,7 +663,7 @@ export class RemoteTeamDirectoryClient {
                     ...accountBookmarkHeaders(url),
                     ...(bearer === null ? {} : { Authorization: `Bearer ${bearer}` }),
                     ...(browser
-                      ? { "X-OpenBot-Browser": "1", "Content-Type": "application/json" }
+                      ? { "X-Whilo-Browser": "1", "Content-Type": "application/json" }
                       : options.body
                         ? { "Content-Type": "application/json" }
                         : {}),

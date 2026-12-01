@@ -5,7 +5,7 @@ export const messages = {
   "status.messaging.working": "작업 중이에요…",
   "status.messaging.queued": "대기 중: 이전 요청이 끝나기를 기다리고 있어요. 답변은 여기에 올라와요.",
   "status.messaging.busy": "대기 중인 요청이 너무 많아요. 나중에 다시 시도해 주세요.",
-  "status.messaging.failed": "OpenBot이 이 요청을 끝내지 못했어요. 자세한 내용은 OpenBot 호스트에서 확인하세요.",
+  "status.messaging.failed": "OpenBot이 이 요청을 끝내지 못했어요. 자세한 내용은 Whilo 호스트에서 확인하세요.",
   "status.messaging.noAnswer": "OpenBot이 텍스트 답변 없이 작업을 마쳤어요.",
   "status.messaging.noAgent":
     "아직 여기서 답변할 수 있는 에이전트가 없어요. OpenBot에서 Slack Orchestrator를 추가하세요.",
@@ -24,10 +24,10 @@ export const messages = {
   "status.messaging.deny": "거부",
   "status.messaging.approvedBy": "{user} 님이 승인했어요.",
   "status.messaging.deniedBy": "{user} 님이 거부했어요.",
-  "status.messaging.answeredOnHost": "OpenBot 호스트에서 답변했어요.",
+  "status.messaging.answeredOnHost": "Whilo 호스트에서 답변했어요.",
   "status.messaging.requestInactive": "이 요청은 더 이상 유효하지 않아요.",
-  "status.messaging.onlyRequester": "{user} 님만 할 수 있어요. OpenBot 호스트에서도 답변할 수 있어요.",
-  "status.messaging.hostOnly": "OpenBot 호스트에서만 이 요청에 답변할 수 있어요.",
+  "status.messaging.onlyRequester": "{user} 님만 할 수 있어요. Whilo 호스트에서도 답변할 수 있어요.",
+  "status.messaging.hostOnly": "Whilo 호스트에서만 이 요청에 답변할 수 있어요.",
   "status.messaging.filesSkipped": "일부 파일을 보내지 못했어요: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Slack에서 답변하고 팀에 요청해요",
@@ -43,17 +43,17 @@ export const messages = {
   "status.messaging.telegramLinked":
     "OpenBot이 이 채팅에 연결되었어요. {bot}을(를) 멘션하거나 OpenBot의 메시지에 답장해서 에이전트에게 요청하세요.",
   "status.messaging.telegramNotLinked":
-    "OpenBot이 이 채팅에 연결되어 있지 않아요. 연결하려면 OpenBot 앱을 열고 마켓플레이스 → 앱 → Telegram에서 '그룹에 추가' 또는 '1:1 채팅 열기'를 선택하세요.",
+    "OpenBot이 이 채팅에 연결되어 있지 않아요. 연결하려면 Whilo 앱을 열고 마켓플레이스 → 앱 → Telegram에서 '그룹에 추가' 또는 '1:1 채팅 열기'를 선택하세요.",
   "status.messaging.telegramLinkTaken":
-    "다른 OpenBot 계정이 이 채팅에 연결되어 있어요. 내 OpenBot에 연결하려면 먼저 다른 계정에서 연결을 해제하세요: 마켓플레이스 → 앱 → Telegram → '연결 해제'.",
+    "다른 Whilo 계정이 이 채팅에 연결되어 있어요. 내 OpenBot에 연결하려면 먼저 다른 계정에서 연결을 해제하세요: 마켓플레이스 → 앱 → Telegram → '연결 해제'.",
   "status.messaging.telegramLinkLimit":
-    "이 OpenBot 서버의 Telegram 채팅 수가 최대치에 도달했어요. 이 채팅을 연결하려면 OpenBot에서 다른 채팅의 연결을 해제하세요: 마켓플레이스 → 앱 → Telegram.",
+    "이 Whilo 서버의 Telegram 채팅 수가 최대치에 도달했어요. 이 채팅을 연결하려면 OpenBot에서 다른 채팅의 연결을 해제하세요: 마켓플레이스 → 앱 → Telegram.",
   "status.messaging.telegramLinkExpired":
     "이 링크는 만료되었거나 이미 사용되었어요. OpenBot에서 마켓플레이스 → 앱 → Telegram으로 이동해 '1:1 채팅 열기' 또는 '그룹에 추가'를 다시 선택하세요.",
   "status.messaging.telegramLinkFailed":
     "OpenBot이 이 채팅을 연결하지 못했어요. 몇 분 기다린 다음 OpenBot에서 마켓플레이스 → 앱 → Telegram으로 이동해 '그룹에 추가' 또는 '1:1 채팅 열기'를 다시 선택하세요.",
   "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot이 이 그룹을 연결하지 못했어요. 가능한 원인: 링크가 만료되었거나, OpenBot 서버의 채팅 수가 최대치에 도달했거나, 다른 OpenBot 계정이 이 그룹에 연결되어 있어요. OpenBot에서 마켓플레이스 → 앱 → Telegram으로 이동해 '그룹에 추가'를 다시 선택하세요.",
+    "OpenBot이 이 그룹을 연결하지 못했어요. 가능한 원인: 링크가 만료되었거나, Whilo 서버의 채팅 수가 최대치에 도달했거나, 다른 Whilo 계정이 이 그룹에 연결되어 있어요. OpenBot에서 마켓플레이스 → 앱 → Telegram으로 이동해 '그룹에 추가'를 다시 선택하세요.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Telegram에서 답변하고 팀에 요청해요",
   "status.messaging.whatsappNoAgent":

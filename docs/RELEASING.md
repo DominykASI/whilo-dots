@@ -1,4 +1,4 @@
-# Releasing OpenBot
+# Releasing Whilo
 
 For iOS builds uploaded to TestFlight through GitHub Actions, see
 [the mobile release guide](../apps/mobile/README.md#github-actions-testflight-release). For Android
@@ -6,36 +6,36 @@ builds uploaded to Google Play, see
 [the Google Play release guide](../apps/mobile/README.md#github-actions-google-play-release).
 The mobile workflows are separate from the desktop tag release described below.
 
-OpenBot updates are published through GitHub Releases and installed with `electron-updater`.
+Whilo updates are published through GitHub Releases and installed with `electron-updater`.
 macOS requires every auto-updatable build to be signed with a Developer ID Application certificate.
 The release workflow also notarizes and staples the macOS application before publishing it. A Windows
 x64 tag release is signed with Azure Artifact Signing (see [Windows signing](#windows-signing)). Linux
 releases are unsigned, and the Linux AppImage carries no signature.
 All three platforms must pass before one release is published. A release also requires the pinned
 Sunshine and Moonlight Web runtime artifacts. GitHub Actions downloads those artifacts, checks SHA-256, and
-verifies their native executables as part of the final OpenBot package. Release packages are not built
+verifies their native executables as part of the final Whilo package. Release packages are not built
 on a developer machine.
 
 Codex, Claude, and Grok runtimes are optional downloads. They are not part of the application package.
 Release CI downloads the pinned macOS, Windows, and Linux provider artifacts as control artifacts. It
 checks their SHA-256 values, versions, licenses, and vendor signatures without copying them into
-OpenBot. Linux has no code-signature contract to check, so its provider artifacts are verified by
+Whilo. Linux has no code-signature contract to check, so its provider artifacts are verified by
 SHA-256 and version only.
 
 Installed apps do not wait for a release to get a new provider CLI: they offer the latest upstream
 release (see [Provider CLI updates](architecture/providers.md#provider-cli-updates)). The pinned version is the
 first-install fallback. To stop a broken upstream release, add its version to the provider's list in
 `provider-runtime-blocklist.json` and merge it to `main`. Apps read the list at their next check. A
-blocked version is no longer offered. An OpenBot copy that already runs a blocked version moves to the
+blocked version is no longer offered. An Whilo copy that already runs a blocked version moves to the
 newest version that is not blocked, also when that version is older. A CLI that the user installed stays.
 
 ## One-time GitHub setup
 
-Create the `release` environment in `nightly-labs/openbot`, then add these environment secrets:
+Create the `release` environment in `DominykASI/whilo-dots`, then add these environment secrets:
 
 - `CSC_LINK` — a base64-encoded Developer ID Application `.p12` file.
 - `MAC_PROVISIONING_PROFILE` — the base64-encoded Developer ID provisioning profile for
-  `app.openbot.desktop`, with the `applinks:openbot.run` entitlement.
+  `app.openbot.desktop`, with the `applinks:whilo.onerall.com` entitlement.
 - `CSC_KEY_PASSWORD` — the application `.p12` export password.
 - `CSC_INSTALLER_LINK` — a base64-encoded **Developer ID Installer** `.p12` file for team `ZTRDTUL87R`.
 - `CSC_INSTALLER_KEY_PASSWORD` — the installer `.p12` export password.
@@ -53,17 +53,17 @@ The Docker image needs no secret: the `docker-publish` job pushes with `GITHUB_T
 even when the source repository is public. A successful push does not confirm public access.
 
 After the first push, a package administrator must open the
-[OpenBot package](https://github.com/orgs/nightly-labs/packages/container/package/openbot):
+[Whilo package](https://github.com/orgs/nightly-labs/packages/container/package/openbot):
 
 1. Open **Package settings** and set **Change visibility** to **Public**.
-2. Check that the package is linked to `nightly-labs/openbot`. The Dockerfile sets the
+2. Check that the package is linked to `DominykASI/whilo-dots`. The Dockerfile sets the
    `org.opencontainers.image.source` label for this link.
-3. Under **Manage Actions access**, check that `nightly-labs/openbot` has write access.
+3. Under **Manage Actions access**, check that `DominykASI/whilo-dots` has write access.
 
 If **Public** is disabled by organization administrators, an organization owner must enable
 **Public** under **Package creation** in the
 [organization package settings](https://github.com/organizations/nightly-labs/settings/packages).
-Make OpenBot public, then restore the previous organization policy. Existing public packages stay
+Make Whilo public, then restore the previous organization policy. Existing public packages stay
 public when this creation permission is disabled again.
 
 If a release pushed its image but users cannot pull it, check these settings first. Changing
@@ -74,8 +74,8 @@ Check access with an empty Docker configuration, so a saved login cannot hide th
 
 ```sh
 anonymous_config=$(mktemp -d)
-docker --config "$anonymous_config" manifest inspect ghcr.io/nightly-labs/openbot:latest
-docker --config "$anonymous_config" manifest inspect ghcr.io/nightly-labs/openbot:0.30.0
+docker --config "$anonymous_config" manifest inspect ghcr.io/DominykASI/whilo-dots:latest
+docker --config "$anonymous_config" manifest inspect ghcr.io/DominykASI/whilo-dots:0.30.0
 rm -rf "$anonymous_config"
 ```
 
@@ -88,7 +88,7 @@ place. Correct the package settings, then run the failed job again.
 After GitHub publication, `Publish boat server snapshot` builds the Linux x64 release into a boat
 named snapshot (`openbot-server-production-<version>` with dots replaced by hyphens), then selects
 it for new production servers. It uses the tagged hosting scripts,
-the published `SHA256SUMS-linux.txt`, and `https://api.openbot.run`. The builder checks the AppImage
+the published `SHA256SUMS-linux.txt`, and `https://api.whilo.onerall.com`. The builder checks the AppImage
 checksum and installed version and requires an empty host profile before saving the snapshot.
 Existing servers and the test Worker do not change.
 
@@ -140,7 +140,7 @@ A tag build signs the Windows release with Azure Artifact Signing. It needs no s
 - The `windows` job logs in with `azure/login`, caches a token for the signing service, and runs
   `bun run dist:win --config electron-builder.windows-signing.yml`, then runs `az account clear`, so
   the steps after the build have no Azure session. That overlay adds
-  `win.azureSignOptions` and `forceCodeSigning`. electron-builder signs `OpenBot.exe`, every `.exe` from
+  `win.azureSignOptions` and `forceCodeSigning`. electron-builder signs `Whilo.exe`, every `.exe` from
   `extraResources` (the remote desktop runtime and the Computer Use driver), the NSIS
   installer, and its uninstaller. It does not sign the `.node` and `.dll` files of the voice runtime,
   because the overlay sets no `win.signExts`. The provider CLIs are not packaged on Windows, so their
@@ -163,7 +163,7 @@ certificate builds download reputation.
 ## Build the remote desktop runtime
 
 `native-runtime.lock.json` pins the upstream source for Sunshine `v2026.516.143833` and Moonlight Web
-`v2.10.0` by full commit and source archive SHA-256. Each entry also records the reviewable OpenBot
+`v2.10.0` by full commit and source archive SHA-256. Each entry also records the reviewable Whilo
 patch applied to that source. Build on the target platform:
 
 ```bash
@@ -180,7 +180,7 @@ Use this source build only to make or reproduce a runtime version. The
 `.github/workflows/remote-desktop-runtime.yml` workflow builds macOS ARM64, macOS x64, Windows x64 and Linux x64
 when the recipe or a pinned input changes. It publishes an immutable GitHub prerelease named
 `remote-desktop-runtime-<input-digest>`. The prerelease contains the four deterministic archives, SPDX
-SBOMs, build provenance, and `remote-desktop-runtime-manifest.json`. It is not an OpenBot application
+SBOMs, build provenance, and `remote-desktop-runtime-manifest.json`. It is not an Whilo application
 update and it must never contain `latest.yml`.
 
 PR pushes do not cancel an active runtime build. The next run reuses a successful native build
@@ -228,7 +228,7 @@ assets in an existing runtime prerelease. Increase `recipeVersion` when the buil
 ### Sunshine security backports (runtime recipe 12)
 
 The Sunshine upstream base remains `v2026.516.143833` to keep the tested macOS input backend.
-The OpenBot patch includes these upstream security changes and regression tests:
+The Whilo patch includes these upstream security changes and regression tests:
 
 - `1583e7c4a7e99538c7700315a1d2a2101c6d2812`: validate input packets before queueing and
   dispatch (GHSA-26q2-58j6-qmvv and GHSA-6w33-pjh7-p77c).
@@ -242,16 +242,16 @@ The OpenBot patch includes these upstream security changes and regression tests:
 Backport adaptations retain the older platform APIs and test fixtures. Native CI builds and runs
 only the relevant packet, pairing, REST authorization, and certificate regression tests. The local
 Moonlight client uses a random pairing name and approves only its matching loopback request ID.
-Moonlight now builds from the same upstream commit with the existing OpenBot patch and a fix
+Moonlight now builds from the same upstream commit with the existing Whilo patch and a fix
 that sends the configured pairing name instead of the upstream hard-coded name.
 The published runtime uses a new recipe/input digest; no existing release assets are replaced.
 The Linux GUI capability advisory GHSA-fp6g-27w5-489j does not apply: the Linux runtime is built
-with the tray off, and OpenBot gives Sunshine no file capabilities.
+with the tray off, and Whilo gives Sunshine no file capabilities.
 
 ### Linux runtime (recipe 16)
 
 The `linux-x64` target builds on Ubuntu 24.04 with GCC 14, X11 capture and software encoding only
-(CUDA, DRM, KWin, VAAPI, Vulkan, Wayland, portal and tray are off). The OpenBot patch adds an XTest
+(CUDA, DRM, KWin, VAAPI, Vulkan, Wayland, portal and tray are off). The Whilo patch adds an XTest
 input backend, because Xvfb does not read uinput devices. It also links libcap when DRM is off and
 adds a `vaMapBuffer2` shim, because the prebuilt FFmpeg needs libva 2.21 and Ubuntu 24.04 has 2.20.
 The runtime uses the system libraries of Ubuntu 24.04 that Ubuntu 26.04 also has; the hosted server
@@ -335,7 +335,7 @@ links in the archive.
 
 ## Pin the OpenCode CLI
 
-`native-runtime.lock.json` also pins the OpenCode CLI that OpenBot downloads for the OpenCode
+`native-runtime.lock.json` also pins the OpenCode CLI that Whilo downloads for the OpenCode
 provider before its first update check answers, by `@opencode/cli-*` npm platform package (OpenCode 2), asset SHA-256,
 extracted binary SHA-256, byte counts, and the MIT license file. The OpenCode 2 tarballs carry no license, so the lock
 names an `opencode-ai` (OpenCode 1) release in `licensePackage` and the app installs the same MIT file from it. Codex,
@@ -364,7 +364,7 @@ before release.
 ## Pin the Computer Use driver
 
 `native-runtime.lock.json` pins `cua-driver`, the third-party binary that gives every provider
-Computer Use, by release tag, asset SHA-256, and one SHA-256 for each file OpenBot ships. Unlike the
+Computer Use, by release tag, asset SHA-256, and one SHA-256 for each file Whilo ships. Unlike the
 provider CLIs, the driver is packaged rather than downloaded on demand, so the release carries it and
 the user installs nothing.
 
@@ -387,7 +387,7 @@ check both that the driver is present and that no other platform's is. The macOS
 `dist:linux`.
 
 On macOS the driver arrives signed by Cua AI with the hardened runtime, a secure timestamp, and the
-Automation entitlement. `mac.signIgnore` keeps that signature: re-signing it under OpenBot's
+Automation entitlement. `mac.signIgnore` keeps that signature: re-signing it under Whilo's
 inherited entitlements would drop the entitlement and break the driver's Automation route.
 Notarization accepts a nested binary signed by another Developer ID team, and
 `verify-macos-package.ts` fails if the Cua AI authority or the hardened runtime flag is ever lost.
@@ -416,8 +416,8 @@ an older machine with an illegal instruction and no message, which would reach t
 server that never starts.
 
 Move this pin at release preparation, with the release-upgrade-safety audit, and not on a schedule:
-a pinned runtime is OpenBot's supply chain, and a Bun security release only reaches users through an
-OpenBot release. One reviewed commit per release.
+a pinned runtime is Whilo's supply chain, and a Bun security release only reaches users through an
+Whilo release. One reviewed commit per release.
 
 ## Release notes
 
@@ -463,7 +463,7 @@ feature in `apps/auth-api/src/server/mobile-features-config.ts`. The merge deplo
 service. An app with an older version then shows the update header on home. Set it only after the
 store has the build: before, Update opens a store page that cannot install the version.
 
-The Android version in `MOBILE_LATEST_VERSIONS` is also the version of the APK that openbot.run
+The Android version in `MOBILE_LATEST_VERSIONS` is also the version of the APK that whilo.onerall.com
 offers for a phone with no Google Play. The APK of a store build is a draft GitHub release, which is
 not public. The merge of this step makes it public (the `Publish the Android APK` workflow), before
 the account service deploys. That workflow fails when the version has no draft
@@ -526,7 +526,7 @@ public web, Signal, database schemas, or Team API contracts.
 
 ### Discord announcement
 
-Each desktop release posts a message in the OpenBot Discord. Before publishing a desktop release,
+Each desktop release posts a message in the Whilo Discord. Before publishing a desktop release,
 select the 3 to 5 changes in its `CHANGELOG.md` section that have the largest effect on users, and
 write them with the version in `.github/release-announcement.json`:
 
@@ -540,14 +540,14 @@ developer setup, internal paths, credentials, or unpublished plans. Replace the 
 previous release; the file holds only one version.
 
 `scripts/discord-release-announcement.ts` builds the message: a mention of the `Release Pings`
-role, the title `OpenBot vx.y.z is out`, the highlights, and a link to the version on `/changelog`.
+role, the title `Whilo vx.y.z is out`, the highlights, and a link to the version on `/changelog`.
 It notifies only that role, not `@everyone` or `@here`. Run
 `bun scripts/discord-release-announcement.ts check x.y.z` to see it. The tag workflow and
 `bun run release:preflight` stop when the file is not for the release version, has fewer than 3 or
 more than 5 highlights, has a highlight that is empty or has a placeholder, a line break or a
 mention, or makes a message longer than 2000 characters. They also stop when the
 `DISCORD_RELEASE_ROLE_ID` repository variable is not set or is not a Discord role ID. After the GitHub Release, the Docker image and the
-boat snapshot are published, the `discord-announce` job posts the message as OpenBot through the
+boat snapshot are published, the `discord-announce` job posts the message as Whilo through the
 channel webhook in the `DISCORD_RELEASE_WEBHOOK_URL` secret of the `release` environment. The job
 fails, and posts nothing, when `DISCORD_RELEASE_ROLE_ID` is not set. A failed post does not undo the
 release: re-run the job. A re-run after a successful post posts the message again.
@@ -555,7 +555,7 @@ release: re-run the job. A re-run after a successful post posts the message agai
 One-time setup:
 
 1. In Discord, open the settings of the announcement channel, then Integrations > Webhooks. Make a
-   webhook named `OpenBot` with the OpenBot icon. Add its URL as the secret
+   webhook named `Whilo` with the Whilo icon. Add its URL as the secret
    `DISCORD_RELEASE_WEBHOOK_URL` of the `release` environment.
 2. In Discord, turn on Developer Mode, open Server Settings > Roles, right-click `Release Pings` and
    select Copy Role ID. Add the ID as the repository variable `DISCORD_RELEASE_ROLE_ID`.
@@ -569,7 +569,7 @@ Start from a clean, up-to-date `main` branch. For the first release, `package.js
 `CHANGELOG.md` are already prepared as `0.1.0`; after CI passes, create its annotated tag directly:
 
 ```bash
-git tag -a v0.1.0 -m "OpenBot v0.1.0"
+git tag -a v0.1.0 -m "Whilo v0.1.0"
 git push origin v0.1.0
 ```
 
@@ -591,7 +591,7 @@ git add package.json CHANGELOG.md changelog.d .github/release-announcement.json
 git commit -m "release: prepare vX.Y.Z"
 git push origin main
 bun run release:preflight
-git tag -a vX.Y.Z -m "OpenBot vX.Y.Z"
+git tag -a vX.Y.Z -m "Whilo vX.Y.Z"
 # When Signal changed since the previous tag, deploy and check Signal from
 # vX.Y.Z now (preflight item 16). Push the tag only after that.
 git push origin vX.Y.Z
@@ -602,7 +602,7 @@ workflow on that branch (Step 2c). It sends one real message to each provider
 ([Live provider test](provider-live-e2e.md)). Do not push the tag when it has a stop.
 
 Pushing the version tag runs `.github/workflows/release.yml`.
-The tag workflow builds nothing until `https://openbot.run/join` and the Apple association file return
+The tag workflow builds nothing until `https://whilo.onerall.com/join` and the Apple association file return
 direct `200` responses: `/join` with `Cache-Control: no-store`, and the association file as
 `application/json` with the exact app IDs and paths: `/join` for the desktop app, and `/join` and
 `/agents/*` for the mobile app.
@@ -636,13 +636,13 @@ The workflow:
 10. builds a Docker image (`docker/Dockerfile`) from each Linux AppImage on a runner of that
     architecture, after it checks the AppImage against its `SHA256SUMS` file. It starts each image
     with `docker/seccomp.json`, waits for `openbot status`, and stops it, which must exit with 0;
-11. after the GitHub Release is published, pushes both images to `ghcr.io/nightly-labs/openbot`
+11. after the GitHub Release is published, pushes both images to `ghcr.io/DominykASI/whilo-dots`
     with the tags `<version>-amd64` and `<version>-arm64`, joins them under `<version>`, `v<version>`,
     `latest` and `sha-<commit>`, and attests the build provenance of that image. It then checks
     anonymous access to both architectures. See [Docker](docker.md).
 
 Users can verify a downloaded artifact with
-`gh attestation verify <file> --repo nightly-labs/openbot`.
+`gh attestation verify <file> --repo DominykASI/whilo-dots`.
 
 Before a tag, run the release path without publishing:
 
@@ -673,7 +673,7 @@ It logs in to Azure, then signs a throwaway executable once immediately and once
 the delay between login and signing in a release build. It uploads and publishes nothing. Run it once
 after a change to the Azure setup or to `electron-builder.windows-signing.yml`, before the next tag.
 
-Installed OpenBot builds check for updates shortly after launch and roughly every hour (60 minutes ±25%). A new version
+Installed Whilo builds check for updates shortly after launch and roughly every hour (60 minutes ±25%). A new version
 goes to a part of the installs first (see [Staged rollout](#staged-rollout)). New versions
 download automatically while **Automatically download updates** is on, which is the default and is
 persisted per user in `openbot-update-preference-v1.json`; with the setting off, a download starts
@@ -693,7 +693,7 @@ speech gives an empty text and is not uploaded. When the file is missing, transc
 before. Each Linux
 AppImage carries the runtime of its architecture. The Linux arm64 AppImage ships no remote desktop
 runtime. The NVIDIA Parakeet TDT 0.6B v3 int8 model is not part of an application or update
-artifact. OpenBot downloads its four pinned files on first voice use, checks the size and SHA-256 of
+artifact. Whilo downloads its four pinned files on first voice use, checks the size and SHA-256 of
 each, and keeps the verified files in `runtimes/parakeet-tdt-0.6b-v3-int8` in the user data directory
 for later offline use. The Whisper large-v3 turbo model (an int8 encoder and a full-precision
 decoder), which takes a fixed dictation language, is downloaded the same way when the user selects
@@ -738,7 +738,7 @@ is also in the 50% stage. A manifest with no `stagingPercentage` goes to all ins
 At an automatic check, an install outside the stage does not get the release. The sidebar shows
 nothing, and Settings > Updates says that the new version is rolling out to some computers and that
 **Check for updates** gets it now (`UpdateStatus.stagedVersion`). It shows no error. At 0%, the tab
-shows that OpenBot is up to date. A check that a person asks for skips the stage and gets the
+shows that Whilo is up to date. A check that a person asks for skips the stage and gets the
 release. These checks are **Check for updates** in Settings > Updates or in the app menu, an update
 that a member of a joined server asks for, and the recovery when an older app opens newer data.
 After such a check, the other checks and download retries of that session also get that release. A
@@ -808,7 +808,7 @@ To stop a bad release on each path at once, before the patch is ready, make the 
 the latest one:
 
 ```sh
-gh release edit vX.Y.(Z-1) --latest --repo nightly-labs/openbot
+gh release edit vX.Y.(Z-1) --latest --repo DominykASI/whilo-dots
 ```
 
 electron-updater then sees an older version and offers no update. The update script of hosted and
@@ -900,7 +900,7 @@ service routes. Use it on a pull request that changes the extension.
 2. In the Chrome Web Store Developer Dashboard of the "Nightly" publisher, add the service account
    email in **Account**. A publisher has one service account. Copy the publisher ID from
    **Publisher > Settings**.
-3. In `nightly-labs/openbot`, create the `chrome-web-store` environment. Limit its deployments to
+3. In `DominykASI/whilo-dots`, create the `chrome-web-store` environment. Limit its deployments to
    `v*.*.*` tags. Add the secret `CHROME_WEB_STORE_SERVICE_ACCOUNT_KEY` (the JSON key) and the
    variable `CHROME_WEB_STORE_PUBLISHER_ID`.
 4. In the dashboard, set the distribution and the rollout percentage. The API publishes with the
@@ -925,7 +925,7 @@ with a quit hang, and update arrivals: the share of the computers that started a
 then started a version other than the one that installed it, before the end of the window. The crash
 and hang metrics count each computer once, so one computer that crashes again and again does not stop
 a rollout. They skip an unclean exit when the next start has a different version: on Windows the
-installer stops a running OpenBot that did not start the install, and that is not a crash of the
+installer stops a running Whilo that did not start the install, and that is not a crash of the
 release. The table also shows crashes, startup crashes and quit hangs per 100 starts, for
 information only. An install of an older release that a computer downloaded
 earlier counts for the window in which it started. The thresholds are in the script header.
@@ -976,17 +976,17 @@ Before creating the first tag or any later release:
 11. confirm the canary update does not crash in `CFURLConnectionSynchronous`, preserves data, starts
     the new version, and can run three provider downloads with restricted memory;
 12. on Windows 10 and 11 x64, confirm that normal exit, restart, and sign-out do not start NSIS, while
-    `Restart and install` does start it, shows no installer page, and opens OpenBot again. With
-    OpenBot closed and with it open, confirm that Open OpenBot on a `/join` page opens OpenBot and
+    `Restart and install` does start it, shows no installer page, and opens Whilo again. With
+    Whilo closed and with it open, confirm that Open Whilo on a `/join` page opens Whilo and
     shows the invitation once, and that uninstall
     removes `HKCU\Software\Classes\openbot`. Update from the previous release, then install to a
     folder on a second disk. Confirm that the installer has no "All users" page, that an update
     installs to the same folder, that `icacls` on that folder lists only the user, `SYSTEM` and
     `Administrators`, and that the uninstaller removes only that folder. Choose
-    `%USERPROFILE%\OpenBot` with an agent workspace in it, and confirm that OpenBot installs to
-    `%USERPROFILE%\OpenBot\OpenBot` and that uninstall keeps the workspace. As a second account,
-    make an empty `D:\OpenBot`. As the first account, choose it, and confirm that OpenBot installs to
-    `D:\OpenBot\OpenBot` and that the second account cannot write there;
+    `%USERPROFILE%\Whilo` with an agent workspace in it, and confirm that Whilo installs to
+    `%USERPROFILE%\Whilo\Whilo` and that uninstall keeps the workspace. As a second account,
+    make an empty `D:\Whilo`. As the first account, choose it, and confirm that Whilo installs to
+    `D:\Whilo\Whilo` and that the second account cannot write there;
 13. on Ubuntu 24.04 x64 with the AppArmor profile from `build/linux/openbot.apparmor` installed,
     confirm the AppImage starts with the sandbox on, that `xdg-open 'openbot://join?...'` focuses the
     running application, that a provider downloads in-app, that the page rail is drawn, and that the
@@ -994,15 +994,15 @@ Before creating the first tag or any later release:
 14. confirm `CHANGELOG.md` and `.github/release-announcement.json` describe the version and the
     working tree is clean;
 15. create and push the version commit, and create the tag locally, only after CI passes on `main`;
-16. read the running Signal commit of both machines from `curl -fsS https://signal1.openbot.run/health/live`
-    and `curl -fsS https://signal2.openbot.run/health/live`, not from `signal.openbot.run`, which reaches only
+16. read the running Signal commit of both machines from `curl -fsS https://signal1.whilo.onerall.com/health/live`
+    and `curl -fsS https://signal2.whilo.onerall.com/health/live`, not from `signal.whilo.onerall.com`, which reaches only
     the entry machine. If a commit is missing or `unknown`, or if `git diff --quiet <running commit> <new tag> -- remote packages/contracts/src/signal-protocol`
     finds changes for either commit, deploy Signal from the local tag before you push the tag. Compare with the running
     commit, not with the previous tag: an earlier release can have left Signal behind. Pushing the tag starts the
     release workflow, and nothing in it waits for Signal. Use the Signal-only procedure in
     [remote-session-deployment.md](remote-session-deployment.md#deployment-procedure--requires-separate-approval);
     the `.agents/skills/signal-deploy/` skill adds the checks before and after it.
-    Confirm that `/health/live` of `signal1.openbot.run` and of `signal2.openbot.run` shows the tag commit. A client
+    Confirm that `/health/live` of `signal1.whilo.onerall.com` and of `signal2.whilo.onerall.com` shows the tag commit. A client
     that needs a newer Signal fails until then: v0.33.0 shipped webhook routines while Signal was older
     than #1520, so every webhook route answered 404 (#1661);
 17. push the tag.
@@ -1045,19 +1045,19 @@ or checksum generation fails; it never publishes a release with the Host package
 Expected macOS assets:
 
 ```text
-OpenBot-<VERSION>-arm64.dmg
-OpenBot-<VERSION>-arm64.zip
-OpenBot-Host-<VERSION>-arm64.pkg
+Whilo-<VERSION>-arm64.dmg
+Whilo-<VERSION>-arm64.zip
+Whilo-Host-<VERSION>-arm64.pkg
 latest-mac.yml
 SHA256SUMS-macos.txt
-OpenBot-<VERSION>-macos.spdx.json
-OpenBot-Host-<VERSION>-macos.spdx.json
-OpenBot-<VERSION>-macos.sigstore.json
-OpenBot-<VERSION>-x64.dmg
-OpenBot-<VERSION>-x64.zip
+Whilo-<VERSION>-macos.spdx.json
+Whilo-Host-<VERSION>-macos.spdx.json
+Whilo-<VERSION>-macos.sigstore.json
+Whilo-<VERSION>-x64.dmg
+Whilo-<VERSION>-x64.zip
 SHA256SUMS-macos-x64.txt
-OpenBot-<VERSION>-macos-x64.spdx.json
-OpenBot-<VERSION>-macos-x64.sigstore.json
+Whilo-<VERSION>-macos-x64.spdx.json
+Whilo-<VERSION>-macos-x64.sigstore.json
 ```
 
 The macOS checksum file covers the DMG, ZIP, and Host PKG. The existing provenance step consumes
@@ -1066,7 +1066,7 @@ The publish job downloads `release-macos` and `release-macos-x64` and publishes 
 other assets. `SHA256SUMS-macos-x64.txt` covers the x64 DMG and ZIP.
 `latest-mac.yml` still describes only Electron application updates; a `.pkg` reference is rejected.
 
-After verifying OpenBot.app, the macOS job:
+After verifying Whilo.app, the macOS job:
 
 1. runs native account tests without creating users;
 2. imports the application and installer certificates into a temporary, isolated keychain;

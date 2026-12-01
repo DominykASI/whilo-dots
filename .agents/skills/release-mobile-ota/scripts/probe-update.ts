@@ -8,7 +8,7 @@ const { values } = parseArgs({
     update: { type: "string" },
     rollout: { type: "string", default: "100" },
     channel: { type: "string", default: "production" },
-    server: { type: "string", default: "https://updates.openbot.run" },
+    server: { type: "string", default: "https://updates.whilo.onerall.com" },
   },
 });
 

@@ -1,8 +1,8 @@
-# OpenBot Remote
+# Whilo Remote
 
 This directory holds our own control plane for WebRTC connections. The Remote API relays SDP and ICE.
 Team files, chats, commands and video never pass through the Remote API or Cloudflare. The exceptions
-are the OpenBot Slack app, the OpenBot Discord bot and the OpenBot Telegram bot: see
+are the Whilo Slack app, the Whilo Discord bot and the Whilo Telegram bot: see
 [Slack requests](#slack-requests), [Discord](#discord) and [Telegram updates](#telegram-updates).
 
 ## Flow
@@ -34,11 +34,11 @@ validation window.
 
 ## Slack requests
 
-The OpenBot Slack app sends the events and button presses of every workspace to one request URL,
-`https://signal.openbot.run/v1/slack/events`. Signal checks Slack's signature with the app's signing
+The Whilo Slack app sends the events and button presses of every workspace to one request URL,
+`https://signal.whilo.onerall.com/v1/slack/events`. Signal checks Slack's signature with the app's signing
 secret, answers Slack's `url_verification` challenge, and reads only the app ID (`api_app_id`), the
 workspace ID, and the event's type, channel type, thread and bot ID (to know whether it addresses
-OpenBot, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
+Whilo, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
 because the production and development apps share Signal. A request must name the app whose secret
 signed it, so one app's secret cannot reach the other app's hosts; a malformed value turns off only
 the Slack route. Then Signal passes the exact request body to the `ingress` socket of the host that
@@ -56,8 +56,8 @@ must be in the ticket JWKS that Signal loads (`REMOTE_TICKET_PUBLIC_JWKS` on the
 
 ## GitHub events
 
-The OpenBot GitHub App sends the events of every installation to one webhook URL,
-`https://signal.openbot.run/v1/github/events`. Signal checks GitHub's `X-Hub-Signature-256` with the
+The Whilo GitHub App sends the events of every installation to one webhook URL,
+`https://signal.whilo.onerall.com/v1/github/events`. Signal checks GitHub's `X-Hub-Signature-256` with the
 App's webhook secret (`GITHUB_WEBHOOK_SECRET`, at least 32 bytes), and reads only the event name, the
 delivery ID, the installation ID and the repository ID. Then it passes the exact body to the `ingress`
 socket of every host whose GitHub route names the repository, at the same time. It answers 202 when a
@@ -73,13 +73,13 @@ log the body. Without `GITHUB_WEBHOOK_SECRET`, the GitHub route answers 503.
 
 ## Discord
 
-The OpenBot Discord bot is one bot for every guild that installs it. Signal holds its bot token
+The Whilo Discord bot is one bot for every guild that installs it. Signal holds its bot token
 (`DISCORD_BOT_TOKEN`) and its application ID (`DISCORD_APPLICATION_ID`). Without both, or with a
 malformed value, Discord is off: Signal logs one line without the value, keeps no Gateway
 connection, and `POST /v1/discord/api` answers 503. The remote sessions and the Slack route keep
 running.
 
-Signal asks for the privileged Message Content intent, so that OpenBot gets the text of the message
+Signal asks for the privileged Message Content intent, so that Whilo gets the text of the message
 a person replies to and of the conversation history. Turn on **Message Content Intent** in the
 Developer Portal. When Discord refuses the intent (close code 4014), Signal logs one line and connects
 without it. `DISCORD_MESSAGE_CONTENT=false` stops Signal asking for it.
@@ -95,7 +95,7 @@ still passes on only the messages that mention the bot. From the Gateway, Signal
   channel, author, the author's role IDs, text without the bot's mention, the replied message (with
   its author, text and time when a person wrote it and Discord gave its text), the Discord CDN
   addresses of the attachments and the time to the `ingress` socket of the host that the guild is linked to;
-- each press of an OpenBot button. Signal acknowledges it to Discord at once and passes it on;
+- each press of an Whilo button. Signal acknowledges it to Discord at once and passes it on;
 - the removal of the bot from a guild, which ends that guild's connection on the host.
 
 A direct message to the bot gets one fixed answer, at most once an hour for each user. Signal does not
@@ -127,7 +127,7 @@ guild. So a link goes also when its host is off and the first unlink failed, or 
 
 ## Telegram updates
 
-One OpenBot bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
+One Whilo bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
 comma-separated list of bot tokens (`<bot ID>:<secret>`), because the production and development
 bots share Signal. `TELEGRAM_WEBHOOK_SECRET` (at least 32 bytes) is required with them: the webhook
 secret of each bot is the base64url HMAC-SHA256 of `telegram-webhook:<bot ID>` with it. A malformed
@@ -156,7 +156,7 @@ for the sealed queue of a hosted server that sleeps.
 
 All messaging platforms share one path (`src/ingress-queue.ts`). For an event whose route has no
 `ingress` socket, Signal asks the account service (`/v2/remote/route-wake`, signed), at most once a
-minute for each route. An event that addresses OpenBot starts a hosted server that sleeps. Signal
+minute for each route. An event that addresses Whilo starts a hosted server that sleeps. Signal
 then keeps the event's delivery frame, sealed with the host's queue key (`queueKey` in the `ingress`
 hello) and the host ID, for at most 10 minutes, 64 events and 192 KB for each host. When the host's
 socket holds the route again, Signal sends each kept event in order as `queued-delivery`, and keeps it
@@ -175,15 +175,15 @@ service before Signal.
 
 - Linux with Docker Engine and Docker Compose.
 - A static public IPv4 address.
-- `signal.openbot.run` and `turn.openbot.run` records in DNS only mode.
+- `signal.whilo.onerall.com` and `turn.whilo.onerall.com` records in DNS only mode.
 - Open ports TCP 443, TCP/UDP 3478, TCP 5349 and UDP 16384-65535 (the coturn relay range). With
-  ufw: `ufw allow 16384:65535/udp comment 'OpenBot TURN relay UDP'`. coturn uses host networking,
+  ufw: `ufw allow 16384:65535/udp comment 'Whilo TURN relay UDP'`. coturn uses host networking,
   so ufw applies to it. Without this rule, the firewall drops the first packets that a peer sends to
   a relay address, and relay connections become slow or fail.
-- A Cloudflare token scoped to DNS edit for the `openbot.run` zone.
+- A Cloudflare token scoped to DNS edit for the `whilo.onerall.com` zone.
 
-The `signal.openbot.run` and `turn.openbot.run` records must be in **DNS only** mode. Do not enable the
-Cloudflare proxy for them. `api.openbot.run` stays a Cloudflare Worker.
+The `signal.whilo.onerall.com` and `turn.whilo.onerall.com` records must be in **DNS only** mode. Do not enable the
+Cloudflare proxy for them. `api.whilo.onerall.com` stays a Cloudflare Worker.
 
 If you already run a reverse proxy on port `443`, set `REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`,
 `REMOTE_SIGNAL_PUBLIC_PORT=8081`, `REMOTE_SIGNAL_PORT=8081` and `REMOTE_TLS_DISABLED=true`. The reverse proxy
@@ -236,8 +236,8 @@ Before you reload Nginx with `proxy_bind`, make sure that Signal accepts a conne
 loopback address: `curl -fsS --interface 127.0.0.2 http://127.0.0.1:8081/health/live` (use the
 Signal port of the machine).
 
-The configurations in `nginx/signal.openbot.run.conf` and `nginx/hooks.openbot.run.conf` use the certificate
-from the ACME volume. `hooks.openbot.run` needs its name in `ACME_EXTRA_DOMAINS` (see
+The configurations in `nginx/signal.whilo.onerall.com.conf` and `nginx/hooks.whilo.onerall.com.conf` use the certificate
+from the ACME volume. `hooks.whilo.onerall.com` needs its name in `ACME_EXTRA_DOMAINS` (see
 [Hooks name](../docs/remote-session-deployment.md#hooks-name)). Install
 `openbot-remote-nginx-reload.path` and `openbot-remote-nginx-reload.service` into `/etc/systemd/system/` as
 well. The unit reloads Nginx after the certificate is renewed:
@@ -291,10 +291,10 @@ These settings are optional:
 ## Two Signal machines
 
 Two Signal machines can run at the same time. Each machine has its own name, and one more name, the
-entry (`signal.openbot.run`), goes to one of them. Set these on each machine:
+entry (`signal.whilo.onerall.com`), goes to one of them. Set these on each machine:
 
 - `SIGNAL_ID`: the name of this machine in the `signal` ticket claim, `^[a-z0-9-]{1,32}$`.
-- `SIGNAL_ENTRY_HOST`: the entry name, for example `signal.openbot.run`.
+- `SIGNAL_ENTRY_HOST`: the entry name, for example `signal.whilo.onerall.com`.
 - `SIGNAL_PUBLIC_IPV4`: the public IPv4 address of this machine.
 
 Set `SIGNAL_ENTRY_HOST` and `SIGNAL_PUBLIC_IPV4` together, or Signal does not start. Without them, the
@@ -353,7 +353,7 @@ peer connection. When the relay is full, coturn refuses each new allocation with
 connection that needs a relay fails. The `signal_capacity` analytics event shows the allocations of
 each relay every 5 minutes.
 
-Production uses `turn2.openbot.run` on the second Signal machine as the second relay; see
+Production uses `turn2.whilo.onerall.com` on the second Signal machine as the second relay; see
 [the deployment procedure](../docs/remote-session-deployment.md#second-signal-machine).
 
 ## TURN on port 443
@@ -395,7 +395,7 @@ Signal gives one port for all its relays, so set 443 only when the machine of ea
 
    ```sh
    slot=$(docker ps --format '{{.Names}}' | grep -E '^openbot-remote-remote-api-(blue|green)-1$' | head -1)
-   docker exec -i "$slot" sh -c 'cd /app/remote/api && bun -e "$(cat)" turn-<home>.openbot.run 443' < remote/scripts/turn-tls-probe.ts
+   docker exec -i "$slot" sh -c 'cd /app/remote/api && bun -e "$(cat)" turn-<home>.whilo.onerall.com 443' < remote/scripts/turn-tls-probe.ts
    ```
 
    It sends the relay name as SNI and makes one allocation. Then it sends data through the relay to a
@@ -408,7 +408,7 @@ Signal gives one port for all its relays, so set 443 only when the machine of ea
    The new slot reads the file; the old slot keeps its sockets until the handoff moves them.
 
 The stream reads only the server name (SNI) of each TLS connection and does not decrypt it, so it adds
-almost no CPU. A `turn*.openbot.run` name goes to coturn; every other name goes to the HTTPS servers on
+almost no CPU. A `turn*.whilo.onerall.com` name goes to coturn; every other name goes to the HTTPS servers on
 `127.0.0.1:8444`. Thus no HTTPS server on the machine can keep a `listen 443`. Each proxied connection
 uses two nginx connections, and a TURN one uses three, so check `worker_connections` (see "Production
 requirements"). The stream keeps an idle connection for 1 day, because a Signal WebSocket can stay open

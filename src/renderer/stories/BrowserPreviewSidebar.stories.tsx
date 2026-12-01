@@ -8,8 +8,8 @@ import { createMockOpenBot } from "./mock-openbot";
 const tabs = [
   {
     id: "docs",
-    title: "OpenBot documentation",
-    url: "https://openbot.run/docs",
+    title: "Whilo documentation",
+    url: "https://whilo.onerall.com/docs",
     loading: false,
     ownerThreadId: "chief",
     ownerAgentId: "chief",

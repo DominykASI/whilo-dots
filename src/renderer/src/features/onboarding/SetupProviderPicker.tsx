@@ -345,7 +345,10 @@ export function createSetupProviders(
       const ready =
         signedIn ??
         options.find((provider) => provider.state === "sign-in-required" && !provider.freeModels) ??
-        options.find((provider) => providerReady(provider));
+        options.find((provider) => providerReady(provider)) ??
+        options.find(
+          (provider) => provider.id === FREE_PROVIDER && provider.state !== "error" && provider.state !== "outdated",
+        );
       setSelectedProvider(ready?.id ?? null);
     },
   );

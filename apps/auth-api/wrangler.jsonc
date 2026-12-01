@@ -59,9 +59,9 @@
     // to the current cloudflared origin. Never name a *.trycloudflare.com host here: a quick tunnel gets a new
     // random hostname on every restart. See agentic/secrets/DEPLOY-STATE.md.
     "REMOTE_SIGNAL_URL": "wss://signal.whilo.onerall.com/v1/signal",
-    "REMOTE_SIGNAL_HOMES": "a=wss://signal1.whilo.onerall.com/v1/signal,b=wss://signal2.whilo.onerall.com/v1/signal,us=wss://signal-us.whilo.onerall.com/v1/signal,au=wss://signal-au.whilo.onerall.com/v1/signal,sg=wss://signal-sg.whilo.onerall.com/v1/signal",
+    "REMOTE_SIGNAL_HOMES": "a=wss://signal.whilo.onerall.com/v1/signal",
     "REMOTE_AUTH_WEBHOOK_URL": "https://signal.whilo.onerall.com/internal/auth-events",
-    "REMOTE_AUTH_WEBHOOK_URLS": "https://signal1.whilo.onerall.com/internal/auth-events,https://signal2.whilo.onerall.com/internal/auth-events,https://signal-us.whilo.onerall.com/internal/auth-events,https://signal-au.whilo.onerall.com/internal/auth-events,https://signal-sg.whilo.onerall.com/internal/auth-events",
+    "REMOTE_AUTH_WEBHOOK_URLS": "https://signal.whilo.onerall.com/internal/auth-events",
     // The zone of signal.openbot.run. The entry check stays off until the secret SIGNAL_ENTRY_DNS_TOKEN
     // is set and REMOTE_SIGNAL_HOMES names two machines.
     "SIGNAL_ENTRY_ZONE_ID": "bac5e044ba951c390229f0e93673ebd3",

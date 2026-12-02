@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openbot-email-relay",
+  "name": "whilo-email-relay",
+  "vars": {
+    "MAILRELAY_ACCOUNT": "onerall.ipzmarketing.com"
+  },
   "compatibility_date": "2026-08-18",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/email-relay-entry.ts",

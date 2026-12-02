@@ -122,6 +122,9 @@ export const messages = {
   "sitePage.pricing.enterprise.body":
     "Servidores maiores, mais de {count} membros ou o que mais você precisar. Com suporte empresarial.",
   "sitePage.pricing.enterprise.contact": "Fale com vendas",
+  "sitePage.pricing.cloud.label": "Onde o Whilo roda",
+  "sitePage.pricing.cloud.with": "Com Cloud",
+  "sitePage.pricing.cloud.without": "Sem Cloud",
   "sitePage.pricing.consent.statement": "Declaro que aceito {policy}, {terms}.",
   "sitePage.pricing.consent.policy": "a política de privacidade",
   "sitePage.pricing.consent.terms": "os termos e o direito de arrependimento",

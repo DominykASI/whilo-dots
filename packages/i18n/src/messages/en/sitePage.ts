@@ -139,6 +139,9 @@ export const messages = defineMessages("sitePage", {
   "sitePage.pricing.enterprise.body":
     "Larger servers, more than {count} members, or anything else you need. With enterprise support.",
   "sitePage.pricing.enterprise.contact": "Contact sales",
+  "sitePage.pricing.cloud.label": "Where Whilo runs",
+  "sitePage.pricing.cloud.with": "With cloud",
+  "sitePage.pricing.cloud.without": "Without cloud",
   "sitePage.pricing.consent.statement": "I declare that I accept {policy}, {terms}.",
   "sitePage.pricing.consent.policy": "policy",
   "sitePage.pricing.consent.terms": "terms and right of withdrawal",

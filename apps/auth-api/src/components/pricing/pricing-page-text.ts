@@ -23,6 +23,11 @@ export function pricingPageText(t: AppTranslate) {
       body: t("sitePage.pricing.enterprise.body", { count: PRICING_MAX_MEMBERS }),
       contact: t("sitePage.pricing.enterprise.contact"),
     },
+    cloud: {
+      label: t("sitePage.pricing.cloud.label"),
+      withCloud: t("sitePage.pricing.cloud.with"),
+      withoutCloud: t("sitePage.pricing.cloud.without"),
+    },
     consent: {
       statement: t("sitePage.pricing.consent.statement", {
         policy: CONSENT_POLICY_MARKER,

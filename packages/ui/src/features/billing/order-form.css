@@ -541,7 +541,9 @@
 }
 
 .order-form:not([data-servers]) .order-form-frame,
-.order-form:not([data-servers]) .order-form-summary {
+.order-form:not([data-servers]) .order-form-summary,
+.order-form:not([data-license]) .order-form-frame,
+.order-form:not([data-license]) .order-form-summary {
   grid-template-columns: minmax(0, 1fr);
 }
 

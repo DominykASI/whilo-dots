@@ -2,7 +2,7 @@ import type { BillingPlanId } from "@openbot/contracts/billing";
 import { type LicenseTier, pricingOrderSearch } from "@openbot/contracts/license";
 import type { TranslatedLocale } from "@openbot/i18n";
 import { Checkbox } from "@openbot/ui/checkbox";
-import { OrderForm, type OrderFormOrder } from "@openbot/ui/features/billing/OrderForm";
+import { OrderForm, type OrderFormOrder, OrderFormSegment } from "@openbot/ui/features/billing/OrderForm";
 import { TextProvider, useText } from "@openbot/ui/text";
 import { Link } from "@tanstack/solid-router";
 import { type Accessor, createSignal, createUniqueId, onSettled, Show } from "solid-js";
@@ -29,6 +29,8 @@ const LICENSE_RARITY_STEPS: Record<LicenseTier | "none", number> = { none: 0, st
 
 const FIRST_SERVER: BillingPlanId = "standard";
 const FIRST_LICENSE: LicenseTier = "team";
+
+type CloudMode = "with" | "without";
 
 const CONSENT_MARKERS = new RegExp(`(${CONSENT_POLICY_MARKER}|${CONSENT_TERMS_MARKER})`);
 
@@ -131,6 +133,7 @@ export function PricingPage(props: {
     server: FIRST_SERVER,
     license: FIRST_LICENSE,
   });
+  const [cloud, setCloud] = createSignal<CloudMode>("with");
   const [accepted, setAccepted] = createSignal(false);
 
   const path = useSitePath();
@@ -173,10 +176,23 @@ export function PricingPage(props: {
           </section>
 
           <TextProvider locale={props.locale}>
+            <div class="pricing-cloud">
+              <OrderFormSegment<CloudMode>
+                label={props.text.cloud.label}
+                options={[
+                  { id: "with", label: props.text.cloud.withCloud },
+                  { id: "without", label: props.text.cloud.withoutCloud },
+                ]}
+                value={cloud()}
+                onChange={setCloud}
+              />
+            </div>
             <OrderForm
               plans={props.offer.plans}
               inEu={props.offer.inEu}
               licenseTrialEnd={props.offer.licenseTrialEnd}
+              offerServer={cloud() === "with"}
+              offerLicense={cloud() === "without"}
               initialServer={FIRST_SERVER}
               initialLicense={FIRST_LICENSE}
               heading={heading}

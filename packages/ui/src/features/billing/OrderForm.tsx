@@ -45,6 +45,8 @@ export interface OrderFormProps {
   licenseTrialEnd?: number | undefined;
   initialServer?: BillingPlanId | null | undefined;
   initialLicense?: LicenseTier | null | undefined;
+  offerServer?: boolean | undefined;
+  offerLicense?: boolean | undefined;
   initialInterval?: BillingInterval | undefined;
   initialUsers?: number | undefined;
   noServerTitle?: string | undefined;
@@ -109,7 +111,7 @@ function Price(props: { value: number; currency: BillingCurrency; unit?: string 
   );
 }
 
-function Segment<T extends string>(props: {
+export function OrderFormSegment<T extends string>(props: {
   label: string;
   options: readonly { id: T; label: string }[];
   value: T;
@@ -351,9 +353,12 @@ export function OrderForm(props: OrderFormProps) {
     untrack(() => clamp(props.initialUsers ?? 0, minTeam(), LICENSE_MAX_USERS)),
   );
 
-  const server = (): HostedServerCatalogPlan | undefined => plans().find((plan) => plan.id === serverId());
+  const offerServer = () => props.offerServer !== false;
+  const offerLicense = () => props.offerLicense !== false;
+  const server = (): HostedServerCatalogPlan | undefined =>
+    offerServer() ? plans().find((plan) => plan.id === serverId()) : undefined;
   const isYearly = () => interval() === "year";
-  const licensed = () => license() !== "none";
+  const licensed = () => offerLicense() && license() !== "none";
   const serverCost = () => {
     const plan = server();
     return plan ? planMonthlyPrice(plan, interval(), currency()) : 0;
@@ -364,11 +369,11 @@ export function OrderForm(props: OrderFormProps) {
   };
   const licenseList = (choice: LicenseTier) =>
     licenseListMonthly(choice, choice === "team" ? members() : 1, currency());
-  const contact = () => props.contact !== undefined && license() === "team" && members() > LICENSE_MAX_USERS;
+  const contact = () => offerLicense() && license() === "team" && members() > LICENSE_MAX_USERS;
   const priced = () => licensed() && !contact();
   const licenseFull = () => {
     const choice = license();
-    return choice === "none" || contact() ? 0 : licenseList(choice);
+    return choice !== "none" && licensed() && !contact() ? licenseList(choice) : 0;
   };
   const licenseCost = () => licenseMonthlyPrice(licenseFull(), interval());
   const bundled = () => server() !== undefined || props.ownedServer === true;
@@ -379,7 +384,7 @@ export function OrderForm(props: OrderFormProps) {
     bundled() ? t("billing.order.license.bundleSaving", { percent: LICENSE_BUNDLE_DISCOUNT_PERCENT }) : undefined;
   const discount = () => {
     const choice = license();
-    return choice === "none" || contact() ? 0 : licenseCost() - licensePrice(choice);
+    return choice === "none" || !offerLicense() || contact() ? 0 : licenseCost() - licensePrice(choice);
   };
   const total = () => serverCost() + licenseCost() - discount();
   const buying = () => server() !== undefined || licensed();
@@ -446,11 +451,11 @@ export function OrderForm(props: OrderFormProps) {
     setMembers(clamp(members(), minTeam(), teamMax()));
   };
   const pickLicense = (choice: LicenseChoice) => setLicense(choice);
-  const hasServers = () => plans().length > 0;
+  const hasServers = () => offerServer() && plans().length > 0;
   const heading = () => props.heading?.();
   const controls = () => (
     <div class="order-form-controls">
-      <Segment
+      <OrderFormSegment
         label={t("billing.order.billing")}
         options={BILLING_INTERVALS.map((option) => ({
           id: option,
@@ -462,7 +467,7 @@ export function OrderForm(props: OrderFormProps) {
       <Show
         when={props.controlsMount}
         fallback={
-          <Segment
+          <OrderFormSegment
             label={t("billing.order.currency")}
             options={shownCurrencies().map((option) => ({ id: option, label: option.toUpperCase() }))}
             value={currency()}
@@ -489,7 +494,7 @@ export function OrderForm(props: OrderFormProps) {
       currency: currency(),
       server: server()?.id ?? null,
       license:
-        choice === "none"
+        choice === "none" || !offerLicense()
           ? null
           : { tier: choice, users: choice === "team" ? Math.min(members(), LICENSE_MAX_USERS) : 1 },
     };
@@ -499,7 +504,11 @@ export function OrderForm(props: OrderFormProps) {
   });
 
   return (
-    <div class={cx("order-form", props.class)} data-servers={hasServers() ? "" : undefined}>
+    <div
+      class={cx("order-form", props.class)}
+      data-servers={hasServers() ? "" : undefined}
+      data-license={offerLicense() ? "" : undefined}
+    >
       <Show
         when={props.controlsMount}
         fallback={
@@ -557,72 +566,74 @@ export function OrderForm(props: OrderFormProps) {
           </section>
         </Show>
 
-        <section class="order-form-half" aria-labelledby={licenseTitleId}>
-          <div class="order-form-half-title">
-            <h2 id={licenseTitleId}>{t("billing.order.license.title")}</h2>
-            <span class="order-form-yearly" data-active={isYearly() ? "" : undefined}>
-              {t("billing.order.yearlySaving", { percent: LICENSE_YEAR_DISCOUNT_PERCENT })}
-            </span>
-            <Show when={props.licenseTrialEnd}>
-              {(end) => (
-                <span class="order-form-trial">
-                  {t("billing.license.trial.until", { date: format.date(end(), LICENSE_TRIAL_DATE_FORMAT) })}
-                </span>
-              )}
-            </Show>
-          </div>
-          <p class="order-form-half-summary">{t("billing.order.license.summary")}</p>
-          <RadioGroup.Root
-            class="order-form-choices"
-            aria-labelledby={licenseTitleId}
-            value={license()}
-            onChange={(value) => {
-              if (value === "none" || value === "starter" || value === "team") pickLicense(value);
-            }}
-          >
-            <ChoiceRow
-              value="none"
-              title={t("billing.order.license.none")}
-              detail={t("billing.order.license.noneDetail")}
-              price={0}
-              currency={currency()}
-            />
-            <ChoiceRow
-              value="starter"
-              title={t("billing.order.license.starter")}
-              saving={bundleSaving()}
-              detail={starterDetail()}
-              disabled={!starterFits()}
-              price={licensePrice("starter")}
-              fullPrice={licenseList("starter")}
-              currency={currency()}
-              unit={unit()}
-            />
-            <ChoiceRow
-              value="team"
-              title={t("billing.order.license.team")}
-              saving={teamSaving()}
-              detail={teamDetail()}
-              disabled={!teamFits()}
-              price={licensePrice("team")}
-              fullPrice={licenseList("team")}
-              currency={currency()}
-              unit={unit()}
-              custom={teamCustom()}
-              stepper={{
-                value: members(),
-                label: memberLabel(),
-                min: minTeam(),
-                max: teamStepMax(),
-                disabled: !teamFits(),
-                onChange: (value) => {
-                  setMembers(value);
-                  setLicense("team");
-                },
+        <Show when={offerLicense()}>
+          <section class="order-form-half" aria-labelledby={licenseTitleId}>
+            <div class="order-form-half-title">
+              <h2 id={licenseTitleId}>{t("billing.order.license.title")}</h2>
+              <span class="order-form-yearly" data-active={isYearly() ? "" : undefined}>
+                {t("billing.order.yearlySaving", { percent: LICENSE_YEAR_DISCOUNT_PERCENT })}
+              </span>
+              <Show when={props.licenseTrialEnd}>
+                {(end) => (
+                  <span class="order-form-trial">
+                    {t("billing.license.trial.until", { date: format.date(end(), LICENSE_TRIAL_DATE_FORMAT) })}
+                  </span>
+                )}
+              </Show>
+            </div>
+            <p class="order-form-half-summary">{t("billing.order.license.summary")}</p>
+            <RadioGroup.Root
+              class="order-form-choices"
+              aria-labelledby={licenseTitleId}
+              value={license()}
+              onChange={(value) => {
+                if (value === "none" || value === "starter" || value === "team") pickLicense(value);
               }}
-            />
-          </RadioGroup.Root>
-        </section>
+            >
+              <ChoiceRow
+                value="none"
+                title={t("billing.order.license.none")}
+                detail={t("billing.order.license.noneDetail")}
+                price={0}
+                currency={currency()}
+              />
+              <ChoiceRow
+                value="starter"
+                title={t("billing.order.license.starter")}
+                saving={bundleSaving()}
+                detail={starterDetail()}
+                disabled={!starterFits()}
+                price={licensePrice("starter")}
+                fullPrice={licenseList("starter")}
+                currency={currency()}
+                unit={unit()}
+              />
+              <ChoiceRow
+                value="team"
+                title={t("billing.order.license.team")}
+                saving={teamSaving()}
+                detail={teamDetail()}
+                disabled={!teamFits()}
+                price={licensePrice("team")}
+                fullPrice={licenseList("team")}
+                currency={currency()}
+                unit={unit()}
+                custom={teamCustom()}
+                stepper={{
+                  value: members(),
+                  label: memberLabel(),
+                  min: minTeam(),
+                  max: teamStepMax(),
+                  disabled: !teamFits(),
+                  onChange: (value) => {
+                    setMembers(value);
+                    setLicense("team");
+                  },
+                }}
+              />
+            </RadioGroup.Root>
+          </section>
+        </Show>
 
         <section class="order-form-summary">
           <h2 class="sr-only">{t("billing.order.summary.title")}</h2>
@@ -641,23 +652,25 @@ export function OrderForm(props: OrderFormProps) {
               minus
             />
           </ul>
-          <ul class="order-form-summary-lines order-form-summary-license">
-            <SummaryLine open={priced()} label={licenseLine()} value={licenseFull()} currency={currency()} />
-            <SummaryLine
-              open={priced() && isYearly()}
-              label={t("billing.order.summary.yearlyDiscount", { percent: LICENSE_YEAR_DISCOUNT_PERCENT })}
-              value={licenseFull() - licenseCost()}
-              currency={currency()}
-              minus
-            />
-            <SummaryLine
-              open={discount() > 0}
-              label={t("billing.order.summary.bundleDiscount")}
-              value={discount()}
-              currency={currency()}
-              minus
-            />
-          </ul>
+          <Show when={offerLicense()}>
+            <ul class="order-form-summary-lines order-form-summary-license">
+              <SummaryLine open={priced()} label={licenseLine()} value={licenseFull()} currency={currency()} />
+              <SummaryLine
+                open={priced() && isYearly()}
+                label={t("billing.order.summary.yearlyDiscount", { percent: LICENSE_YEAR_DISCOUNT_PERCENT })}
+                value={licenseFull() - licenseCost()}
+                currency={currency()}
+                minus
+              />
+              <SummaryLine
+                open={discount() > 0}
+                label={t("billing.order.summary.bundleDiscount")}
+                value={discount()}
+                currency={currency()}
+                minus
+              />
+            </ul>
+          </Show>
           <ul class="order-form-summary-lines order-form-summary-personal">
             <SummaryLine open={!buying()} label={t("billing.order.summary.personal")} value={0} currency={currency()} />
           </ul>

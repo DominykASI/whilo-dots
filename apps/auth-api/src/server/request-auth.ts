@@ -743,7 +743,12 @@ export function authErrorResponse(error: unknown): Response {
     return response;
   }
   const reference = requestFailureReference();
-  console.error("Account service request failed:", reference, errorType(error), error instanceof Error ? error.message : "");
+  console.error(
+    "Account service request failed:",
+    reference,
+    errorType(error),
+    error instanceof Error ? error.message : "",
+  );
   return json(
     { error: { code: "internal_error", message: "The account service could not complete the request.", reference } },
     500,
